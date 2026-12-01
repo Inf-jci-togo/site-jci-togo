@@ -1000,19 +1000,19 @@
     <div class="cert-kpis" role="list" aria-label="Indicateurs clés">
       <div class="cert-kpi" role="listitem">
         <span class="cert-kpi__dot cert-kpi__dot--gold" aria-hidden="true"></span>
-        Mon grade : <strong id="kpiGrade">Formateur Alpha (Fα)</strong>
+        Mon grade : <strong id="kpiGrade">—</strong>
       </div>
       <div class="cert-kpi" role="listitem">
         <span class="cert-kpi__dot cert-kpi__dot--green" aria-hidden="true"></span>
-        Heures validées : <strong id="kpiHeures">17 h / 25 h</strong>
+        Heures validées : <strong id="kpiHeures">—</strong>
       </div>
       <div class="cert-kpi" role="listitem">
         <span class="cert-kpi__dot cert-kpi__dot--blue" aria-hidden="true"></span>
-        Prochain grade : <strong id="kpiSuivant">Local Alpha (FLα)</strong>
+        Prochain grade : <strong id="kpiSuivant">—</strong>
       </div>
       <div class="cert-kpi" role="listitem">
         <span class="cert-kpi__dot cert-kpi__dot--cream" aria-hidden="true"></span>
-        Formateurs certifiés : <strong>149</strong>
+        Formateurs actifs : <strong>148</strong>
       </div>
     </div>
 
@@ -1090,9 +1090,13 @@
            COLONNE PRINCIPALE
            ══════════════════════════════════════════════════════ -->
       <div class="cert-main">
+      <div id="noNifNote" hidden style="background:#fff;border:1px solid rgba(196,146,42,.35);border-left:4px solid var(--gold);border-radius:12px;padding:1.1rem 1.3rem;margin-bottom:1.5rem;font-size:.9rem;line-height:1.6">
+        Votre compte n'est pas relié à une fiche formateur : le suivi personnel de certification n'est pas disponible.
+        Les conditions d'accès à chaque grade restent consultables ci-dessus.
+      </div>
 
         <!-- ══ FILE DE VALIDATION (Comité — visible niveau 4+) ══ -->
-        <div class="committee-section fade-up" aria-labelledby="committee-title">
+        <div class="committee-section" hidden aria-labelledby="committee-title">
           <div class="committee-section__header">
             <h2 class="committee-section__title" id="committee-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1105,7 +1109,7 @@
               File de validation
               <span class="committee-badge">Commission</span>
             </h2>
-            <span class="committee-sub">3 dossiers en attente</span>
+            <span class="committee-sub" id="commSub">—</span>
           </div>
 
           <table class="committee-table" aria-label="Dossiers de certification en attente de validation">
@@ -1118,104 +1122,9 @@
                 <th scope="col">Actions</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td data-label="Formateur">
-                  <div class="comm-name-cell">
-                    <div class="comm-avatar" aria-hidden="true">CA</div>
-                    <div>
-                      <div class="comm-name">Candidat DÉMO A</div>
-                      <div class="comm-ol">JCI Lomé Flamboyant</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="Demande">
-                  <span class="comm-grade-arrow">
-                    Fα <span class="arrow">→</span> FLα
-                  </span>
-                </td>
-                <td data-label="Dossier">
-                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO A">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Télécharger
-                  </a>
-                </td>
-                <td data-label="Soumis il y a">
-                  <span class="comm-days comm-days--urgent">⚠ 12 jours</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="comm-actions">
-                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO A">✓ Approuver</button>
-                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO A">✕ Refuser</button>
-                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO A">Profil</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Formateur">
-                  <div class="comm-name-cell">
-                    <div class="comm-avatar" aria-hidden="true">CB</div>
-                    <div>
-                      <div class="comm-name">Candidat DÉMO B</div>
-                      <div class="comm-ol">JCI Agoè-Nyivé Pioneer</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="Demande">
-                  <span class="comm-grade-arrow">
-                    FLα <span class="arrow">→</span> FNα
-                  </span>
-                </td>
-                <td data-label="Dossier">
-                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO B">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Télécharger
-                  </a>
-                </td>
-                <td data-label="Soumis il y a">
-                  <span class="comm-days">5 jours</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="comm-actions">
-                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO B">✓ Approuver</button>
-                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO B">✕ Refuser</button>
-                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO B">Profil</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td data-label="Formateur">
-                  <div class="comm-name-cell">
-                    <div class="comm-avatar" aria-hidden="true">CC</div>
-                    <div>
-                      <div class="comm-name">Candidat DÉMO C</div>
-                      <div class="comm-ol">JCI Sanguéra Excellence</div>
-                    </div>
-                  </div>
-                </td>
-                <td data-label="Demande">
-                  <span class="comm-grade-arrow">
-                    FNα <span class="arrow">→</span> FIJ
-                  </span>
-                </td>
-                <td data-label="Dossier">
-                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO C">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Télécharger
-                  </a>
-                </td>
-                <td data-label="Soumis il y a">
-                  <span class="comm-days">2 jours</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="comm-actions">
-                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO C">✓ Approuver</button>
-                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO C">✕ Refuser</button>
-                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO C">Profil</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="commBody">
+<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Chargement…</td></tr>
+</tbody>
           </table>
         </div><!-- /.committee-section -->
 
@@ -1266,7 +1175,7 @@
                 <div class="form-group">
                   <label class="form-label" for="nomFormateur">Nom complet</label>
                   <input class="form-input form-input--readonly" id="nomFormateur"
-                         type="text" value="Formateur DÉMO" readonly aria-readonly="true">
+                         type="text" value="" readonly aria-readonly="true">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="olFormateur">Organisation Locale</label>
@@ -1283,61 +1192,11 @@
                   </label>
                   <span class="form-hint" style="margin-bottom:.5rem">
                     Seules les heures visées par le DINF sont retenues, dans la limite des plafonds
-                    par formation. Total retenu : <strong id="selectedHours">17 h</strong>
+                    par formation. Total sélectionné : <strong id="selectedHours">0 h</strong>
                   </span>
-                  <div class="formations-checklist" role="group" aria-label="Formations à inclure dans le dossier">
-                    <div class="fcheck-header">
-                      Vos formations validées depuis l'obtention du grade Fα
-                      <span>Total : 17 h</span>
-                    </div>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="a1" checked data-heures="6" aria-label="Connaissance du Mouvement JCI ×6 — 6 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Connaissance du Mouvement JCI ×6</div>
-                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 6 formations × 1 h (plafond)</div>
-                      </div>
-                      <span class="fcheck-item__hours">6 h</span>
-                    </label>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="a2" checked data-heures="4" aria-label="Procédure parlementaire ×4 — 4 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Procédure parlementaire ×4</div>
-                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 4 formations × 1 h (plafond)</div>
-                      </div>
-                      <span class="fcheck-item__hours">4 h</span>
-                    </label>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="a3" checked data-heures="2" aria-label="Travail en équipe ×2 — 2 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Travail en équipe ×2</div>
-                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 2 formations × 1 h (plafond)</div>
-                      </div>
-                      <span class="fcheck-item__hours">2 h</span>
-                    </label>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="p1" checked data-heures="2" aria-label="Code de protocole JCI — 2 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Code de protocole JCI</div>
-                        <div class="fcheck-item__meta">Formateur principal, avec guide · visa encadreur en attente · 2 h (plafond)</div>
-                      </div>
-                      <span class="fcheck-item__hours">2 h</span>
-                    </label>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="p2" checked data-heures="1" aria-label="Identité corporative JCI — 1 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Identité corporative JCI</div>
-                        <div class="fcheck-item__meta">Formateur principal, avec guide · 1 h</div>
-                      </div>
-                      <span class="fcheck-item__hours">1 h</span>
-                    </label>
-                    <label class="fcheck-item">
-                      <input type="checkbox" name="formations" value="h1" checked data-heures="2" aria-label="Prise de parole en public — 2 h">
-                      <div class="fcheck-item__info">
-                        <div class="fcheck-item__title">Prise de parole en public</div>
-                        <div class="fcheck-item__meta">Hors cadre JCI · association d'étudiants (cadre 1) · 2 h (plafond)</div>
-                      </div>
-                      <span class="fcheck-item__hours">2 h</span>
-                    </label>
+                  <div class="formations-checklist" id="checklist" role="group" aria-label="Formations à inclure dans le dossier">
+<div class="fcheck-header">Chargement de vos rapports visés…</div>
+
                   </div>
                 </div>
               </div>
@@ -1349,38 +1208,11 @@
                     Documents à joindre <span aria-label="obligatoire">*</span>
                   </label>
                   <span class="form-hint" style="margin-bottom:.6rem">
-                    Formats acceptés : PDF, JPG, PNG. Taille max. 5 Mo par fichier.
+                    Certificat du grade (FACILITATOR, DESIGNER…), attestations hors cadre JCI, visa de l'encadreur :
+                    déposez-les dans un dossier Google Drive partagé et collez le lien ci-dessous, ou envoyez-les à
+                    <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a> et écrivez « envoyées par e-mail ».
                   </span>
-                  <div class="upload-grid">
-                    <div class="upload-zone upload-zone--done" role="button" tabindex="0"
-                         aria-label="Rapport d'animation — fichier chargé">
-                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le rapport d'animation">
-                      <div class="upload-zone__icon">📄</div>
-                      <div class="upload-zone__label">Rapports visés DINF ✓</div>
-                      <div class="upload-zone__hint">rapports_formations_2027.pdf</div>
-                    </div>
-                    <div class="upload-zone" role="button" tabindex="0"
-                         aria-label="Certificat FACILITATOR — cliquer pour charger">
-                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le certificat FACILITATOR">
-                      <div class="upload-zone__icon">🎓</div>
-                      <div class="upload-zone__label">Certificat FACILITATOR</div>
-                      <div class="upload-zone__hint">Cliquez pour charger</div>
-                    </div>
-                    <div class="upload-zone" role="button" tabindex="0"
-                         aria-label="Attestations hors cadre JCI — cliquer pour charger">
-                      <input type="file" accept=".pdf,.jpg,.png" multiple aria-label="Charger les attestations de formation">
-                      <div class="upload-zone__icon">🏅</div>
-                      <div class="upload-zone__label">Attestations hors JCI</div>
-                      <div class="upload-zone__hint">Une par cadre (2 minimum)</div>
-                    </div>
-                    <div class="upload-zone" role="button" tabindex="0"
-                         aria-label="Visa du formateur encadreur — cliquer pour charger">
-                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le visa du formateur encadreur">
-                      <div class="upload-zone__icon">✍️</div>
-                      <div class="upload-zone__label">Visa de l'encadreur</div>
-                      <div class="upload-zone__hint">Recommandation signée</div>
-                    </div>
-                  </div>
+                  <textarea class="form-textarea" id="piecesLiens" rows="2" placeholder="https://drive.google.com/…" aria-required="true" style="min-height:70px"></textarea>
                 </div>
               </div>
 
@@ -1402,6 +1234,7 @@
                 </svg>
                 Soumettre le dossier de certification
               </button>
+              <p id="certMsg" role="status" style="margin:.75rem 0 0;font-size:.85rem;color:#B91C1C"></p>
 
             </form><!-- /#certForm -->
 
@@ -1416,54 +1249,15 @@
             Historique de certifications
           </h2>
 
-          <div class="history-card">
+          <div class="history-card" id="histCard">
             <div class="history-card__head">
               <h3 class="section-title" style="border:none;margin:0;padding:0;font-size:.95rem">
-                Formateur DÉMO — 3 demandes enregistrées
+                <span id="histHead">—</span>
               </h3>
             </div>
-            <table class="history-table" aria-label="Historique des demandes de certification de Formateur DÉMO">
-              <thead>
-                <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">Demande</th>
-                  <th scope="col">Heures soumises</th>
-                  <th scope="col">Statut</th>
-                  <th scope="col">Attestation</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="Date">8 jan. 2027</td>
-                  <td data-label="Demande">Validation des heures — 4e trimestre 2026</td>
-                  <td data-label="Heures soumises">9 h</td>
-                  <td data-label="Statut">
-                    <span class="hist-grade-badge hist-grade-badge--approved">Validé</span>
-                  </td>
-                  <td data-label="Attestation"><span style="font-size:.78rem;color:var(--text-soft)">Visa DINF</span></td>
-                </tr>
-                <tr>
-                  <td data-label="Date">6 oct. 2026</td>
-                  <td data-label="Demande">Validation des heures — 3e trimestre 2026</td>
-                  <td data-label="Heures soumises">3 h</td>
-                  <td data-label="Statut">
-                    <span class="hist-grade-badge hist-grade-badge--refused">Non validé</span>
-                  </td>
-                  <td data-label="Attestation"><span style="font-size:.78rem;color:var(--text-soft)">Cotisation non à jour au 31 mars</span></td>
-                </tr>
-                <tr>
-                  <td data-label="Date">10 mars 2026</td>
-                  <td data-label="Demande">Accès au grade Formateur Alpha (ALPHA CLASS)</td>
-                  <td data-label="Heures soumises">—</td>
-                  <td data-label="Statut">
-                    <span class="hist-grade-badge hist-grade-badge--approved">Approuvé</span>
-                  </td>
-                  <td data-label="Attestation"><a href="#" class="hist-dl" aria-label="Télécharger l'attestation Formateur Alpha">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                      Attestation PDF
-                    </a></td>
-                </tr>
-              </tbody>
+            <table class="history-table" aria-label="Historique de vos demandes de certification">
+              <thead><tr><th scope="col">Date</th><th scope="col">Demande</th><th scope="col">Heures soumises</th><th scope="col">Statut</th><th scope="col">Décision</th></tr></thead>
+<tbody id="histBody"><tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Chargement…</td></tr></tbody>
             </table>
           </div><!-- /.history-card -->
         </div>
@@ -1789,20 +1583,13 @@
 
   /* ── 3. GRADES — rendu depuis js/regles-grades.js ──────────── */
   var R = window.JCI_REGLES;
-  /* État du formateur connecté (prototype : Formateur DÉMO).
+  /* État du formateur connecté : calculé depuis la base (rapports visés).
      En production, ces valeurs viendront de la base de données. */
-  var DEMO = {
-    grade    : 'alpha',
-    depuis   : '10 mars 2026',
-    heures   : { assistant: 12, principal: 3, horsJci: 2 },
-    cadres   : { horsJci: 1 },
-    /* statut de chaque exigence du grade suivant, dans l'ordre : ok / encours / non */
-    exigences: ['non', 'ok', 'encours'],
-    cotisationAJour: true
-  };
+
   function fmt(n) { return String(n).replace('.', ','); }
   function el(id) { return document.getElementById(id); }
 
+  function rendre(DEMO) {
   if (R) {
     var gi = R.index(DEMO.grade), g = R.grades[gi], next = R.suivant(DEMO.grade);
     var total = 0, need = next ? next.heures : 0;
@@ -1914,7 +1701,7 @@
       next.exigences.forEach(function (x, i) {
         var st = DEMO.exigences[i] || 'non';
         if (st !== 'ok') manque.push(x.charAt(0).toLowerCase() + x.slice(1));
-        items.push([st === 'ok' ? 'ok' : st === 'encours' ? 'warn' : 'no', x, st === 'ok' ? 'Condition remplie' : st === 'encours' ? 'En cours' : 'Non remplie']);
+        items.push([st === 'ok' ? 'ok' : st === 'encours' ? 'warn' : 'no', x, st === 'ok' ? 'Condition remplie' : st === 'encours' ? 'À justifier dans le dossier' : 'Non remplie']);
       });
     }
     items.push([DEMO.cotisationAJour ? 'ok' : 'no', 'Cotisations à jour avant le 31 mars', DEMO.cotisationAJour ? 'À jour' : 'Heures non validables']);
@@ -1929,44 +1716,211 @@
       : 'Vous avez atteint le grade le plus élevé.';
   }
 
-  /* ── 4. SIDEBAR HOURS BAR ──────────────────────────────────── */
-  (function animateSidebarBar() {
-    var bar = document.getElementById('sidebarHoursBar');
-    if (!bar) return;
-    var targetW = bar.style.width;
-    bar.style.width = '0%';
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { bar.style.width = targetW; });
-          });
-          obs.unobserve(e.target);
-        }
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     DONNÉES RÉELLES — rapports visés, dossiers, commission
+     ══════════════════════════════════════════════════════════ */
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function dfr(d) { if (!d) return '—'; var p = String(d).slice(0, 10).split('-'); return (+p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sigle(cle) { var g = R && R.grade(cle); return g ? g.sigle : (cle || '?'); }
+  var etat = { session: null, rapports: [], fiche: null, rendu: false };
+
+  /* Heures par catégorie du grade suivant, à partir des rapports visés */
+  function construire(fiche, rapports) {
+    var next = R.suivant(fiche.grade), heures = {}, cadres = {}, pays = {};
+    var depuis = fiche.grade_depuis;
+    var vises = rapports.filter(function (x) { return x.visa === 'vise' && (!depuis || (x.date_formation || '') >= depuis); });
+    if (next) next.categories.forEach(function (c) {
+      var cap = c.plafondParFormation || Infinity, noms = {}, total = 0;
+      vises.forEach(function (x) {
+        var h = Number(x.heures_retenues) || 0, ok = false;
+        if (c.cle === 'assistant') ok = x.role === 'assistant' && x.cadre !== 'hors_jci' && x.cadre !== 'etranger';
+        else if (c.cle === 'principal') ok = x.role === 'principal' && (fiche.grade !== 'alpha' || x.cadre !== 'hors_jci');
+        else if (c.cle === 'autresOL') ok = x.role === 'principal' && x.cadre === 'autre_ol';
+        else if (c.cle === 'etranger') { ok = x.cadre === 'etranger'; if (ok && x.pays) pays[x.pays] = 1; }
+        else if (c.cle === 'horsJci') { ok = x.cadre === 'hors_jci'; if (ok) noms[(x.cadre_nom || '?').toLowerCase()] = 1; }
+        if (ok) total += Math.min(h, cap);
       });
-    }, { threshold: 0.3 });
-    obs.observe(bar);
-  }());
-
-  /* ── 5. CHECKLIST HEURES DYNAMIQUES ───────────────────────── */
-  var hoursMap = {};
-  document.querySelectorAll('.formations-checklist input[data-heures]').forEach(function (cb) {
-    hoursMap[cb.value] = parseFloat(cb.getAttribute('data-heures')) || 0;
-  });
-  var checkboxes = document.querySelectorAll('.formations-checklist input[type="checkbox"]');
-  var selectedHoursEl = document.getElementById('selectedHours');
-
-  function updateSelectedHours() {
-    var total = 0;
-    checkboxes.forEach(function (cb) {
-      if (cb.checked) total += hoursMap[cb.value] || 0;
+      heures[c.cle] = Math.round(total * 10) / 10;
+      if (c.cadresMin) cadres[c.cle] = Object.keys(noms).length;
     });
-    if (selectedHoursEl) {
-      selectedHoursEl.textContent = total.toLocaleString('fr-FR', { minimumFractionDigits: 0 }) + ' h';
+    var mois = depuis ? (Date.now() - new Date(depuis).getTime()) / (30.44 * 864e5) : null;
+    var exig = next ? next.exigences.map(function (x) {
+      if (/mois minimum/i.test(x)) return mois == null ? 'encours' : (mois >= (next.delaiMois || 0) ? 'ok' : 'non');
+      return 'encours';
+    }) : [];
+    return { grade: fiche.grade, depuis: depuis ? dfr(depuis) : 'date non renseignée', heures: heures, cadres: cadres,
+      exigences: exig, cotisationAJour: !!fiche.cotisation_a_jour, vises: vises, next: next };
+  }
+
+  function checklist(D) {
+    var box = el('checklist'), sel = el('selectedHours');
+    if (!D.vises.length) { box.innerHTML = '<div class="fcheck-header">Aucun rapport visé depuis votre grade actuel</div>'; sel.textContent = '0 h'; return; }
+    var tot = D.vises.reduce(function (t, x) { return t + (Number(x.heures_retenues) || 0); }, 0);
+    box.innerHTML = '<div class="fcheck-header">Vos rapports visés depuis votre grade actuel<span>Total : ' + fmt(Math.round(tot * 10) / 10) + ' h</span></div>' +
+      D.vises.map(function (x) {
+        var cadre = { ol_propre: 'Dans votre OL', autre_ol: 'Autre OL', hors_jci: 'Hors cadre JCI' + (x.cadre_nom ? ' (' + x.cadre_nom + ')' : ''), etranger: 'Étranger' + (x.pays ? ' (' + x.pays + ')' : '') }[x.cadre] || '';
+        return '<label class="fcheck-item"><input type="checkbox" name="formations" value="' + x.id + '" checked data-heures="' + (Number(x.heures_retenues) || 0) + '">' +
+          '<div class="fcheck-item__info"><div class="fcheck-item__title">' + esc(x.theme || x.code_formation || 'Formation') + '</div>' +
+          '<div class="fcheck-item__meta">' + dfr(x.date_formation) + ' · Formateur ' + (x.role === 'principal' ? 'principal' : 'assistant') + (cadre ? ' · ' + esc(cadre) : '') + '</div></div>' +
+          '<span class="fcheck-item__hours">' + fmt(Number(x.heures_retenues) || 0) + ' h</span></label>';
+      }).join('');
+    function maj() {
+      var t = 0; box.querySelectorAll('input:checked').forEach(function (cb) { t += parseFloat(cb.getAttribute('data-heures')) || 0; });
+      sel.textContent = fmt(Math.round(t * 10) / 10) + ' h';
+    }
+    box.addEventListener('change', maj); maj();
+  }
+
+  function historique(dossiers) {
+    var tb = el('histBody');
+    el('histHead').textContent = dossiers.length ? dossiers.length + ' demande' + (dossiers.length > 1 ? 's' : '') + ' enregistrée' + (dossiers.length > 1 ? 's' : '') : 'Aucune demande enregistrée';
+    var lib = { brouillon: ['Brouillon', 'pending'], soumis: ['Soumis', 'pending'], en_examen: ['En examen', 'pending'], approuve: ['Approuvé', 'approved'], refuse: ['Refusé', 'refused'] };
+    tb.innerHTML = dossiers.length ? dossiers.map(function (d) {
+      var s = lib[d.statut] || [d.statut, 'pending'];
+      var h = (d.pieces && d.pieces.heures) != null ? fmt(d.pieces.heures) + ' h' : '—';
+      return '<tr><td data-label="Date">' + dfr(d.soumis_le || d.created_at) + '</td>' +
+        '<td data-label="Demande">' + sigle(d.grade_actuel) + ' → ' + sigle(d.grade_vise) + '</td>' +
+        '<td data-label="Heures soumises">' + h + '</td>' +
+        '<td data-label="Statut"><span class="hist-grade-badge hist-grade-badge--' + s[1] + '">' + s[0] + '</span></td>' +
+        '<td data-label="Décision"><span style="font-size:.78rem;color:var(--text-soft)">' + esc(d.commentaire_commission || (d.decision_le ? dfr(d.decision_le) : '—')) + '</span></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Vous n\'avez encore soumis aucun dossier.</td></tr>';
+    var enCours = dossiers.filter(function (d) { return d.statut === 'soumis' || d.statut === 'en_examen'; })[0];
+    var btn = el('submitCertBtn');
+    if (enCours) {
+      btn.disabled = true; btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = '✓ Dossier ' + sigle(enCours.grade_actuel) + ' → ' + sigle(enCours.grade_vise) + ' en cours d\'examen';
+      btn.style.background = 'var(--cert-green)';
     }
   }
-  checkboxes.forEach(function (cb) { cb.addEventListener('change', updateSelectedHours); });
-  updateSelectedHours();
+
+  function commission(s) {
+    var c = JCIAuth.client(), sec = document.querySelector('.committee-section');
+    if (!sec) return;
+    sec.hidden = !(s.commission || s.role >= 5);
+    if (sec.hidden) return;
+    c.from('dossiers_certification').select('id, formateur_nif, grade_actuel, grade_vise, statut, message, pieces, soumis_le')
+      .in('statut', ['soumis', 'en_examen']).order('soumis_le').then(function (r) {
+        var ds = r.data || [];
+        el('commSub').textContent = ds.length + ' dossier' + (ds.length > 1 ? 's' : '') + ' en attente';
+        if (!ds.length) { el('commBody').innerHTML = '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucun dossier en attente.</td></tr>'; return; }
+        Promise.all([
+          c.from('formateurs').select('nif, nom_complet, ol_id').in('nif', ds.map(function (d) { return d.formateur_nif; })),
+          c.from('organisations_locales').select('id, nom'),
+          c.from('votes_commission').select('dossier_id, membre_id, vote').in('dossier_id', ds.map(function (d) { return d.id; }))
+        ]).then(function (rr) {
+          var f = {}, o = {}, v = {};
+          (rr[0].data || []).forEach(function (x) { f[x.nif] = x; });
+          (rr[1].data || []).forEach(function (x) { o[x.id] = x.nom; });
+          (rr[2].data || []).forEach(function (x) { (v[x.dossier_id] = v[x.dossier_id] || []).push(x); });
+          el('commBody').innerHTML = ds.map(function (d) {
+            var fo = f[d.formateur_nif] || { nom_complet: 'NIF ' + d.formateur_nif };
+            var jours = d.soumis_le ? Math.floor((Date.now() - new Date(d.soumis_le).getTime()) / 864e5) : 0;
+            var vs = v[d.id] || [], pour = vs.filter(function (x) { return x.vote === 'pour'; }).length, contre = vs.filter(function (x) { return x.vote === 'contre'; }).length;
+            var aVote = vs.some(function (x) { return x.membre_id === s.userId; });
+            var actions = '';
+            if (s.commission && d.formateur_nif !== s.nif && !aVote)
+              actions += '<button class="comm-btn comm-btn--approve" data-vote="pour" data-id="' + d.id + '">Pour</button><button class="comm-btn comm-btn--refuse" data-vote="contre" data-id="' + d.id + '">Contre</button>';
+            if (s.role >= 5)
+              actions += '<button class="comm-btn comm-btn--approve" data-decision="1" data-id="' + d.id + '">✓ Approuver</button><button class="comm-btn comm-btn--refuse" data-decision="0" data-id="' + d.id + '">✕ Refuser</button>';
+            var initiales = fo.nom_complet.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+            return '<tr><td data-label="Formateur"><div class="comm-name-cell"><div class="comm-avatar" aria-hidden="true">' + esc(initiales) + '</div><div>' +
+              '<div class="comm-name">' + esc(fo.nom_complet) + '</div><div class="comm-ol">' + esc(fo.ol_id && o[fo.ol_id] ? 'JCI ' + o[fo.ol_id] : '') + ' · NIF ' + esc(d.formateur_nif) + '</div></div></div></td>' +
+              '<td data-label="Demande"><span class="comm-grade-arrow">' + sigle(d.grade_actuel) + ' <span class="arrow">→</span> ' + sigle(d.grade_vise) + '</span></td>' +
+              '<td data-label="Dossier" style="font-size:.78rem">' + ((d.pieces && d.pieces.heures) != null ? fmt(d.pieces.heures) + ' h · ' : '') + ((d.pieces && d.pieces.rapports) ? d.pieces.rapports.length + ' rapports' : '') +
+                (d.pieces && d.pieces.liens ? '<br><span title="' + esc(d.pieces.liens) + '">pièces : ' + esc(d.pieces.liens).slice(0, 60) + '</span>' : '') +
+                (d.message ? '<br><em>' + esc(d.message).slice(0, 120) + '</em>' : '') + '<br>Votes : ' + pour + ' pour · ' + contre + ' contre' + (aVote ? ' (vous avez voté)' : '') + '</td>' +
+              '<td data-label="Soumis il y a"><span class="comm-days' + (jours > 10 ? ' comm-days--urgent' : '') + '">' + (jours > 10 ? '⚠ ' : '') + jours + ' jour' + (jours > 1 ? 's' : '') + '</span></td>' +
+              '<td data-label="Actions"><div class="comm-actions">' + (actions || '—') + '</div></td></tr>';
+          }).join('');
+        });
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-vote],[data-decision]'); if (!b) return;
+    var c = JCIAuth.client(), s = etat.session, id = +b.getAttribute('data-id');
+    if (b.hasAttribute('data-vote')) {
+      b.disabled = true;
+      c.from('votes_commission').insert({ dossier_id: id, membre_id: s.userId, vote: b.getAttribute('data-vote') }).then(function (r) {
+        if (r.error) alert('Vote impossible : ' + r.error.message); commission(s);
+      });
+    } else {
+      var ok = b.getAttribute('data-decision') === '1';
+      var com = prompt(ok ? 'Approuver ce dossier ? Le grade du formateur sera mis à jour.\nCommentaire (facultatif) :' : 'Motif du refus (visible par le formateur) :', '');
+      if (com === null) return;
+      b.disabled = true;
+      c.rpc('decider_dossier', { p_id: id, p_approuve: ok, p_commentaire: com || null }).then(function (r) {
+        if (r.error) alert('Erreur : ' + r.error.message); commission(s);
+      });
+    }
+  });
+
+  function chargerDossiers(s) {
+    return JCIAuth.client().from('dossiers_certification').select('id, grade_actuel, grade_vise, statut, pieces, soumis_le, decision_le, commentaire_commission, created_at')
+      .eq('formateur_nif', s.nif).order('created_at', { ascending: false }).then(function (r) { historique(r.data || []); });
+  }
+
+  function personnel(visible) {
+    ['.postulation-card', '.cert-header .cert-kpis', '#histCard', '.cert-sidebar'].forEach(function (q) {
+      var x = document.querySelector(q); if (x) x.hidden = !visible;
+    });
+  }
+
+  document.addEventListener('jci:auth', function (e) {
+    var s = e.detail; if (!s || etat.rendu) return;
+    etat.rendu = true; etat.session = s;
+    var c = JCIAuth.client(); if (!c) return;
+    commission(s);
+    if (!s.nif) {
+      rendre({ grade: 'alpha', depuis: '', heures: {}, cadres: {}, exigences: [], cotisationAJour: false, vises: [] });
+      personnel(false);
+      el('noNifNote').hidden = false;
+      return;
+    }
+    Promise.all([
+      c.from('formateurs').select('nif, nom_complet, grade, grade_depuis, cotisation_a_jour, ol_id').eq('nif', s.nif).maybeSingle(),
+      c.from('rapports').select('id, theme, code_formation, role, cadre, cadre_nom, pays, date_formation, heures_retenues, visa').eq('formateur_nif', s.nif)
+    ]).then(function (r) {
+      var fiche = r[0].data;
+      if (!fiche || !fiche.grade) { personnel(false); el('noNifNote').hidden = false; el('noNifNote').textContent = 'Votre fiche formateur n\'a pas encore de grade enregistré : contactez difjcitogo@gmail.com.'; rendre({ grade: 'alpha', depuis: '', heures: {}, cadres: {}, exigences: [], cotisationAJour: false, vises: [] }); return; }
+      etat.fiche = fiche; etat.rapports = r[1].data || [];
+      var D = construire(fiche, etat.rapports);
+      rendre(D);
+      checklist(D);
+      el('gradeActuel').value = R.libelle(R.grade(fiche.grade));
+      el('nomFormateur').value = fiche.nom_complet;
+      el('olFormateur').value = s.ol ? (s.ol === 'INF' ? 'INF' : 'JCI ' + s.ol) : '—';
+      if (!D.next) { el('submitCertBtn').disabled = true; el('submitCertBtn').textContent = 'Grade le plus élevé atteint'; }
+      chargerDossiers(s);
+    }).catch(function (err) { console.error('Certification :', err); });
+  });
+
+  /* Soumission du dossier */
+  el('certForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = etat.session, f = etat.fiche, btn = el('submitCertBtn'), msg = el('certMsg');
+    if (!s || !f) return;
+    var next = R.suivant(f.grade);
+    if (!next || el('gradeCible').value !== next.cle) { msg.textContent = 'Choisissez le grade sollicité.'; return; }
+    var ids = [], h = 0;
+    el('checklist').querySelectorAll('input:checked').forEach(function (cb) { ids.push(+cb.value); h += parseFloat(cb.getAttribute('data-heures')) || 0; });
+    var liens = el('piecesLiens').value.trim();
+    if (!liens) { msg.textContent = 'Indiquez où la commission peut consulter vos pièces (lien de partage), ou écrivez « envoyées par e-mail ».'; el('piecesLiens').focus(); return; }
+    if (!confirm('Soumettre votre dossier ' + f.grade + ' → ' + next.cle + ' à la commission ?')) return;
+    btn.disabled = true; msg.textContent = '';
+    JCIAuth.client().from('dossiers_certification').insert({
+      formateur_nif: s.nif, grade_actuel: f.grade, grade_vise: next.cle, statut: 'soumis', soumis_le: new Date().toISOString(),
+      message: el('commentaire').value.trim().slice(0, 2000) || null,
+      pieces: { rapports: ids, heures: Math.round(h * 10) / 10, liens: liens.slice(0, 1000) }
+    }).then(function (r) {
+      if (r.error) { btn.disabled = false; msg.textContent = 'Envoi impossible : ' + r.error.message; return; }
+      msg.style.color = '#166534'; msg.textContent = 'Dossier transmis à la commission. Vous suivrez son examen dans l\'historique ci-dessous.';
+      chargerDossiers(s);
+    });
+  });
 
   /* ── 6. SCROLL FADE-UP ─────────────────────────────────────── */
   var fadeEls = document.querySelectorAll('.fade-up');
@@ -1983,59 +1937,6 @@
   } else {
     fadeEls.forEach(function (el) { el.classList.add('is-visible'); });
   }
-
-  /* ── 7. UPLOAD ZONES — aperçu nom de fichier ───────────────── */
-  document.querySelectorAll('.upload-zone input[type="file"]').forEach(function (input) {
-    input.addEventListener('change', function () {
-      var zone = input.closest('.upload-zone');
-      if (!zone || !input.files || !input.files.length) return;
-      var name = input.files[0].name;
-      var labelEl = zone.querySelector('.upload-zone__label');
-      var hintEl  = zone.querySelector('.upload-zone__hint');
-      if (labelEl) labelEl.textContent = labelEl.textContent.replace(' ✓', '') + ' ✓';
-      if (hintEl)  hintEl.textContent  = name;
-      zone.classList.add('upload-zone--done');
-    });
-  });
-
-  /* ── 8. SOUMISSION FORMULAIRE (prototype) ──────────────────── */
-  var certForm = document.getElementById('certForm');
-  if (certForm) {
-    certForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = document.getElementById('submitCertBtn');
-      if (btn) {
-        btn.textContent = '✓ Dossier soumis — En attente de validation';
-        btn.style.background = 'var(--cert-green)';
-        btn.disabled = true;
-        btn.setAttribute('aria-disabled', 'true');
-      }
-    });
-  }
-
-  /* ── 9. BOUTONS COMITÉ (prototype) ─────────────────────────── */
-  document.querySelectorAll('.comm-btn--approve').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var row = btn.closest('tr');
-      if (row) {
-        row.style.opacity = '.4';
-        row.style.transition = 'opacity .4s';
-        btn.textContent = '✓ Approuvé';
-        btn.disabled = true;
-      }
-    });
-  });
-  document.querySelectorAll('.comm-btn--refuse').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var row = btn.closest('tr');
-      if (row) {
-        row.style.opacity = '.4';
-        row.style.transition = 'opacity .4s';
-        btn.textContent = '✕ Refusé';
-        btn.disabled = true;
-      }
-    });
-  });
 
 }());
 </script>
