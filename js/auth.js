@@ -197,6 +197,7 @@
     if (/email not confirmed/i.test(m)) return 'Adresse e-mail non confirmée : cliquez sur le lien reçu par e-mail.';
     if (/already registered|already been registered|user already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse. Connectez-vous ou réinitialisez le mot de passe.';
     if (/password should be at least|weak password/i.test(m)) return 'Mot de passe trop faible : au moins 8 caractères, avec lettres et chiffres.';
+    if (/error sending|sending (confirmation|recovery|magic)/i.test(m)) return 'L\'e-mail n\'a pas pu être envoyé pour le moment. Réessayez un peu plus tard ; si le problème continue, écrivez à difjcitogo@gmail.com.';
     if (/rate limit|too many/i.test(m)) return 'Trop de tentatives. Réessayez dans quelques minutes.';
     if (/failed to fetch|network/i.test(m)) return 'Connexion au serveur impossible. Vérifiez votre accès Internet.';
     if (/invalid email|unable to validate email/i.test(m)) return 'Adresse e-mail invalide.';
