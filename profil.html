@@ -284,7 +284,17 @@
     .badges-grid { grid-template-columns: repeat(2, 1fr); }
     .history-item__right { display: none; }
   }
-  </style>
+  
+  /* Formulaire de rapport */
+  .rap-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.9rem 1rem; }
+  .rap-grid label { display:flex; flex-direction:column; gap:.3rem; font-size:.78rem; font-weight:600; color:var(--navy); }
+  .rap-grid .rap-full { grid-column:1/-1; }
+  .rap-grid input:not([type=checkbox]), .rap-grid select, .rap-grid textarea { font:inherit; font-weight:400; font-size:.88rem; padding:.55rem .75rem; border:1.5px solid rgba(11,31,58,.15); border-radius:8px; background:#fff; color:var(--text,#1f2937); }
+  .rap-grid input:focus, .rap-grid select:focus, .rap-grid textarea:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,146,42,.15); }
+  .rap-grid .rap-check { flex-direction:row; justify-content:flex-start; align-items:center; gap:.5rem; font-weight:500; align-self:end; padding-bottom:.6rem; }
+  .rap-grid .rq { color:#B91C1C; }
+  .rap-grid .rap-check input { width:auto; flex:0 0 auto; margin:0; accent-color:var(--gold); }
+</style>
 </head>
 <body>
 
@@ -410,6 +420,7 @@
       <nav class="profil-tabs" role="tablist" aria-label="Sections du profil">
         <button class="profil-tab is-active" role="tab" aria-selected="true"  id="btn-apercu"    aria-controls="tab-apercu"    onclick="switchTab('tab-apercu')">Vue d'ensemble</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-formations" aria-controls="tab-formations" onclick="switchTab('tab-formations')">Mes formations <span class="profil-tab__count" id="tabCount">0</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-rapport" aria-controls="tab-rapport" onclick="switchTab('tab-rapport')" hidden>Envoyer un rapport <span class="profil-tab__count" id="rapportCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
       </nav>
     </div>
@@ -539,6 +550,57 @@
               </div>
               <div id="histList" role="list"></div>
               <p style="padding:0 1.25rem 1.25rem;margin:0;font-size:.78rem;color:var(--text-soft)">Seules les heures des rapports visés par le DINF sont comptées. Un rapport manquant ou une erreur ? Écrivez à <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a>.</p>
+            </div>
+          </div>
+
+          <!-- ONGLET : ENVOYER UN RAPPORT -->
+          <div class="tab-panel" id="tab-rapport" role="tabpanel" aria-labelledby="btn-rapport">
+            <div class="info-card">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Envoyer un rapport d'animation</h2>
+              </div>
+              <div class="info-card__body">
+                <p style="margin:0 0 1rem;font-size:.85rem;color:var(--text-soft);line-height:1.6">
+                  Un rapport par formation animée. Il est transmis à la Direction de l'INF, qui le vise et fixe les heures retenues
+                  selon les plafonds du programme de certification. Les heures n'apparaissent dans votre progression qu'après le visa.
+                </p>
+                <form id="rapForm" novalidate class="rap-form">
+                  <div class="rap-grid">
+                    <label class="rap-full">Formation concernée
+                      <select id="rFormation"><option value="">— Formation hors programme du site —</option></select>
+                    </label>
+                    <label>Code de la formation<input id="rCode" maxlength="20" placeholder="ex. FP123"></label>
+                    <label><span>Thème <span class="rq">*</span></span><input id="rTheme" maxlength="200" required></label>
+                    <label><span>Date <span class="rq">*</span></span><input id="rDate" type="date" required></label>
+                    <label>Heure de début<input id="rDebut" type="time"></label>
+                    <label>Heure de fin<input id="rFin" type="time"></label>
+                    <label><span>Votre rôle <span class="rq">*</span></span>
+                      <select id="rRole" required><option value="principal">Formateur principal</option><option value="assistant">Formateur assistant</option></select>
+                    </label>
+                    <label><span>Cadre <span class="rq">*</span></span>
+                      <select id="rCadre" required>
+                        <option value="ol_propre">Dans mon OL</option>
+                        <option value="autre_ol">Dans une autre OL</option>
+                        <option value="hors_jci">Hors cadre JCI</option>
+                        <option value="etranger">À l'étranger (cadre JCI)</option>
+                      </select>
+                    </label>
+                    <label id="rOlWrap">OL organisatrice<select id="rOl"><option value="">—</option></select></label>
+                    <label id="rCadreNomWrap" hidden><span>Structure d'accueil <span class="rq">*</span></span><input id="rCadreNom" maxlength="150" placeholder="Association, école, entreprise…"></label>
+                    <label id="rPaysWrap" hidden><span>Pays <span class="rq">*</span></span><input id="rPays" maxlength="60"></label>
+                    <label>Nombre de participants<input id="rNb" type="number" min="0" max="2000"></label>
+                    <label class="rap-check"><input id="rEnLigne" type="checkbox"> Formation en ligne</label>
+                    <label class="rap-full">Preuves (lien vers la liste de présence, photos…)
+                      <input id="rPreuves" maxlength="500" placeholder="https://drive.google.com/…">
+                    </label>
+                    <label class="rap-full">Observations<textarea id="rObs" rows="3" maxlength="2000"></textarea></label>
+                  </div>
+                  <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;margin-top:1rem">
+                    <button type="submit" class="btn-primary" id="rEnvoyer" style="padding:.65rem 1.3rem;font-size:.88rem">Envoyer le rapport</button>
+                    <span id="rMsg" role="status" style="font-size:.85rem"></span>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
 
@@ -806,7 +868,7 @@ window.switchTab=function(targetId){
           var f = fo[p.formation_id] || {}; var av = f.date_prevue && f.date_prevue >= today;
           items.push({ role: p.role === 'principal' ? 'principal' : 'assistant', icone: av ? '📅' : '📝',
             titre: f.titre || 'Formation', date: f.date_prevue, ol: ols[f.ol_id],
-            etat: (p.statut === 'retenu' ? 'Retenu' : p.statut === 'refuse' ? 'Non retenu' : 'Positionnement proposé') + (av ? ' · à venir' : ' · rapport à envoyer'),
+            etat: (p.statut === 'retenu' ? 'Retenu' : p.statut === 'refuse' ? 'Non retenu' : 'Positionnement proposé') + (av ? ' · à venir' : (p.statut === 'refuse' ? '' : ' · rapport à envoyer (onglet « Envoyer un rapport »)')),
             heures: null, avenir: av });
         });
         ins.forEach(function (i) {
@@ -878,7 +940,109 @@ window.switchTab=function(targetId){
     var cle = s.userId + ':' + (s.nif || '') + ':' + s.grade;
     if (cle === cleCourante) return;
     cleCourante = cle; charger(s);
+    window.__rechargerProfil = function () { charger(JCIAuth.getSession()); };
   });
+})();
+</script>
+<script>
+/* ── Envoi d'un rapport d'animation ─────────────────────────── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('rapForm'); if (!form) return;
+  var fiche = null, formations = {}, pret = false;
+  var today = new Date().toISOString().slice(0, 10);
+  $('rDate').max = today;
+
+  function cadreUI() {
+    var v = $('rCadre').value;
+    $('rCadreNomWrap').hidden = v !== 'hors_jci';
+    $('rPaysWrap').hidden = v !== 'etranger';
+    $('rOlWrap').hidden = v === 'hors_jci' || v === 'etranger';
+  }
+  $('rCadre').addEventListener('change', cadreUI);
+
+  $('rFormation').addEventListener('change', function () {
+    var f = formations[this.value]; if (!f) return;
+    $('rCode').value = f.code || ''; $('rTheme').value = f.titre || '';
+    if (f.date_prevue && f.date_prevue <= today) $('rDate').value = f.date_prevue;
+    if (f.role) $('rRole').value = f.role;
+    if (f.ol_id) {
+      $('rOl').value = f.ol_id;
+      $('rCadre').value = fiche && fiche.ol_id === f.ol_id ? 'ol_propre' : 'autre_ol';
+    }
+    cadreUI();
+  });
+
+  function preparer(s) {
+    if (pret || !s || !s.nif) return; pret = true;
+    var btn = $('btn-rapport'); if (btn) btn.hidden = false;
+    var c = JCIAuth.client();
+    Promise.all([
+      c.from('formateurs').select('nif, grade, ol_id').eq('nif', s.nif).maybeSingle(),
+      c.from('organisations_locales').select('id, nom').order('id'),
+      c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif),
+      c.from('rapports').select('formation_id').eq('formateur_nif', s.nif)
+    ]).then(function (r) {
+      fiche = r[0].data;
+      $('rOl').innerHTML = '<option value="">—</option>' + (r[1].data || []).map(function (o) {
+        return '<option value="' + o.id + '">' + (o.nom === 'INF' ? 'INF (national)' : 'JCI ' + o.nom) + '</option>';
+      }).join('');
+      if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id;
+      var dejaRapport = {}; (r[3].data || []).forEach(function (x) { if (x.formation_id) dejaRapport[x.formation_id] = 1; });
+      var pos = (r[2].data || []).filter(function (p) { return p.statut !== 'refuse' && !dejaRapport[p.formation_id]; });
+      if (!pos.length) return;
+      c.from('formations').select('id, code, titre, date_prevue, ol_id').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
+        var roles = {}; pos.forEach(function (p) { roles[p.formation_id] = p.role; });
+        var l = (rf.data || []).filter(function (f) { return !f.date_prevue || f.date_prevue <= today; })
+          .sort(function (a, b) { return (b.date_prevue || '') < (a.date_prevue || '') ? -1 : 1; });
+        l.forEach(function (f) { f.role = roles[f.id]; formations[f.id] = f; });
+        $('rFormation').innerHTML = '<option value="">— Formation hors programme du site —</option>' + l.map(function (f) {
+          return '<option value="' + f.id + '">' + (f.date_prevue || '') + ' · ' + (f.code ? f.code + ' · ' : '') + (f.titre || 'Formation') + '</option>';
+        }).join('');
+        var nb = $('rapportCount'); if (nb) { nb.textContent = l.length; nb.hidden = !l.length; }
+      });
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = JCIAuth.getSession(), msg = $('rMsg'), v = function (id) { return $(id).value.trim(); };
+    msg.style.color = '#B91C1C';
+    if (!s || !s.nif) { msg.textContent = 'Votre compte doit être relié à votre fiche formateur.'; return; }
+    if (!v('rTheme') || !v('rDate')) { msg.textContent = 'Le thème et la date sont obligatoires.'; return; }
+    if (v('rDate') > today) { msg.textContent = 'La date ne peut pas être dans le futur.'; return; }
+    if (v('rDebut') && v('rFin') && v('rFin') <= v('rDebut')) { msg.textContent = 'L\'heure de fin doit suivre l\'heure de début.'; return; }
+    var cadre = v('rCadre');
+    if (cadre === 'hors_jci' && !v('rCadreNom')) { msg.textContent = 'Indiquez la structure d\'accueil (hors cadre JCI).'; return; }
+    if (cadre === 'etranger' && !v('rPays')) { msg.textContent = 'Indiquez le pays.'; return; }
+    var row = {
+      formateur_nif: s.nif, visa: 'en_attente',
+      formation_id: v('rFormation') ? +v('rFormation') : null,
+      code_formation: v('rCode') || null, theme: v('rTheme'),
+      grade_au_moment: fiche ? fiche.grade : null,
+      role: v('rRole'), cadre: cadre,
+      cadre_nom: cadre === 'hors_jci' ? v('rCadreNom') : null,
+      pays: cadre === 'etranger' ? v('rPays') : null,
+      ol_organisatrice_id: (cadre === 'ol_propre' || cadre === 'autre_ol') && v('rOl') ? +v('rOl') : null,
+      en_ligne: $('rEnLigne').checked,
+      date_formation: v('rDate'), heure_debut: v('rDebut') || null, heure_fin: v('rFin') || null,
+      nb_participants: v('rNb') ? +v('rNb') : null,
+      preuves: v('rPreuves') || null, observations: v('rObs') || null
+    };
+    var btn = $('rEnvoyer'); btn.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = 'var(--text-soft)';
+    JCIAuth.client().from('rapports').insert(row).then(function (r) {
+      btn.disabled = false;
+      if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = 'Envoi impossible : ' + r.error.message; return; }
+      msg.style.color = '#166534'; msg.textContent = '✓ Rapport transmis à la Direction de l\'INF. Il apparaît dans « Mes formations » en attente de visa.';
+      if (row.formation_id) { delete formations[row.formation_id]; $('rFormation').querySelector('option[value="' + row.formation_id + '"]').remove(); }
+      form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI();
+      if (window.__rechargerProfil) window.__rechargerProfil();
+    });
+  });
+
+  document.addEventListener('jci:auth', function (e) { preparer(e.detail); });
+  cadreUI();
 })();
 </script>
 <script src="js/ui.js"></script>

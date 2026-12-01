@@ -1542,16 +1542,22 @@
         afficherRapports();
       });
   }
+  function duree_h(x) {
+    if (!x.heure_debut || !x.heure_fin) return '';
+    var a = x.heure_debut.split(':'), b = x.heure_fin.split(':');
+    var d = (+b[0] * 60 + +b[1] - (+a[0] * 60 + +a[1])) / 60;
+    return d > 0 ? Math.round(d * 2) / 2 : '';
+  }
   function afficherRapports() {
     var f = $('rFiltre').value, l = rapports.filter(function (x) { return x.visa === f; });
     var cad = { ol_propre: 'propre OL', autre_ol: 'autre OL', hors_jci: 'hors JCI', etranger: 'étranger' };
     $('rapBody').innerHTML = l.length ? l.slice(0, 200).map(function (x) {
       var duree = x.heure_debut && x.heure_fin ? ' (' + x.heure_debut.slice(0, 5) + '–' + x.heure_fin.slice(0, 5) + ')' : '';
       return '<tr><td style="white-space:nowrap">' + dfr(x.date_formation) + '</td><td>' + esc(NOMS[x.formateur_nif] || x.formateur_nif) + '</td>' +
-        '<td>' + esc(x.theme || x.code_formation || '—') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
+        '<td>' + esc(x.theme || x.code_formation || '—') + (x.preuves ? '<br>' + (/^https?:\/\//.test(x.preuves) ? '<a href="' + esc(x.preuves) + '" target="_blank" rel="noopener" style="font-size:.74rem">preuves</a>' : '<span style="font-size:.74rem">' + esc(x.preuves) + '</span>') : '') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
         '<td style="font-size:.78rem">' + (x.role === 'principal' ? 'Principal' : 'Assistant') + ' · ' + (cad[x.cadre] || x.cadre || '') + (x.cadre_nom ? ' (' + esc(x.cadre_nom) + ')' : '') + duree + '</td>' +
         (x.visa === 'en_attente' && S.role >= 5
-          ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || '') + '" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues"></td>' +
+          ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || duree_h(x)) + '" title="Durée déclarée ; appliquez les plafonds du programme" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues"></td>' +
             '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-visa="' + x.id + '" data-ok="1">Viser</button><button class="adm-btn adm-btn--danger" type="button" data-visa="' + x.id + '" data-ok="0">Refuser</button></div></td>'
           : '<td>' + h(x.heures_retenues) + ' h</td><td>' + (x.visa === 'vise' ? '<span class="pill pill--green">Visé</span>' : x.visa === 'refuse' ? '<span class="pill pill--red">Refusé</span>' + (x.motif_refus ? '<br><span style="font-size:.74rem">' + esc(x.motif_refus) + '</span>' : '') : '<span class="pill pill--yellow">En attente</span>') + '</td>') + '</tr>';
     }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">Aucun rapport dans cette catégorie.</td></tr>';
