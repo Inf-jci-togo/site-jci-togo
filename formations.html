@@ -1237,7 +1237,7 @@
       $('emptyTitle').textContent = an === '2027' ? 'Le programme 2027 est en préparation' : 'Aucune formation ne correspond';
       $('emptyText').textContent = an === '2027'
         ? 'Les formations du mandat 2027 « Guider par nos valeurs » apparaîtront ici dès leur programmation par les OL et leur validation par l\'INF.'
-        : (state.session ? 'Modifiez les filtres pour élargir la recherche.' : 'Modifiez les filtres. Connectez-vous pour voir aussi les formations programmées non encore confirmées.');
+        : 'Modifiez les filtres pour élargir la recherche.';
     }
     // Indicateurs de l'année affichée
     var base = state.rows.filter(function (f) { return !an || String(f.date_prevue || '').slice(0, 4) === an; });
