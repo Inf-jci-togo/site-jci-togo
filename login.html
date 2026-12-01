@@ -371,7 +371,7 @@
       var back = null;
       try { back = sessionStorage.getItem('jciTogo_returnTo'); sessionStorage.removeItem('jciTogo_returnTo'); } catch (e) { /* */ }
       if (back && !/login\.html|profil\.html/.test(back)) { window.location.href = back; return; }
-      window.location.href = (s && s.role >= auth.ROLES.ADMIN_CONTENU) ? 'admin.html' : 'profil.html';
+      window.location.href = (s && s.role >= auth.ROLES.COORDINATEUR) ? 'admin.html' : 'profil.html';
     }
 
     if (!auth || !auth.client()) $('offlineNote').classList.add('is-visible');

@@ -92,7 +92,8 @@
       'sessions:create',
       'sessions:manage',
       'members:ol:view',
-      'members:ol:validate'
+      'members:ol:validate',
+      'view:admin'
     ],
 
     /* ADMIN_CONTENU (4) */
@@ -140,7 +141,7 @@
     PROTECTED_PAGES: {
       'profil.html'       : ROLES.MEMBRE,
       'certification.html': ROLES.FORMATEUR,
-      'admin.html'        : ROLES.ADMIN_CONTENU
+      'admin.html'        : ROLES.COORDINATEUR
     }
   });
 
@@ -706,10 +707,10 @@
         loginBtn.setAttribute('aria-label', 'Mon profil — ' + (session.prenom + ' ' + session.nom).trim());
       }
 
-      /* Lien admin : visible uniquement si rôle >= ADMIN_CONTENU */
+      /* Lien admin : visible uniquement si rôle >= COORDINATEUR (espace OL) */
       var adminLinks = document.querySelectorAll('a[href="admin.html"]');
       adminLinks.forEach(function (link) {
-        if (session && session.role >= ROLES.ADMIN_CONTENU) {
+        if (session && session.role >= ROLES.COORDINATEUR) {
           link.hidden = false;
           link.removeAttribute('aria-hidden');
         } else {
