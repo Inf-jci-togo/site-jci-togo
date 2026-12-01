@@ -1,0 +1,253 @@
+<!-- ================================================================
+     COMPOSANT : Navbar — JCI TOGO / Institut National de Formation
+     ================================================================
+     USAGE : Copier ce bloc en tout premier élément du <body>.
+             Les scripts inline gèrent :
+               • scroll-shadow (classe .navbar--scrolled)
+               • ouverture/fermeture du drawer mobile
+               • verrouillage du scroll body (nav-open)
+               • détection automatique de la page active
+     DÉPENDANCES : css/base.css · css/components.css
+     ================================================================ -->
+
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+
+    <!-- ── LOGO ──────────────────────────────────────────────── -->
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <!-- Monogramme SVG JCI dans le cercle or -->
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="19" cy="19" r="19" fill="#C4922A"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif"
+                font-size="11" font-weight="700" letter-spacing="0.5"
+                fill="#FFFFFF">JCI</text>
+        </svg>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">JCI TOGO</span>
+        <span class="navbar__logo-sub">Institut National de Formation</span>
+      </div>
+    </a>
+
+    <!-- ── NAVIGATION DESKTOP ───────────────────────────────── -->
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li>
+          <a href="index.html"         class="navbar__link" data-page="index">
+            Accueil
+          </a>
+        </li>
+        <li>
+          <a href="formations.html"    class="navbar__link" data-page="formations">
+            Formations
+          </a>
+        </li>
+        <li>
+          <a href="ol.html"            class="navbar__link" data-page="ol">
+            Organisation Locale
+          </a>
+        </li>
+        <li>
+          <a href="certification.html" class="navbar__link" data-page="certification">
+            Certification
+          </a>
+        </li>
+        <li>
+          <a href="ressources.html"    class="navbar__link" data-page="ressources">
+            Ressources
+          </a>
+        </li>
+        <li>
+          <a href="apropos.html"       class="navbar__link" data-page="apropos">
+            À propos
+          </a>
+        </li>
+        <li>
+          <a href="partenaires.html"   class="navbar__link" data-page="partenaires">
+            Partenaires
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- ── ACTIONS (connexion + burger) ─────────────────────── -->
+    <div class="navbar__actions">
+      <!-- Bouton connexion desktop -->
+      <a href="profil.html"
+         class="navbar__btn-login"
+         aria-label="Accéder à l'espace de connexion">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Se connecter
+      </a>
+
+      <!-- Hamburger mobile -->
+      <button
+        class="navbar__hamburger"
+        id="navToggle"
+        type="button"
+        aria-label="Ouvrir le menu de navigation"
+        aria-expanded="false"
+        aria-controls="navDrawer"
+      >
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </div><!-- /.navbar__inner -->
+
+  <!-- ── DRAWER MOBILE ─────────────────────────────────────── -->
+  <div
+    class="navbar__drawer"
+    id="navDrawer"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu de navigation"
+  >
+    <!-- Liens mobile -->
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li>
+          <a href="index.html"         class="navbar__drawer-link" data-page="index">
+            <span class="navbar__drawer-icon" aria-hidden="true">⌂</span>
+            Accueil
+          </a>
+        </li>
+        <li>
+          <a href="formations.html"    class="navbar__drawer-link" data-page="formations">
+            <span class="navbar__drawer-icon" aria-hidden="true">◈</span>
+            Formations
+          </a>
+        </li>
+        <li>
+          <a href="ol.html"            class="navbar__drawer-link" data-page="ol">
+            <span class="navbar__drawer-icon" aria-hidden="true">◉</span>
+            Organisation Locale
+          </a>
+        </li>
+        <li>
+          <a href="certification.html" class="navbar__drawer-link" data-page="certification">
+            <span class="navbar__drawer-icon" aria-hidden="true">✦</span>
+            Certification
+          </a>
+        </li>
+        <li>
+          <a href="ressources.html"    class="navbar__drawer-link" data-page="ressources">
+            <span class="navbar__drawer-icon" aria-hidden="true">⊞</span>
+            Ressources
+          </a>
+        </li>
+        <li>
+          <a href="apropos.html"       class="navbar__drawer-link" data-page="apropos">
+            <span class="navbar__drawer-icon" aria-hidden="true">ℹ</span>
+            À propos
+          </a>
+        </li>
+        <li>
+          <a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires">
+            <span class="navbar__drawer-icon" aria-hidden="true">❋</span>
+            Partenaires
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Pied du drawer : bouton connexion + mention -->
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Se connecter à la plateforme
+      </a>
+      <p class="navbar__drawer-mention">
+        Plateforme INF — Réservée aux membres JCI Togo
+      </p>
+    </div>
+  </div><!-- /.navbar__drawer -->
+
+</header><!-- /.navbar -->
+
+<!-- ── Espace compensatoire : empêche le hero de passer sous la navbar fixe ── -->
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+<script>
+/* ================================================================
+   Navbar — Comportements interactifs
+   Scroll · Hamburger · Drawer · Page active
+   Aucune dépendance externe, exécuté immédiatement.
+   ================================================================ */
+(function () {
+  'use strict';
+
+  const navbar  = document.getElementById('navbar');
+  const toggle  = document.getElementById('navToggle');
+  const drawer  = document.getElementById('navDrawer');
+
+  /* ── 1. SCROLL SHADOW ─────────────────────────────────────── */
+  function onScroll () {
+    navbar.classList.toggle('navbar--scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // état initial au chargement
+
+  /* ── 2. HAMBURGER TOGGLE ──────────────────────────────────── */
+  function openDrawer () {
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+    /* Accessibilité : focus sur le premier lien du drawer */
+    const firstLink = drawer.querySelector('.navbar__drawer-link');
+    if (firstLink) firstLink.focus();
+  }
+
+  function closeDrawer () {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+  }
+
+  toggle.addEventListener('click', function () {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeDrawer() : openDrawer();
+  });
+
+  /* ── 3. FERMETURE SUR CLIC LIEN / TOUCHE ESCAPE ──────────── */
+  drawer.querySelectorAll('.navbar__drawer-link, .navbar__drawer-cta')
+    .forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      closeDrawer();
+      toggle.focus(); // retour focus sur le bouton burger
+    }
+  });
+
+  /* ── 4. DÉTECTION DE LA PAGE ACTIVE ───────────────────────── */
+  /* Compare le nom du fichier courant (ex: "formations")
+     avec l'attribut data-page de chaque lien.             */
+  var currentFile = (
+    window.location.pathname.split('/').pop() || 'index.html'
+  ).replace('.html', '') || 'index';
+
+  document.querySelectorAll('[data-page]').forEach(function (el) {
+    if (el.dataset.page === currentFile) {
+      el.classList.add('is-active');
+      el.setAttribute('aria-current', 'page');
+    }
+  });
+
+}());
+</script>

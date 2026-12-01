@@ -1,0 +1,225 @@
+<!-- ================================================================
+     COMPOSANT : Footer — JCI TOGO / Institut National de Formation
+     ================================================================
+     USAGE : Copier ce bloc juste avant </body> dans chaque page.
+             Le script inline met à jour l'année de copyright.
+     DÉPENDANCES : css/base.css · css/components.css
+     ================================================================ -->
+
+<footer class="footer" role="contentinfo">
+
+  <!-- ── SÉPARATEUR DORÉ HAUT (rendu via ::before CSS) ──────── -->
+
+  <!-- ── CORPS DU FOOTER (4 colonnes) ─────────────────────── -->
+  <div class="footer__main">
+    <div class="container">
+      <div class="footer__grid">
+
+        <!-- ════ COLONNE 1 : Brand + tagline + social ════════ -->
+        <div class="footer__col footer__col--brand">
+
+          <!-- Logo identique à la navbar -->
+          <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+            <div class="footer__logo-badge" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="20" fill="#C4922A"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                      font-family="Cormorant Garamond, Georgia, serif"
+                      font-size="11.5" font-weight="700" letter-spacing="0.5"
+                      fill="#FFFFFF">JCI</text>
+              </svg>
+            </div>
+            <div class="footer__logo-text">
+              <span class="footer__logo-name">JCI TOGO</span>
+              <span class="footer__logo-sub">Institut National de Formation</span>
+            </div>
+          </a>
+
+          <!-- Tagline institutionnelle -->
+          <p class="footer__tagline">
+            Former des leaders engagés,<br>
+            bâtir un Togo meilleur.<br>
+            <em>Mandat 2027 · « Guider par nos valeurs »</em>
+          </p>
+
+          <!-- Réseaux sociaux -->
+          <div class="footer__social" aria-label="Retrouvez-nous sur les réseaux sociaux">
+
+            <a href="https://facebook.com/jcitogo"
+               class="footer__social-link"
+               aria-label="JCI Togo sur Facebook"
+               target="_blank"
+               rel="noopener noreferrer">
+              <!-- Icône Facebook -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+
+            <a href="https://instagram.com/jcitogo"
+               class="footer__social-link"
+               aria-label="JCI Togo sur Instagram"
+               target="_blank"
+               rel="noopener noreferrer">
+              <!-- Icône Instagram -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+
+            <a href="https://linkedin.com/company/jcitogo"
+               class="footer__social-link"
+               aria-label="JCI Togo sur LinkedIn"
+               target="_blank"
+               rel="noopener noreferrer">
+              <!-- Icône LinkedIn -->
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+
+          </div><!-- /.footer__social -->
+
+        </div><!-- /.footer__col--brand -->
+
+
+        <!-- ════ COLONNE 2 : Navigation ══════════════════════ -->
+        <div class="footer__col">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="index.html"         class="footer__link">Accueil</a></li>
+            <li><a href="formations.html"    class="footer__link">Formations</a></li>
+            <li><a href="ol.html"            class="footer__link">Organisation Locale</a></li>
+            <li><a href="certification.html" class="footer__link">Certification</a></li>
+            <li><a href="ressources.html"    class="footer__link">Ressources</a></li>
+            <li><a href="apropos.html"       class="footer__link">À propos</a></li>
+            <li><a href="partenaires.html"   class="footer__link">Partenaires</a></li>
+          </ul>
+        </div>
+
+
+        <!-- ════ COLONNE 3 : Organisation ════════════════════ -->
+        <div class="footer__col">
+          <h3 class="footer__heading">Organisation</h3>
+          <ul class="footer__links" role="list">
+            <li>
+              <a href="ol.html" class="footer__link">Organisations Locales</a>
+            </li>
+            <li>
+              <a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a>
+            </li>
+            <li>
+              <a href="profil.html" class="footer__link">Espace formateurs</a>
+            </li>
+            <li>
+              <a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a>
+            </li>
+            <li>
+              <a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a>
+            </li>
+            <li>
+              <a href="admin.html" class="footer__link">Administration</a>
+            </li>
+            <li>
+              <a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">
+                JCI International ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+
+
+        <!-- ════ COLONNE 4 : Contact ══════════════════════════ -->
+        <div class="footer__col">
+          <h3 class="footer__heading">Contact</h3>
+          <address class="footer__address">
+
+            <!-- Localisation -->
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Lomé, Togo</span>
+            </div>
+
+            <!-- Email -->
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">
+                difjcitogo@gmail.com
+              </a>
+            </div>
+
+            <!-- Téléphone -->
+            
+
+            <!-- Site web JCI Togo -->
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <a href="https://jcitogo.tg"
+                 class="footer__contact-link"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                www.jcitogo.tg ↗
+              </a>
+            </div>
+
+          </address>
+        </div><!-- /.footer__col -->
+
+      </div><!-- /.footer__grid -->
+    </div><!-- /.container -->
+  </div><!-- /.footer__main -->
+
+
+  <!-- ── BARRE COPYRIGHT ───────────────────────────────────── -->
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+
+        <p class="footer__copyright">
+          &copy; <span id="footerYear"></span>
+          JCI TOGO — Institut National de Formation.
+          Tous droits réservés.
+        </p>
+
+        <nav class="footer__legal" aria-label="Liens légaux">
+          <a href="#" class="footer__legal-link">Mentions légales</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="#" class="footer__legal-link">Confidentialité</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="#" class="footer__legal-link">Accessibilité</a>
+        </nav>
+
+      </div>
+    </div>
+  </div><!-- /.footer__bottom -->
+
+</footer><!-- /.footer -->
+
+<script>
+/* Année dynamique dans le copyright */
+(function () {
+  var el = document.getElementById('footerYear');
+  if (el) el.textContent = new Date().getFullYear();
+}());
+</script>

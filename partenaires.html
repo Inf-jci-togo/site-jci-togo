@@ -1,0 +1,615 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  JCI TOGO — Institut National de Formation (INF)            ║
+  ║  PAGE : Partenaires                                         ║
+  ║  Dépendances : css/base.css · css/components.css            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partenaires — JCI TOGO Institut National de Formation</title>
+  <meta name="description" content="Découvrez les partenaires institutionnels et entreprises qui soutiennent la JCI Togo dans sa mission de formation des leaders togolais.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+  /* ── PAGE HEADER ─────────────────────────────────────────── */
+  .part-header {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(2.5rem,5vw,4.5rem) 0 clamp(2rem,4vw,3.5rem);
+    position: relative; overflow: hidden;
+  }
+  .part-header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 50% 70% at 85% 50%, rgba(196,146,42,.1), transparent);
+    pointer-events:none;
+  }
+  .breadcrumb { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:1rem; }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .breadcrumb a:hover { color:var(--gold-light); }
+  .breadcrumb__sep { color:rgba(255,255,255,.3); }
+  .part-eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); margin-bottom:.9rem; }
+  .part-eyebrow::before { content:''; display:inline-block; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+  .part-header h1 { font-family:var(--font-serif); font-size:clamp(1.9rem,4vw,2.8rem); font-weight:700; color:#fff; margin:0 0 .75rem; line-height:1.15; }
+  .part-header__desc { font-size:clamp(.9rem,1.8vw,1rem); color:rgba(255,255,255,.72); max-width:620px; line-height:1.65; margin:0 0 1.75rem; }
+  .part-kpis { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .part-kpi { display:flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:var(--cream-light); backdrop-filter:blur(4px); }
+  .part-kpi__dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .part-kpi__dot--gold   { background:#FBD88A; }
+  .part-kpi__dot--silver { background:#C0C0C0; }
+  .part-kpi__dot--bronze { background:#CD7F32; }
+  .part-kpi__dot--green  { background:#4ADE80; }
+  .part-kpi strong { color:#fff; font-weight:600; }
+
+  /* ── NIVEAUX DE PARTENARIAT ──────────────────────────────── */
+  .tiers-section { background:#fff; padding:clamp(3rem,6vw,5rem) 0; }
+  .sec-label { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; }
+  .sec-label::before { content:''; display:inline-block; width:16px; height:2px; background:var(--gold); border-radius:2px; }
+  .sec-h2 { font-family:var(--font-serif); font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:var(--navy); margin:0 0 .5rem; }
+  .sec-divider { width:60px; height:3px; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); border-radius:2px; margin:.75rem 0 1.25rem; }
+  .tiers-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:2rem; }
+  @media(max-width:860px){ .tiers-grid { grid-template-columns:1fr; gap:1rem; } }
+
+  .tier-card { border-radius:16px; overflow:hidden; box-shadow:var(--shadow-md); position:relative; }
+  .tier-card--or     { border:2px solid #C4922A; }
+  .tier-card--argent { border:2px solid #9CA3AF; }
+  .tier-card--bronze { border:2px solid #CD7F32; }
+
+  .tier-card__header { padding:1.75rem 1.5rem 1.25rem; text-align:center; }
+  .tier-card--or     .tier-card__header { background:linear-gradient(135deg,var(--navy-dark),#1a3a6e); }
+  .tier-card--argent .tier-card__header { background:linear-gradient(135deg,#374151,#6B7280); }
+  .tier-card--bronze .tier-card__header { background:linear-gradient(135deg,#78350F,#B45309); }
+
+  .tier-card__crown { font-size:2rem; margin-bottom:.5rem; display:block; }
+  .tier-card__level { font-family:var(--font-serif); font-size:1.4rem; font-weight:700; color:#fff; margin:0 0 .3rem; }
+  .tier-card__sub   { font-size:.8rem; color:rgba(255,255,255,.6); }
+  .tier-card__badge {
+    display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    padding:.25rem .75rem; border-radius:50px; margin-top:.6rem;
+  }
+  .tier-card--or     .tier-card__badge { background:rgba(196,146,42,.25); color:var(--gold-light); border:1px solid rgba(196,146,42,.4); }
+  .tier-card--argent .tier-card__badge { background:rgba(156,163,175,.2); color:#E5E7EB; border:1px solid rgba(156,163,175,.3); }
+  .tier-card--bronze .tier-card__badge { background:rgba(205,127,50,.2); color:#FCD34D; border:1px solid rgba(205,127,50,.3); }
+
+  .tier-card__body { background:#fff; padding:1.5rem; }
+  .tier-avantage { display:flex; align-items:flex-start; gap:.65rem; padding:.45rem 0; border-bottom:1px solid var(--border); font-size:.84rem; color:var(--text); }
+  .tier-avantage:last-child { border-bottom:none; }
+  .tier-avantage__check { flex-shrink:0; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; color:#fff; margin-top:.05rem; }
+  .tier-card--or     .tier-avantage__check { background:var(--gold); }
+  .tier-card--argent .tier-avantage__check { background:#6B7280; }
+  .tier-card--bronze .tier-avantage__check { background:#CD7F32; }
+  .tier-card__footer { background:var(--cream); border-top:1px solid var(--border); padding:1rem 1.5rem; text-align:center; font-size:.8rem; color:var(--text-soft); }
+  .tier-card--or .tier-card__footer strong { color:var(--gold-dark); }
+
+  /* ── PARTNERS SECTIONS ───────────────────────────────────── */
+  .partners-section { padding:clamp(2.5rem,5vw,4rem) 0; }
+  .partners-section--alt { background:var(--cream); }
+
+  .tier-banner {
+    display:flex; align-items:center; gap:1rem; margin-bottom:2rem;
+    padding:.85rem 1.25rem; border-radius:12px;
+  }
+  .tier-banner--or     { background:linear-gradient(90deg,rgba(196,146,42,.1),rgba(196,146,42,.04)); border:1px solid rgba(196,146,42,.25); }
+  .tier-banner--argent { background:linear-gradient(90deg,rgba(156,163,175,.1),rgba(156,163,175,.04)); border:1px solid rgba(156,163,175,.25); }
+  .tier-banner--bronze { background:linear-gradient(90deg,rgba(205,127,50,.1),rgba(205,127,50,.04)); border:1px solid rgba(205,127,50,.25); }
+  .tier-banner__icon { font-size:1.5rem; flex-shrink:0; }
+  .tier-banner__title { font-family:var(--font-serif); font-size:1.1rem; font-weight:700; margin:0; }
+  .tier-banner--or     .tier-banner__title { color:var(--gold-dark); }
+  .tier-banner--argent .tier-banner__title { color:#374151; }
+  .tier-banner--bronze .tier-banner__title { color:#78350F; }
+  .tier-banner__sub { font-size:.8rem; color:var(--text-soft); margin:.15rem 0 0; }
+  .tier-banner__count {
+    margin-left:auto; font-size:.75rem; font-weight:700;
+    padding:.3rem .75rem; border-radius:50px;
+  }
+  .tier-banner--or     .tier-banner__count { background:rgba(196,146,42,.15); color:var(--gold-dark); }
+  .tier-banner--argent .tier-banner__count { background:rgba(156,163,175,.15); color:#374151; }
+  .tier-banner--bronze .tier-banner__count { background:rgba(205,127,50,.15); color:#78350F; }
+
+  /* ── OR PARTNERS (large cards) ───────────────────────────── */
+  .or-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:1.5rem; }
+  .or-card {
+    background:#fff; border:2px solid rgba(196,146,42,.2); border-radius:18px;
+    overflow:hidden; box-shadow:var(--shadow-md); transition:transform .25s var(--ease-out), box-shadow .25s;
+    display:flex; flex-direction:column;
+  }
+  .or-card:hover { transform:translateY(-5px); box-shadow:0 20px 50px rgba(0,0,0,.12); }
+  .or-card__top {
+    background:linear-gradient(135deg,var(--navy-dark),#1a3a6e);
+    padding:2rem; display:flex; align-items:center; gap:1rem; position:relative;
+  }
+  .or-card__top::after { content:'★ Or'; position:absolute; top:.85rem; right:.85rem; font-size:.65rem; font-weight:700; color:var(--gold-light); background:rgba(196,146,42,.2); border:1px solid rgba(196,146,42,.3); border-radius:50px; padding:.2rem .55rem; letter-spacing:.06em; text-transform:uppercase; }
+  .or-card__logo-wrap {
+    width:72px; height:72px; border-radius:14px; flex-shrink:0;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem; box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+  .or-card__name { font-family:var(--font-serif); font-size:1.1rem; font-weight:700; color:#fff; margin:0 0 .25rem; }
+  .or-card__sector { font-size:.78rem; color:rgba(255,255,255,.6); margin:0; }
+  .or-card__body { padding:1.5rem; flex:1; display:flex; flex-direction:column; }
+  .or-card__desc { font-size:.88rem; color:var(--text-soft); line-height:1.65; flex:1; margin:0 0 1.25rem; }
+  .or-card__meta { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.1rem; }
+  .or-card__tag { font-size:.73rem; font-weight:600; padding:.2rem .6rem; border-radius:6px; background:var(--cream); border:1px solid var(--border); color:var(--text-soft); }
+  .or-card__links { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; }
+  .or-card__site {
+    display:inline-flex; align-items:center; gap:.35rem;
+    font-size:.8rem; font-weight:600; color:var(--navy); text-decoration:none;
+    padding:.35rem .85rem; border-radius:8px; background:var(--cream); border:1.5px solid var(--border);
+    transition:all .18s;
+  }
+  .or-card__site:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .or-card__social { display:flex; gap:.4rem; }
+  .or-card__social a {
+    width:30px; height:30px; border-radius:7px; background:var(--cream); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:.65rem;
+    text-decoration:none; transition:all .15s;
+  }
+  .or-card__social a:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  /* ── ARGENT PARTNERS (medium cards) ─────────────────────── */
+  .argent-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.1rem; }
+  .argent-card {
+    background:#fff; border:1.5px solid var(--border); border-radius:14px;
+    overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .2s, box-shadow .2s;
+    display:flex; flex-direction:column;
+  }
+  .argent-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .argent-card__top {
+    background:linear-gradient(135deg,#374151,#4B5563);
+    padding:1.25rem; display:flex; align-items:center; gap:.85rem; position:relative;
+  }
+  .argent-card__top::after { content:'★ Argent'; position:absolute; top:.65rem; right:.65rem; font-size:.6rem; font-weight:700; color:#E5E7EB; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:50px; padding:.15rem .5rem; letter-spacing:.05em; }
+  .argent-card__logo {
+    width:52px; height:52px; border-radius:10px; background:#fff; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  .argent-card__name   { font-family:var(--font-serif); font-size:.95rem; font-weight:700; color:#fff; margin:0 0 .15rem; }
+  .argent-card__sector { font-size:.73rem; color:rgba(255,255,255,.55); }
+  .argent-card__body { padding:1.1rem; flex:1; display:flex; flex-direction:column; }
+  .argent-card__desc { font-size:.83rem; color:var(--text-soft); line-height:1.6; flex:1; margin:0 0 1rem; }
+  .argent-card__footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+  .argent-card__site {
+    display:inline-flex; align-items:center; gap:.3rem; font-size:.76rem; font-weight:600;
+    color:var(--navy); text-decoration:none; padding:.3rem .7rem; border-radius:7px;
+    background:var(--cream); border:1px solid var(--border); transition:all .15s;
+  }
+  .argent-card__site:hover { background:var(--navy); color:#fff; border-color:var(--navy); }
+
+  /* ── BRONZE PARTNERS (compact) ───────────────────────────── */
+  .bronze-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.85rem; }
+  .bronze-card {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:1.1rem; display:flex; align-items:center; gap:.85rem;
+    box-shadow:var(--shadow-sm); transition:transform .18s, box-shadow .18s;
+  }
+  .bronze-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .bronze-card__logo {
+    width:44px; height:44px; border-radius:10px; background:var(--cream); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+  }
+  .bronze-card__name { font-weight:700; color:var(--navy); font-size:.88rem; margin:0 0 .15rem; }
+  .bronze-card__sector { font-size:.73rem; color:var(--text-soft); margin:0 0 .3rem; }
+  .bronze-card__site { font-size:.72rem; color:var(--gold-dark); text-decoration:none; font-weight:500; }
+  .bronze-card__site:hover { text-decoration:underline; }
+
+  /* ── DEVENIR PARTENAIRE ──────────────────────────────────── */
+  .cta-section {
+    background:linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding:clamp(3rem,6vw,5rem) 0;
+    position:relative; overflow:hidden;
+  }
+  .cta-section::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 55% 70% at 80% 50%, rgba(196,146,42,.1), transparent);
+    pointer-events:none;
+  }
+  .cta-inner { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem); align-items:start; position:relative; }
+  @media(max-width:860px){ .cta-inner { grid-template-columns:1fr; } }
+
+  /* Form */
+  .partner-form { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:2rem; }
+  .pf-title { font-family:var(--font-serif); font-size:1.2rem; font-weight:700; color:#fff; margin:0 0 1.5rem; }
+  .pf-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .pf-row--full { grid-template-columns:1fr; }
+  @media(max-width:600px){ .pf-row { grid-template-columns:1fr; } }
+  .pf-group { display:flex; flex-direction:column; gap:.35rem; }
+  .pf-label { font-size:.78rem; font-weight:600; color:rgba(255,255,255,.7); letter-spacing:.02em; }
+  .pf-label span { color:var(--gold-light); }
+  .pf-input, .pf-select, .pf-textarea {
+    padding:.65rem .85rem; border:1.5px solid rgba(255,255,255,.15); border-radius:8px;
+    font-size:.87rem; font-family:var(--font-sans); color:#fff;
+    background:rgba(255,255,255,.06); transition:border-color .2s, box-shadow .2s; outline:none;
+    width:100%; box-sizing:border-box;
+  }
+  .pf-input::placeholder, .pf-textarea::placeholder { color:rgba(255,255,255,.35); }
+  .pf-input:focus, .pf-select:focus, .pf-textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(196,146,42,.15); }
+  .pf-select option { background:#1a3a6e; color:#fff; }
+  .pf-textarea { min-height:100px; resize:vertical; }
+  .pf-btn {
+    width:100%; padding:.9rem 1.5rem; background:var(--gold); color:#fff;
+    border:none; border-radius:10px; font-size:.95rem; font-weight:600;
+    font-family:var(--font-sans); cursor:pointer; margin-top:1rem;
+    transition:background .2s, transform .15s;
+    display:flex; align-items:center; justify-content:center; gap:.6rem;
+  }
+  .pf-btn:hover { background:var(--gold-dark); transform:translateY(-1px); }
+
+  /* CTA info side */
+  .cta-info { color:#fff; }
+  .cta-info h2 { font-family:var(--font-serif); font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700; margin:0 0 .5rem; }
+  .cta-info__sub { font-size:var(--gold-light); color:var(--gold-light); font-size:.85rem; font-weight:600; margin:0 0 1rem; letter-spacing:.08em; text-transform:uppercase; display:flex; align-items:center; gap:.5rem; }
+  .cta-info__sub::before { content:''; width:16px; height:2px; background:var(--gold); border-radius:2px; }
+  .cta-info p { font-size:.9rem; color:rgba(255,255,255,.72); line-height:1.7; margin:0 0 1.25rem; }
+  .why-list { list-style:none; padding:0; margin:0 0 1.5rem; }
+  .why-list li { display:flex; align-items:flex-start; gap:.65rem; padding:.45rem 0; font-size:.87rem; color:rgba(255,255,255,.8); }
+  .why-list li::before { content:'✓'; color:var(--gold-light); font-weight:700; flex-shrink:0; margin-top:.05rem; }
+  .contact-box { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:1.1rem; font-size:.83rem; color:rgba(255,255,255,.7); }
+  .contact-box strong { color:#fff; }
+  .contact-box a { color:var(--gold-light); text-decoration:none; }
+  .contact-box a:hover { text-decoration:underline; }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────── */
+  .fade-up { opacity:0; transform:translateY(22px); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .fade-up.is-visible { opacity:1; transform:none; }
+
+  @media(max-width:600px){
+    .or-grid     { grid-template-columns:1fr; }
+    .argent-grid { grid-template-columns:1fr; }
+    .bronze-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:400px){
+    .bronze-grid { grid-template-columns:1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="19" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFF">JCI</text></svg>
+      </div>
+      <div class="navbar__logo-text"><span class="navbar__logo-name">JCI TOGO</span><span class="navbar__logo-sub">Institut National de Formation</span></div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>Se connecter à la plateforme</a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+<section class="part-header" aria-labelledby="part-page-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="index.html">Accueil</a><span class="breadcrumb__sep">/</span><span aria-current="page">Partenaires</span></nav>
+    <span class="part-eyebrow">Nos partenaires</span>
+    <h1 id="part-page-title">Partenaires &amp; Soutiens</h1>
+    <p class="part-header__desc">
+      La JCI Togo remercie chaleureusement les entreprises, institutions et organisations
+      qui croient en notre mission de formation des leaders togolais et soutiennent nos actions
+      au quotidien.
+    </p>
+    <div class="part-kpis" role="list">
+      <div class="part-kpi" role="listitem"><span class="part-kpi__dot part-kpi__dot--gold"></span>Mandat 2027 : partenaires <strong>à annoncer</strong></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ NIVEAUX DE PARTENARIAT ════════════════════════════════ -->
+<section class="tiers-section" aria-labelledby="tiers-title">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;max-width:640px;margin:0 auto 0">
+      <span class="sec-label">Programmes de partenariat</span>
+      <h2 class="sec-h2" id="tiers-title">Trois niveaux d'engagement</h2>
+      <div class="sec-divider" style="margin:.75rem auto" aria-hidden="true"></div>
+      <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0">
+        Choisissez le niveau de partenariat adapté à votre organisation et bénéficiez
+        d'une visibilité optimale auprès de notre réseau de 500+ membres à travers le Togo.
+      </p>
+    </div>
+    <div class="tiers-grid fade-up" role="list" aria-label="Niveaux de partenariat disponibles">
+
+      <!-- Or -->
+      <div class="tier-card tier-card--or" role="listitem">
+        <div class="tier-card__header">
+          <span class="tier-card__crown" aria-hidden="true">👑</span>
+          <div class="tier-card__level">Partenaire Or</div>
+          <div class="tier-card__sub">Partenariat premium — Visibilité maximale</div>
+          <span class="tier-card__badge">Niveau 1</span>
+        </div>
+        <div class="tier-card__body">
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo grand format en page d'accueil et toutes les communications</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Page dédiée sur le site JCI Togo avec présentation complète</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Présence physique (stand/banner) à tous les événements nationaux</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mentions régulières sur les réseaux sociaux (Facebook, Instagram, LinkedIn)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Rapport d'impact annuel avec données sur l'audience atteinte</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Accès aux données agrégées des formations et certifications</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation aux sessions de formation pour vos collaborateurs</div>
+        </div>
+        <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="color:var(--gold-dark);text-decoration:none"><strong>difjcitogo@gmail.com</strong></a></div>
+      </div>
+
+      <!-- Argent -->
+      <div class="tier-card tier-card--argent" role="listitem">
+        <div class="tier-card__header">
+          <span class="tier-card__crown" aria-hidden="true">🥈</span>
+          <div class="tier-card__level">Partenaire Argent</div>
+          <div class="tier-card__sub">Partenariat intermédiaire</div>
+          <span class="tier-card__badge">Niveau 2</span>
+        </div>
+        <div class="tier-card__body">
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo et lien sur la page Partenaires du site JCI Togo</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention dans le rapport annuel d'activités</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mentions sur les réseaux sociaux (2 fois/trimestre)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation aux événements et congrès nationaux</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Affichage du logo sur les supports de formation</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Newsletter JCI Togo envoyée à vos équipes</div>
+        </div>
+        <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="text-decoration:none;color:inherit">difjcitogo@gmail.com</a></div>
+      </div>
+
+      <!-- Bronze -->
+      <div class="tier-card tier-card--bronze" role="listitem">
+        <div class="tier-card__header">
+          <span class="tier-card__crown" aria-hidden="true">🥉</span>
+          <div class="tier-card__level">Partenaire Bronze</div>
+          <div class="tier-card__sub">Partenariat de soutien</div>
+          <span class="tier-card__badge">Niveau 3</span>
+        </div>
+        <div class="tier-card__body">
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo et lien sur la page Partenaires</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention dans le rapport annuel</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention sur les réseaux sociaux (1 fois/semestre)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation au congrès national annuel</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Accès aux publications JCI Togo</div>
+        </div>
+        <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="text-decoration:none;color:inherit">difjcitogo@gmail.com</a></div>
+      </div>
+
+    </div><!-- /.tiers-grid -->
+  </div>
+</section>
+
+
+<!-- ═══ PARTENAIRES 2027 ═══════════════════════════════════════ -->
+<section class="partners-section" aria-labelledby="p2027-title">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto;text-align:center;background:#fff;border:1px solid rgba(196,146,42,.3);border-radius:16px;padding:2.5rem 2rem;box-shadow:0 4px 18px rgba(11,31,58,.06)">
+      <div aria-hidden="true" style="font-size:2rem;margin-bottom:.5rem">🤝</div>
+      <h2 id="p2027-title" style="font-family:var(--font-serif);font-size:1.9rem;color:var(--navy);margin:0 0 .6rem">Partenaires du mandat 2027</h2>
+      <p style="color:var(--text-soft,#5b6472);line-height:1.7;margin:0 0 1.4rem">
+        Les partenaires qui accompagnent la JCI Togo et l'Institut National de Formation pour le mandat 2027,
+        « Guider par nos valeurs », seront présentés ici dès la signature des conventions.
+      </p>
+      <a href="#devenir-partenaire" class="btn-primary" style="display:inline-flex">Devenir partenaire</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ DEVENEZ PARTENAIRE ════════════════════════════════════ -->
+<section class="cta-section" id="devenir-partenaire" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-inner fade-up">
+
+      <!-- Info côté gauche -->
+      <div class="cta-info">
+        <span class="cta-info__sub">Rejoindre nos partenaires</span>
+        <h2 id="cta-title">Devenez partenaire<br>de JCI Togo</h2>
+        <p>
+          Associez votre image à la principale organisation de développement
+          du leadership juvénile au Togo. En devenant partenaire JCI Togo,
+          vous investissez dans la formation de la prochaine génération
+          de leaders togolais.
+        </p>
+        <ul class="why-list" role="list" aria-label="Raisons de devenir partenaire">
+          <li role="listitem">Visibilité auprès de 500+ leaders en devenir à travers le Togo</li>
+          <li role="listitem">Réseau de 13 Organisations Locales dans les principales villes</li>
+          <li role="listitem">Association à des valeurs de leadership, d'éthique et d'engagement</li>
+          <li role="listitem">Accès privilégié à une communauté de professionnels engagés</li>
+          <li role="listitem">Contribution directe au développement socio-économique du Togo</li>
+          <li role="listitem">Présence aux événements JCI nationaux et internationaux</li>
+        </ul>
+        <div class="contact-box">
+          <strong>Besoin d'informations complémentaires ?</strong><br>
+          Contactez notre Direction des Partenariats :<br>
+          📧 <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a>
+        </div>
+      </div>
+
+      <!-- Formulaire côté droit -->
+      <div class="partner-form" role="form" aria-label="Formulaire de candidature partenaire">
+        <h3 class="pf-title">Formulaire de candidature</h3>
+        <form id="partnerForm" novalidate>
+          <div class="pf-row">
+            <div class="pf-group">
+              <label class="pf-label" for="orgName">Organisation <span aria-label="obligatoire">*</span></label>
+              <input class="pf-input" id="orgName" type="text" placeholder="Nom de votre organisation" required aria-required="true">
+            </div>
+            <div class="pf-group">
+              <label class="pf-label" for="orgSector">Secteur d'activité <span aria-label="obligatoire">*</span></label>
+              <select class="pf-select" id="orgSector" required aria-required="true">
+                <option value="">— Sélectionner —</option>
+                <option value="banque">Banque &amp; Finance</option>
+                <option value="telecom">Télécommunications</option>
+                <option value="education">Éducation &amp; Formation</option>
+                <option value="industrie">Industrie &amp; Commerce</option>
+                <option value="ong">ONG &amp; Institutions</option>
+                <option value="media">Médias &amp; Communication</option>
+                <option value="tech">Technologie &amp; Digital</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-group">
+              <label class="pf-label" for="contactName">Votre nom <span aria-label="obligatoire">*</span></label>
+              <input class="pf-input" id="contactName" type="text" placeholder="Prénom Nom" required>
+            </div>
+            <div class="pf-group">
+              <label class="pf-label" for="contactRole">Fonction</label>
+              <input class="pf-input" id="contactRole" type="text" placeholder="Directeur, DG, RH…">
+            </div>
+          </div>
+          <div class="pf-row">
+            <div class="pf-group">
+              <label class="pf-label" for="contactEmail">E-mail professionnel <span aria-label="obligatoire">*</span></label>
+              <input class="pf-input" id="contactEmail" type="email" placeholder="vous@organisation.tg" required>
+            </div>
+            <div class="pf-group">
+              <label class="pf-label" for="contactPhone">Téléphone</label>
+              <input class="pf-input" id="contactPhone" type="tel" placeholder="+228 90 00 00 00">
+            </div>
+          </div>
+          <div class="pf-row pf-row--full">
+            <div class="pf-group">
+              <label class="pf-label" for="tierSouhaite">Niveau de partenariat souhaité <span aria-label="obligatoire">*</span></label>
+              <select class="pf-select" id="tierSouhaite" required>
+                <option value="">— Choisir un niveau —</option>
+                <option value="or">🥇 Partenaire Or — Visibilité maximale</option>
+                <option value="argent">🥈 Partenaire Argent — Intermédiaire</option>
+                <option value="bronze">🥉 Partenaire Bronze — Soutien</option>
+              </select>
+            </div>
+          </div>
+          <div class="pf-row pf-row--full">
+            <div class="pf-group">
+              <label class="pf-label" for="partMessage">Message &amp; motivations <span aria-label="obligatoire">*</span></label>
+              <textarea class="pf-textarea" id="partMessage" placeholder="Présentez votre organisation et vos motivations à rejoindre le réseau des partenaires JCI Togo…" required aria-required="true"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="pf-btn" id="partnerSubmitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            Envoyer la candidature
+          </button>
+        </form>
+      </div><!-- /.partner-form -->
+
+    </div><!-- /.cta-inner -->
+  </div>
+</section>
+
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" fill="#FFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li><a href="certification.html" class="footer__link">Certification</a></li><li><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var nb=document.getElementById('navbar'),tg=document.getElementById('navToggle'),dr=document.getElementById('navDrawer');
+  function sc(){ nb.classList.toggle('navbar--scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  function open(){ tg.setAttribute('aria-expanded','true'); tg.classList.add('is-open'); dr.classList.add('is-open'); dr.setAttribute('aria-hidden','false'); document.body.classList.add('nav-open'); var f=dr.querySelector('.navbar__drawer-link'); if(f)f.focus(); }
+  function close(){ tg.setAttribute('aria-expanded','false'); tg.classList.remove('is-open'); dr.classList.remove('is-open'); dr.setAttribute('aria-hidden','true'); document.body.classList.remove('nav-open'); }
+  tg.addEventListener('click',function(){ tg.getAttribute('aria-expanded')==='true'?close():open(); });
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){ l.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dr.classList.contains('is-open')){ close(); tg.focus(); } });
+  var cf=(window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){ if(el.dataset.page===cf){ el.classList.add('is-active'); el.setAttribute('aria-current','page'); } });
+  var y=document.getElementById('footerYear'); if(y) y.textContent=new Date().getFullYear();
+
+  /* Formulaire partenaire (prototype) */
+  var pf=document.getElementById('partnerForm');
+  if(pf){
+    pf.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=document.getElementById('partnerSubmitBtn');
+      var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+      var org=v('orgName'),sect=v('orgSector'),nom=v('contactName'),role=v('contactRole'),mail=v('contactEmail'),tel=v('contactPhone'),niv=v('tierSouhaite'),msg=v('partMessage');
+      var manque=!org||!sect||!nom||!niv||!msg||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+      var note=document.getElementById('partnerFormNote');
+      if(!note){note=document.createElement('p');note.id='partnerFormNote';note.setAttribute('role','status');note.style.cssText='margin:.75rem 0 0;font-size:.85rem;line-height:1.5';btn.parentNode.insertBefore(note,btn.nextSibling);}
+      if(manque){note.style.color='#B91C1C';note.textContent='Merci de remplir tous les champs marqués d\'un astérisque, avec une adresse e-mail valide.';return;}
+      var c=window.JCIAuth&&JCIAuth.client();
+      if(!c){note.style.color='#B91C1C';note.textContent='Envoi impossible pour le moment (connexion Internet ?). Vous pouvez écrire à difjcitogo@gmail.com.';return;}
+      btn.disabled=true;var lib=btn.innerHTML;btn.textContent='Envoi…';
+      c.from('messages_contact').insert({type:'partenaire',nom:(nom+(role?' — '+role:'')+' · '+org).slice(0,300),email:mail.slice(0,200),telephone:tel.slice(0,40)||null,
+        message:('Secteur : '+sect+'\nNiveau souhaité : '+niv+'\n\n'+msg).slice(0,4000)})
+      .then(function(r){
+        if(r.error){btn.disabled=false;btn.innerHTML=lib;note.style.color='#B91C1C';note.textContent='L\'envoi a échoué. Réessayez, ou écrivez à difjcitogo@gmail.com.';return;}
+        pf.reset();btn.textContent='✓ Candidature envoyée';btn.style.background='#16A34A';
+        note.style.color='#166534';note.textContent='Merci ! La Direction de l\'INF a bien reçu votre candidature et reviendra vers vous.';
+      });
+    });
+  }
+
+  /* Fade-up */
+  var fels=document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); fo.unobserve(e.target); } }); },{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+    fels.forEach(function(el){ fo.observe(el); });
+  } else { fels.forEach(function(el){ el.classList.add('is-visible'); }); }
+}());
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

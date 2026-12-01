@@ -1,0 +1,886 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  JCI TOGO — Institut National de Formation (INF)            ║
+  ║  PAGE : Ressources pédagogiques                             ║
+  ║  Dépendances : css/base.css · css/components.css            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ressources pédagogiques — JCI TOGO INF</title>
+  <meta name="description" content="Bibliothèque complète des ressources pédagogiques INF : modules de formation, guides, vidéos, outils pour formateurs JCI Togo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+  /* ── PAGE HEADER ─────────────────────────────────────────── */
+  .res-header {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);
+    position: relative; overflow: hidden;
+  }
+  .res-header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 55% 75% at 85% 50%, rgba(196,146,42,.09), transparent);
+    pointer-events:none;
+  }
+  .breadcrumb { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:1rem; }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .breadcrumb a:hover { color:var(--gold-light); }
+  .breadcrumb__sep { color:rgba(255,255,255,.3); }
+  .res-header__eyebrow {
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--gold-light); margin-bottom:.9rem;
+  }
+  .res-header__eyebrow::before { content:''; display:inline-block; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+  .res-header h1 {
+    font-family:var(--font-serif); font-size:clamp(1.9rem,4vw,2.8rem); font-weight:700;
+    color:#fff; margin:0 0 .75rem; line-height:1.15;
+  }
+  .res-header__desc { font-size:clamp(.9rem,1.8vw,1rem); color:rgba(255,255,255,.7); max-width:600px; line-height:1.6; margin:0; }
+  .res-kpis { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem; }
+  .res-kpi {
+    display:flex; align-items:center; gap:.55rem;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13);
+    border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:var(--cream-light);
+    backdrop-filter:blur(4px);
+  }
+  .res-kpi__dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .res-kpi__dot--gold  { background:var(--gold-light); }
+  .res-kpi__dot--green { background:#4ADE80; }
+  .res-kpi__dot--blue  { background:#60A5FA; }
+  .res-kpi__dot--purple{ background:#C084FC; }
+  .res-kpi strong { color:#fff; font-weight:600; }
+
+  /* ── FILTER BAR ──────────────────────────────────────────── */
+  .filter-bar {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:.85rem 0; position:sticky; top:64px; z-index:90;
+    box-shadow:0 2px 12px rgba(0,0,0,.06);
+  }
+  .filter-bar__inner { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .filter-bar__label { font-size:.78rem; font-weight:600; color:var(--text-soft); white-space:nowrap; flex-shrink:0; }
+  .filter-chips { display:flex; gap:.4rem; flex-wrap:wrap; flex:1; }
+  .fchip {
+    padding:.35rem .85rem; border-radius:50px; font-size:.8rem; font-weight:500;
+    background:var(--cream); border:1.5px solid var(--border); color:var(--text-soft);
+    cursor:pointer; transition:all .18s; white-space:nowrap;
+  }
+  .fchip:hover, .fchip.is-active {
+    background:var(--navy); border-color:var(--navy); color:#fff;
+  }
+  .filter-bar__search {
+    display:flex; align-items:center; gap:.5rem;
+    border:1.5px solid var(--border); border-radius:8px;
+    padding:.35rem .75rem; background:#fff;
+    transition:border-color .2s;
+  }
+  .filter-bar__search:focus-within { border-color:var(--gold); }
+  .filter-bar__search svg { width:14px; height:14px; color:var(--text-soft); flex-shrink:0; }
+  .filter-bar__search input {
+    border:none; outline:none; font-size:.82rem; font-family:var(--font-sans);
+    color:var(--text); background:transparent; width:160px;
+  }
+  .filter-count { font-size:.78rem; color:var(--text-soft); white-space:nowrap; flex-shrink:0; }
+  .filter-count strong { color:var(--navy); }
+
+  /* ── BODY LAYOUT ─────────────────────────────────────────── */
+  .res-body { padding:clamp(2rem,4vw,3.5rem) 0 4rem; }
+  .res-layout { display:grid; grid-template-columns:1fr 300px; gap:2rem; align-items:start; }
+  @media(max-width:1040px){ .res-layout { grid-template-columns:1fr; } }
+
+  /* ── SECTION TITLES ──────────────────────────────────────── */
+  .sec-title {
+    font-family:var(--font-serif); font-size:1.3rem; font-weight:700; color:var(--navy);
+    margin:0 0 1.25rem; padding-bottom:.65rem; border-bottom:2px solid var(--border);
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .sec-title__icon {
+    width:30px; height:30px; border-radius:8px;
+    background:rgba(196,146,42,.12); display:flex; align-items:center; justify-content:center;
+    font-size:.95rem; flex-shrink:0;
+  }
+
+  /* ── MODULE CARDS GRID ───────────────────────────────────── */
+  .modules-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+    gap:1.25rem;
+    margin-bottom:2.5rem;
+  }
+  .mcard {
+    background:#fff; border:1px solid var(--border); border-radius:14px;
+    overflow:hidden; box-shadow:var(--shadow-sm);
+    transition:transform .22s var(--ease-out), box-shadow .22s;
+    display:flex; flex-direction:column;
+  }
+  .mcard:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .mcard__band { height:4px; }
+  .mcard__band--leadership   { background:linear-gradient(90deg,#1D4ED8,#3B82F6); }
+  .mcard__band--communication{ background:linear-gradient(90deg,#7C3AED,#A78BFA); }
+  .mcard__band--entrepreneuriat{ background:linear-gradient(90deg,#D97706,#F59E0B); }
+  .mcard__band--management   { background:linear-gradient(90deg,#0B1F3A,#2563EB); }
+  .mcard__band--developpement{ background:linear-gradient(90deg,#059669,#34D399); }
+  .mcard__body { padding:1.25rem; flex:1; display:flex; flex-direction:column; }
+  .mcard__header { display:flex; align-items:flex-start; gap:.85rem; margin-bottom:.85rem; }
+  .mcard__icon {
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; font-size:1.3rem; flex-shrink:0;
+  }
+  .mcard__icon--leadership    { background:#DBEAFE; }
+  .mcard__icon--communication { background:#EDE9FE; }
+  .mcard__icon--entrepreneuriat{ background:#FEF3C7; }
+  .mcard__icon--management    { background:#DBEAFE; }
+  .mcard__icon--developpement { background:#D1FAE5; }
+  .mcard__title { font-family:var(--font-serif); font-size:1rem; font-weight:700; color:var(--navy); margin:0 0 .3rem; line-height:1.25; }
+  .mcard__theme {
+    display:inline-block; font-size:.7rem; font-weight:600; padding:.18rem .55rem;
+    border-radius:5px; letter-spacing:.04em; text-transform:uppercase;
+  }
+  .mcard__theme--leadership    { background:#DBEAFE; color:#1D4ED8; }
+  .mcard__theme--communication { background:#EDE9FE; color:#7C3AED; }
+  .mcard__theme--entrepreneuriat{ background:#FEF3C7; color:#92400E; }
+  .mcard__theme--management    { background:#DBEAFE; color:#0B1F3A; }
+  .mcard__theme--developpement { background:#D1FAE5; color:#065F46; }
+  .mcard__desc { font-size:.83rem; color:var(--text-soft); line-height:1.55; flex:1; margin:.65rem 0 1rem; }
+  .mcard__meta { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .mcard__format {
+    display:inline-flex; align-items:center; gap:.3rem;
+    font-size:.72rem; font-weight:600; padding:.2rem .55rem; border-radius:6px;
+  }
+  .mcard__format--pdf   { background:#FEE2E2; color:#991B1B; }
+  .mcard__format--video { background:#DBEAFE; color:#1D4ED8; }
+  .mcard__format--ppt   { background:#FEF3C7; color:#92400E; }
+  .mcard__size { font-size:.72rem; color:var(--text-soft); }
+  .mcard__pages { font-size:.72rem; color:var(--text-soft); }
+  .mcard__footer { display:flex; gap:.55rem; }
+  .mcard__btn {
+    flex:1; display:flex; align-items:center; justify-content:center; gap:.4rem;
+    padding:.55rem .75rem; border-radius:8px; font-size:.8rem; font-weight:600;
+    font-family:var(--font-sans); border:none; cursor:pointer; text-decoration:none;
+    transition:all .18s;
+  }
+  .mcard__btn--primary { background:var(--navy); color:#fff; }
+  .mcard__btn--primary:hover { background:#0d2647; }
+  .mcard__btn--outline { background:transparent; color:var(--navy); border:1.5px solid var(--border); }
+  .mcard__btn--outline:hover { border-color:var(--navy); background:var(--cream); }
+  .mcard__btn svg { width:14px; height:14px; }
+
+  /* ── BIBLIOTHÈQUE ────────────────────────────────────────── */
+  .bib-section { margin-bottom:2.5rem; }
+  .bib-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+  .bib-table th {
+    background:var(--cream); padding:.65rem 1rem; text-align:left;
+    font-size:.73rem; font-weight:600; color:var(--text-soft); letter-spacing:.06em;
+    text-transform:uppercase; border-bottom:1px solid var(--border);
+  }
+  .bib-table td { padding:.8rem 1rem; border-bottom:1px solid var(--border); vertical-align:middle; color:var(--text); }
+  .bib-table tr:last-child td { border-bottom:none; }
+  .bib-table tr:hover td { background:rgba(250,247,242,.6); }
+  .bib-doc-title { font-weight:600; color:var(--navy); margin-bottom:.15rem; }
+  .bib-doc-sub   { font-size:.73rem; color:var(--text-soft); }
+  .format-pill {
+    display:inline-flex; align-items:center; gap:.3rem;
+    font-size:.7rem; font-weight:700; padding:.18rem .55rem; border-radius:5px;
+  }
+  .format-pill--pdf   { background:#FEE2E2; color:#991B1B; }
+  .format-pill--video { background:#DBEAFE; color:#1D4ED8; }
+  .format-pill--ppt   { background:#FEF3C7; color:#92400E; }
+  .format-pill--zip   { background:#E0F2FE; color:#0369A1; }
+  .dl-link {
+    display:inline-flex; align-items:center; gap:.3rem;
+    font-size:.78rem; color:var(--gold-dark); font-weight:600;
+    text-decoration:none; padding:.2rem .55rem; border-radius:6px;
+    border:1px solid rgba(196,146,42,.25); transition:background .15s;
+  }
+  .dl-link:hover { background:rgba(196,146,42,.08); }
+
+  /* ── AUTRES RESSOURCES ───────────────────────────────────── */
+  .ext-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:1rem; margin-bottom:2.5rem; }
+  .ext-card {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:1.25rem; display:flex; flex-direction:column; gap:.75rem;
+    box-shadow:var(--shadow-sm); transition:transform .2s, box-shadow .2s;
+    text-decoration:none;
+  }
+  .ext-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+  .ext-card__logo {
+    width:40px; height:40px; border-radius:10px; background:var(--navy);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; flex-shrink:0;
+  }
+  .ext-card__title { font-family:var(--font-serif); font-size:1rem; font-weight:700; color:var(--navy); margin:0; }
+  .ext-card__desc  { font-size:.82rem; color:var(--text-soft); line-height:1.5; flex:1; margin:0; }
+  .ext-card__link  {
+    display:inline-flex; align-items:center; gap:.35rem;
+    font-size:.78rem; font-weight:600; color:var(--gold-dark);
+    margin-top:auto;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────────── */
+  .res-sidebar { display:flex; flex-direction:column; gap:1.25rem; }
+  .scard { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:var(--shadow-sm); }
+  .scard__head {
+    padding:.85rem 1.1rem; border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:.5rem;
+  }
+  .scard__head--navy { background:var(--navy); border-bottom:none; }
+  .scard__head--navy h3 { color:#fff; }
+  .scard__head--navy svg { color:var(--gold); }
+  .scard__head h3 { font-size:.9rem; font-weight:700; color:var(--navy); margin:0; }
+  .scard__body { padding:1.1rem; }
+
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .stat-box { background:var(--cream); border:1px solid var(--border); border-radius:10px; padding:.75rem; text-align:center; }
+  .stat-box__num { font-family:var(--font-serif); font-size:1.5rem; font-weight:700; color:var(--navy); }
+  .stat-box__lbl { font-size:.72rem; color:var(--text-soft); margin-top:.15rem; }
+
+  .tip-item { display:flex; align-items:flex-start; gap:.6rem; padding:.55rem 0; border-bottom:1px solid var(--border); font-size:.82rem; }
+  .tip-item:last-child { border-bottom:none; }
+  .tip-item__icon { font-size:1rem; flex-shrink:0; margin-top:.05rem; }
+  .tip-item__text { color:var(--text); line-height:1.45; }
+
+  .cat-list { list-style:none; padding:0; margin:0; }
+  .cat-list li { display:flex; justify-content:space-between; align-items:center; padding:.5rem 0; border-bottom:1px solid var(--border); font-size:.83rem; }
+  .cat-list li:last-child { border-bottom:none; }
+  .cat-list__name { color:var(--text); font-weight:500; }
+  .cat-list__count { font-size:.72rem; font-weight:700; background:var(--cream); border:1px solid var(--border); border-radius:50px; padding:.15rem .5rem; color:var(--navy); }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────── */
+  .fade-up { opacity:0; transform:translateY(22px); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .fade-up.is-visible { opacity:1; transform:none; }
+
+  @media(max-width:768px){
+    .modules-grid { grid-template-columns:1fr; }
+    .ext-grid { grid-template-columns:1fr 1fr; }
+    .bib-table thead { display:none; }
+    .bib-table td { display:flex; padding:.4rem 1rem; border-bottom:none; }
+    .bib-table td::before { content:attr(data-label); font-weight:600; color:var(--text-soft); font-size:.73rem; min-width:100px; flex-shrink:0; }
+    .bib-table tr { display:block; border-bottom:1px solid var(--border); padding:.5rem 0; }
+    .filter-bar__search input { width:110px; }
+  }
+  @media(max-width:480px){ .ext-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="19" cy="19" r="19" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text></svg>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">JCI TOGO</span>
+        <span class="navbar__logo-sub">Institut National de Formation</span>
+      </div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter à la plateforme
+      </a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+<section class="res-header" aria-labelledby="res-page-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'ariane">
+      <a href="index.html">Accueil</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Ressources</span>
+    </nav>
+    <span class="res-header__eyebrow">Bibliothèque INF</span>
+    <h1 id="res-page-title">Ressources pédagogiques</h1>
+    <p class="res-header__desc">
+      Accédez à l'ensemble des supports de formation, guides pratiques, vidéos et outils
+      conçus par et pour les formateurs JCI Togo.
+    </p>
+    <div class="res-kpis" role="list" aria-label="Statistiques de la bibliothèque">
+      <div class="res-kpi" role="listitem"><span class="res-kpi__dot res-kpi__dot--gold"></span>Modules : <strong>24</strong></div>
+      <div class="res-kpi" role="listitem"><span class="res-kpi__dot res-kpi__dot--green"></span>Guides PDF : <strong>38</strong></div>
+      <div class="res-kpi" role="listitem"><span class="res-kpi__dot res-kpi__dot--blue"></span>Vidéos : <strong>12</strong></div>
+      <div class="res-kpi" role="listitem"><span class="res-kpi__dot res-kpi__dot--purple"></span>Thématiques : <strong>5</strong></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FILTER BAR ═══════════════════════════════════════════ -->
+<div class="filter-bar" role="search" aria-label="Filtres et recherche de ressources">
+  <div class="container">
+    <div class="filter-bar__inner">
+      <span class="filter-bar__label">Thématique :</span>
+      <div class="filter-chips" role="group" aria-label="Filtrer par thématique">
+        <button class="fchip is-active" onclick="filterCat(this,'all')"       aria-pressed="true">Tous</button>
+        <button class="fchip" onclick="filterCat(this,'leadership')"          aria-pressed="false">Leadership</button>
+        <button class="fchip" onclick="filterCat(this,'communication')"       aria-pressed="false">Communication</button>
+        <button class="fchip" onclick="filterCat(this,'entrepreneuriat')"     aria-pressed="false">Entrepreneuriat</button>
+        <button class="fchip" onclick="filterCat(this,'management')"          aria-pressed="false">Management</button>
+        <button class="fchip" onclick="filterCat(this,'developpement')"       aria-pressed="false">Dév. Personnel</button>
+      </div>
+      <div class="filter-bar__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="Rechercher…" aria-label="Rechercher une ressource">
+      </div>
+      <span class="filter-count" role="status" aria-live="polite"><strong id="countVal">8</strong> modules</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ BODY ═════════════════════════════════════════════════ -->
+<div class="res-body">
+  <div class="container">
+    <div class="res-layout">
+
+      <!-- ── COLONNE PRINCIPALE ──────────────────────────── -->
+      <div>
+
+        <!-- MODULES DE FORMATION -->
+        <section aria-labelledby="modules-title">
+          <h2 class="sec-title" id="modules-title">
+            <span class="sec-title__icon" aria-hidden="true">📚</span>
+            Modules de formation
+          </h2>
+          <div class="modules-grid" id="modulesGrid" role="list">
+
+            <!-- M1 -->
+            <article class="mcard fade-up" data-cat="leadership" role="listitem">
+              <div class="mcard__band mcard__band--leadership"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--leadership" aria-hidden="true">🧭</div>
+                  <div>
+                    <h3 class="mcard__title">Leadership Authentique</h3>
+                    <span class="mcard__theme mcard__theme--leadership">Leadership</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Guide complet pour animer une session de leadership transformationnel. Exercices pratiques, études de cas et fiches d'évaluation incluses.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--pdf">📄 PDF</span>
+                  <span class="mcard__size">3,2 Mo</span>
+                  <span class="mcard__pages">48 pages</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger le module Leadership Authentique">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline" aria-label="Aperçu du module Leadership Authentique">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M2 -->
+            <article class="mcard fade-up" data-cat="communication" role="listitem">
+              <div class="mcard__band mcard__band--communication"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--communication" aria-hidden="true">🎤</div>
+                  <div>
+                    <h3 class="mcard__title">Prise de Parole Efficace</h3>
+                    <span class="mcard__theme mcard__theme--communication">Communication</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Techniques de rhétorique, gestion du trac et storytelling. Module vidéo avec exemples de discours commentés par des experts JCI.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--video">▶ Vidéo</span>
+                  <span class="mcard__size">245 Mo</span>
+                  <span class="mcard__pages">3h 20min</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Voir la vidéo Prise de Parole Efficace">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Regarder
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Guide PDF</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M3 -->
+            <article class="mcard fade-up" data-cat="entrepreneuriat" role="listitem">
+              <div class="mcard__band mcard__band--entrepreneuriat"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--entrepreneuriat" aria-hidden="true">🚀</div>
+                  <div>
+                    <h3 class="mcard__title">Entrepreneuriat Social</h3>
+                    <span class="mcard__theme mcard__theme--entrepreneuriat">Entrepreneuriat</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">De l'idée à l'impact : méthodologies lean startup appliquées aux projets à vocation sociale. Canevas Business Model Canvas adapté JCI.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--ppt">📊 PPT</span>
+                  <span class="mcard__size">8,7 Mo</span>
+                  <span class="mcard__pages">62 slides</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger le module Entrepreneuriat Social">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M4 -->
+            <article class="mcard fade-up" data-cat="management" role="listitem">
+              <div class="mcard__band mcard__band--management"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--management" aria-hidden="true">📋</div>
+                  <div>
+                    <h3 class="mcard__title">Management de Projet</h3>
+                    <span class="mcard__theme mcard__theme--management">Management</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Cadre méthodologique de gestion de projet appliqué au contexte JCI : planification, suivi des risques, rétrospective et rapport de fin de projet.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--pdf">📄 PDF</span>
+                  <span class="mcard__size">4,1 Mo</span>
+                  <span class="mcard__pages">56 pages</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger Management de Projet">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M5 -->
+            <article class="mcard fade-up" data-cat="developpement" role="listitem">
+              <div class="mcard__band mcard__band--developpement"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--developpement" aria-hidden="true">🧠</div>
+                  <div>
+                    <h3 class="mcard__title">Intelligence Émotionnelle</h3>
+                    <span class="mcard__theme mcard__theme--developpement">Dév. Personnel</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Comprendre et maîtriser ses émotions pour mieux collaborer. Auto-évaluation, ateliers de gestion du stress et techniques de pleine conscience.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--pdf">📄 PDF</span>
+                  <span class="mcard__size">2,8 Mo</span>
+                  <span class="mcard__pages">40 pages</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger Intelligence Émotionnelle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M6 -->
+            <article class="mcard fade-up" data-cat="communication" role="listitem">
+              <div class="mcard__band mcard__band--communication"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--communication" aria-hidden="true">🤝</div>
+                  <div>
+                    <h3 class="mcard__title">Négociation Stratégique</h3>
+                    <span class="mcard__theme mcard__theme--communication">Communication</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Méthodes Harvard de négociation raisonnée adaptées aux contextes africains. Jeux de rôle, grilles d'analyse et stratégies gagnant-gagnant.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--video">▶ Vidéo</span>
+                  <span class="mcard__size">180 Mo</span>
+                  <span class="mcard__pages">2h 45min</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Voir la vidéo Négociation Stratégique">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Regarder
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Guide PDF</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M7 -->
+            <article class="mcard fade-up" data-cat="leadership" role="listitem">
+              <div class="mcard__band mcard__band--leadership"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--leadership" aria-hidden="true">🌍</div>
+                  <div>
+                    <h3 class="mcard__title">Leadership Civique</h3>
+                    <span class="mcard__theme mcard__theme--leadership">Leadership</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Engagement citoyen, plaidoyer et mobilisation communautaire. Outils pour concevoir des projets à impact positif dans la société togolaise.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--pdf">📄 PDF</span>
+                  <span class="mcard__size">5,4 Mo</span>
+                  <span class="mcard__pages">64 pages</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger Leadership Civique">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- M8 -->
+            <article class="mcard fade-up" data-cat="entrepreneuriat" role="listitem">
+              <div class="mcard__band mcard__band--entrepreneuriat"></div>
+              <div class="mcard__body">
+                <div class="mcard__header">
+                  <div class="mcard__icon mcard__icon--entrepreneuriat" aria-hidden="true">💡</div>
+                  <div>
+                    <h3 class="mcard__title">Finance Personnelle</h3>
+                    <span class="mcard__theme mcard__theme--entrepreneuriat">Entrepreneuriat</span>
+                  </div>
+                </div>
+                <p class="mcard__desc">Maîtriser son budget, épargner intelligemment et préparer ses investissements. Module pratique avec outils Excel et calculateurs inclus.</p>
+                <div class="mcard__meta">
+                  <span class="mcard__format mcard__format--ppt">📊 Pack</span>
+                  <span class="mcard__size">12 Mo</span>
+                  <span class="mcard__pages">PPT + Excel</span>
+                </div>
+                <div class="mcard__footer">
+                  <a href="#" class="mcard__btn mcard__btn--primary" aria-label="Télécharger le pack Finance Personnelle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                  <button class="mcard__btn mcard__btn--outline">Aperçu</button>
+                </div>
+              </div>
+            </article>
+
+          </div><!-- /#modulesGrid -->
+        </section>
+
+        <!-- BIBLIOTHÈQUE DOCUMENTS -->
+        <section class="bib-section fade-up" aria-labelledby="bib-title">
+          <h2 class="sec-title" id="bib-title">
+            <span class="sec-title__icon" aria-hidden="true">🗂️</span>
+            Bibliothèque de documents
+          </h2>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)">
+            <table class="bib-table" aria-label="Liste des documents de la bibliothèque">
+              <thead>
+                <tr>
+                  <th scope="col">Document</th>
+                  <th scope="col">Format</th>
+                  <th scope="col">Mise à jour</th>
+                  <th scope="col">Taille</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Guide du Formateur INF — Édition 2027</div><div class="bib-doc-sub">Référentiel officiel de l'Institut National de Formation</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--pdf">📄 PDF</span></td>
+                  <td data-label="Mise à jour">Jan. 2027</td>
+                  <td data-label="Taille">6,8 Mo</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Programme de Certification des Formateurs</div><div class="bib-doc-sub">Critères d'éligibilité et procédures de validation</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--pdf">📄 PDF</span></td>
+                  <td data-label="Mise à jour">Fév. 2027</td>
+                  <td data-label="Taille">2,1 Mo</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Charte du Formateur JCI Togo</div><div class="bib-doc-sub">Engagements éthiques et déontologiques</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--pdf">📄 PDF</span></td>
+                  <td data-label="Mise à jour">Mar. 2026</td>
+                  <td data-label="Taille">890 Ko</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Rapport Annuel INF 2026</div><div class="bib-doc-sub">Bilan des activités de formation : 47 sessions, 1 200 participants</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--pdf">📄 PDF</span></td>
+                  <td data-label="Mise à jour">Jan. 2027</td>
+                  <td data-label="Taille">11 Mo</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Webinaire — Animer une formation à distance</div><div class="bib-doc-sub">Enregistrement de la session du 15 avril 2027</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--video">▶ Vidéo</span></td>
+                  <td data-label="Mise à jour">Avr. 2027</td>
+                  <td data-label="Taille">320 Mo</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>Regarder</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Kit Communication Formateur</div><div class="bib-doc-sub">Modèles PowerPoint, affiches, certificats — chartes graphiques JCI</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--zip">📦 ZIP</span></td>
+                  <td data-label="Mise à jour">Nov. 2026</td>
+                  <td data-label="Taille">45 Mo</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+                <tr>
+                  <td data-label="Document"><div class="bib-doc-title">Modèle de Rapport d'Animation</div><div class="bib-doc-sub">Formulaire officiel à remplir après chaque session de formation</div></td>
+                  <td data-label="Format"><span class="format-pill format-pill--ppt">📊 DOCX</span></td>
+                  <td data-label="Mise à jour">Sep. 2026</td>
+                  <td data-label="Taille">180 Ko</td>
+                  <td data-label="Action"><a href="#" class="dl-link"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- AUTRES RESSOURCES -->
+        <section class="fade-up" aria-labelledby="ext-title">
+          <h2 class="sec-title" id="ext-title">
+            <span class="sec-title__icon" aria-hidden="true">🌐</span>
+            Ressources JCI Internationale
+          </h2>
+          <div class="ext-grid" role="list">
+            <a href="https://jci.cc" target="_blank" rel="noopener" class="ext-card" role="listitem" aria-label="Site officiel JCI Internationale">
+              <div class="ext-card__logo" aria-hidden="true">🌍</div>
+              <h3 class="ext-card__title">JCI.cc</h3>
+              <p class="ext-card__desc">Portail mondial de la Junior Chamber International — événements, ressources et communauté globale.</p>
+              <span class="ext-card__link">Visiter le site ↗</span>
+            </a>
+            <a href="https://jciuniversity.jci.cc" target="_blank" rel="noopener" class="ext-card" role="listitem" aria-label="JCI University — formations en ligne">
+              <div class="ext-card__logo" aria-hidden="true">🎓</div>
+              <h3 class="ext-card__title">JCI University</h3>
+              <p class="ext-card__desc">Plateforme d'e-learning officielle JCI : cours en ligne, certifications et parcours de développement personnel.</p>
+              <span class="ext-card__link">Accéder à la plateforme ↗</span>
+            </a>
+            <a href="https://jcifoundation.com" target="_blank" rel="noopener" class="ext-card" role="listitem" aria-label="JCI Foundation — bourses et programmes">
+              <div class="ext-card__logo" aria-hidden="true">🏛️</div>
+              <h3 class="ext-card__title">JCI Foundation</h3>
+              <p class="ext-card__desc">Bourses d'études, subventions de projets et programmes de mobilité internationale pour membres JCI.</p>
+              <span class="ext-card__link">Découvrir ↗</span>
+            </a>
+            <a href="https://jciafrica.jci.cc" target="_blank" rel="noopener" class="ext-card" role="listitem" aria-label="JCI Africa — portail africain">
+              <div class="ext-card__logo" aria-hidden="true">🌱</div>
+              <h3 class="ext-card__title">JCI Africa</h3>
+              <p class="ext-card__desc">Hub régional africain : actualités, formations, événements et réseautage entre OL de tout le continent.</p>
+              <span class="ext-card__link">Explorer ↗</span>
+            </a>
+            <a href="https://senat.jci.cc" target="_blank" rel="noopener" class="ext-card" role="listitem" aria-label="JCI Sénat — réseau des anciens présidents">
+              <div class="ext-card__logo" aria-hidden="true">🎖️</div>
+              <h3 class="ext-card__title">JCI Sénat</h3>
+              <p class="ext-card__desc">Réseau international des Sénateurs JCI, anciens présidents locaux et nationaux — mentorat et expertise.</p>
+              <span class="ext-card__link">En savoir plus ↗</span>
+            </a>
+            <a href="mailto:difjcitogo@gmail.com" class="ext-card" role="listitem" aria-label="Proposer une ressource à la bibliothèque">
+              <div class="ext-card__logo" style="background:var(--gold)" aria-hidden="true">✉️</div>
+              <h3 class="ext-card__title">Proposer une ressource</h3>
+              <p class="ext-card__desc">Vous avez créé un support pédagogique ? Partagez-le avec la communauté INF en nous l'envoyant par e-mail.</p>
+              <span class="ext-card__link">Contacter l'INF ↗</span>
+            </a>
+          </div>
+        </section>
+
+      </div><!-- /.col-main -->
+
+      <!-- ── SIDEBAR ──────────────────────────────────────── -->
+      <aside class="res-sidebar" aria-label="Informations sur la bibliothèque">
+
+        <!-- Statistiques -->
+        <div class="scard fade-up">
+          <div class="scard__head scard__head--navy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h3>Statistiques</h3>
+          </div>
+          <div class="scard__body">
+            <div class="stat-grid">
+              <div class="stat-box"><div class="stat-box__num">24</div><div class="stat-box__lbl">Modules</div></div>
+              <div class="stat-box"><div class="stat-box__num">38</div><div class="stat-box__lbl">Guides PDF</div></div>
+              <div class="stat-box"><div class="stat-box__num">12</div><div class="stat-box__lbl">Vidéos</div></div>
+              <div class="stat-box"><div class="stat-box__num">1,4 k</div><div class="stat-box__lbl">Téléchargements</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catégories -->
+        <div class="scard fade-up">
+          <div class="scard__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            <h3>Thématiques</h3>
+          </div>
+          <div class="scard__body">
+            <ul class="cat-list" role="list" aria-label="Thématiques disponibles">
+              <li role="listitem"><span class="cat-list__name">🧭 Leadership</span><span class="cat-list__count">8</span></li>
+              <li role="listitem"><span class="cat-list__name">🎤 Communication</span><span class="cat-list__count">6</span></li>
+              <li role="listitem"><span class="cat-list__name">🚀 Entrepreneuriat</span><span class="cat-list__count">5</span></li>
+              <li role="listitem"><span class="cat-list__name">📋 Management</span><span class="cat-list__count">3</span></li>
+              <li role="listitem"><span class="cat-list__name">🧠 Dév. Personnel</span><span class="cat-list__count">2</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Conseils utilisation -->
+        <div class="scard fade-up">
+          <div class="scard__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <h3>Comment utiliser</h3>
+          </div>
+          <div class="scard__body">
+            <div class="tip-item"><span class="tip-item__icon">📥</span><span class="tip-item__text">Téléchargez les modules avant votre session de formation pour un accès hors-ligne.</span></div>
+            <div class="tip-item"><span class="tip-item__icon">📋</span><span class="tip-item__text">Adaptez les supports à votre contexte local tout en respectant la charte INF.</span></div>
+            <div class="tip-item"><span class="tip-item__icon">📤</span><span class="tip-item__text">Remplissez le rapport d'animation après chaque session pour valider vos heures.</span></div>
+            <div class="tip-item"><span class="tip-item__icon">🔄</span><span class="tip-item__text">Consultez régulièrement la bibliothèque — de nouveaux modules sont ajoutés chaque trimestre.</span></div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="scard fade-up" style="background:var(--navy);border-color:var(--navy)">
+          <div class="scard__body" style="padding:1.25rem">
+            <h3 style="font-family:var(--font-serif);font-size:1rem;font-weight:700;color:#fff;margin:0 0 .5rem">Une question ?</h3>
+            <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin:0 0 1rem;line-height:1.5">Notre équipe INF répond à toutes vos questions sur les ressources et les formations.</p>
+            <a href="mailto:difjcitogo@gmail.com" style="display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--gold);color:#fff;border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:600;text-decoration:none;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+              ✉ difjcitogo@gmail.com
+            </a>
+          </div>
+        </div>
+
+      </aside><!-- /.res-sidebar -->
+    </div><!-- /.res-layout -->
+  </div><!-- /.container -->
+</div><!-- /.res-body -->
+
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" fill="#FFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li><a href="certification.html" class="footer__link">Certification</a></li><li><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* Navbar */
+  var nb=document.getElementById('navbar'),tg=document.getElementById('navToggle'),dr=document.getElementById('navDrawer');
+  function sc(){ nb.classList.toggle('navbar--scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  function open(){ tg.setAttribute('aria-expanded','true'); tg.classList.add('is-open'); dr.classList.add('is-open'); dr.setAttribute('aria-hidden','false'); document.body.classList.add('nav-open'); var f=dr.querySelector('.navbar__drawer-link'); if(f)f.focus(); }
+  function close(){ tg.setAttribute('aria-expanded','false'); tg.classList.remove('is-open'); dr.classList.remove('is-open'); dr.setAttribute('aria-hidden','true'); document.body.classList.remove('nav-open'); }
+  tg.addEventListener('click',function(){ tg.getAttribute('aria-expanded')==='true'?close():open(); });
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){ l.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dr.classList.contains('is-open')){ close(); tg.focus(); } });
+  var cf=(window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){ if(el.dataset.page===cf){ el.classList.add('is-active'); el.setAttribute('aria-current','page'); } });
+  /* Footer year */
+  var y=document.getElementById('footerYear'); if(y) y.textContent=new Date().getFullYear();
+
+  /* Filter chips */
+  var activeCat='all';
+  var searchVal='';
+  window.filterCat=function(btn,cat){
+    activeCat=cat;
+    document.querySelectorAll('.fchip').forEach(function(c){ c.classList.remove('is-active'); c.setAttribute('aria-pressed','false'); });
+    btn.classList.add('is-active'); btn.setAttribute('aria-pressed','true');
+    applyFilters();
+  };
+  document.getElementById('searchInput').addEventListener('input',function(){
+    searchVal=this.value.toLowerCase().trim();
+    applyFilters();
+  });
+  function applyFilters(){
+    var cards=document.querySelectorAll('.mcard');
+    var shown=0;
+    cards.forEach(function(c){
+      var cat=c.dataset.cat||'';
+      var title=(c.querySelector('.mcard__title')||{}).textContent||'';
+      var desc=(c.querySelector('.mcard__desc')||{}).textContent||'';
+      var matchCat=activeCat==='all'||cat===activeCat;
+      var matchSearch=!searchVal||(title+' '+desc).toLowerCase().includes(searchVal);
+      var vis=matchCat&&matchSearch;
+      c.style.display=vis?'':'none';
+      if(vis) shown++;
+    });
+    var cv=document.getElementById('countVal'); if(cv) cv.textContent=shown;
+  }
+
+  /* Fade-up */
+  var fels=document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); fo.unobserve(e.target); } }); },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    fels.forEach(function(el){ fo.observe(el); });
+  } else { fels.forEach(function(el){ el.classList.add('is-visible'); }); }
+}());
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

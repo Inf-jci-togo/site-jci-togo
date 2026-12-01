@@ -1,0 +1,745 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  JCI TOGO — Institut National de Formation (INF)            ║
+  ║  PAGE : À propos                                            ║
+  ║  Dépendances : css/base.css · css/components.css            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — JCI TOGO Institut National de Formation</title>
+  <meta name="description" content="Histoire de la JCI, présence mondiale, JCI Togo, Institut National de Formation, équipe de direction et grandes dates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+  /* ── PAGE HEADER ─────────────────────────────────────────── */
+  .ap-header {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(2.5rem,5vw,4.5rem) 0 clamp(2rem,4vw,3.5rem);
+    position: relative; overflow: hidden;
+  }
+  .ap-header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(196,146,42,.1), transparent);
+    pointer-events:none;
+  }
+  .breadcrumb { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:1rem; }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .breadcrumb a:hover { color:var(--gold-light); }
+  .breadcrumb__sep { color:rgba(255,255,255,.3); }
+  .ap-eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); margin-bottom:.9rem; }
+  .ap-eyebrow::before { content:''; display:inline-block; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+  .ap-header h1 { font-family:var(--font-serif); font-size:clamp(2rem,4.5vw,3rem); font-weight:700; color:#fff; margin:0 0 .75rem; line-height:1.15; }
+  .ap-header__desc { font-size:clamp(.9rem,1.8vw,1.05rem); color:rgba(255,255,255,.72); max-width:640px; line-height:1.65; margin:0 0 1.75rem; }
+  .ap-kpis { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .ap-kpi { display:flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:var(--cream-light); backdrop-filter:blur(4px); }
+  .ap-kpi__dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .ap-kpi__dot--gold   { background:var(--gold-light); }
+  .ap-kpi__dot--green  { background:#4ADE80; }
+  .ap-kpi__dot--blue   { background:#60A5FA; }
+  .ap-kpi__dot--orange { background:#FB923C; }
+  .ap-kpi strong { color:#fff; font-weight:600; }
+
+  /* ── SECTION ANCHOR NAV ──────────────────────────────────── */
+  .section-nav {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:.6rem 0; position:sticky; top:64px; z-index:80;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+  }
+  .section-nav__inner { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; }
+  .section-nav__inner::-webkit-scrollbar { display:none; }
+  .section-nav__link {
+    display:flex; align-items:center; gap:.4rem;
+    padding:.5rem 1.1rem; font-size:.82rem; font-weight:600;
+    color:var(--text-soft); text-decoration:none; white-space:nowrap;
+    border-bottom:2.5px solid transparent; transition:all .18s;
+    flex-shrink:0;
+  }
+  .section-nav__link:hover, .section-nav__link.is-active {
+    color:var(--navy); border-bottom-color:var(--gold);
+  }
+
+  /* ── COMMON SECTION STYLES ───────────────────────────────── */
+  .ap-section { padding:clamp(3rem,6vw,5rem) 0; }
+  .ap-section--alt { background:var(--cream); }
+  .ap-section--dark { background:var(--navy-dark); }
+  .sec-label { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:.75rem; }
+  .sec-label::before { content:''; display:inline-block; width:16px; height:2px; background:var(--gold); border-radius:2px; }
+  .sec-h2 { font-family:var(--font-serif); font-size:clamp(1.6rem,3.5vw,2.2rem); font-weight:700; color:var(--navy); margin:0 0 1rem; line-height:1.2; }
+  .sec-h2--white { color:#fff; }
+  .sec-lead { font-size:clamp(.9rem,1.8vw,1rem); color:var(--text-soft); line-height:1.7; max-width:700px; margin:0 0 2rem; }
+  .sec-lead--white { color:rgba(255,255,255,.72); }
+  .sec-divider { width:60px; height:3px; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); border-radius:2px; margin:.85rem 0 1.5rem; }
+
+  /* ── SPLIT LAYOUT ────────────────────────────────────────── */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
+  .split--reverse { }
+  @media(max-width:860px){ .split { grid-template-columns:1fr; } }
+
+  /* ── STAT BOXES ──────────────────────────────────────────── */
+  .stats-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:2rem; }
+  @media(max-width:860px){ .stats-4 { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:480px){ .stats-4 { grid-template-columns:1fr 1fr; } }
+  .stat-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:1.25rem; text-align:center; box-shadow:var(--shadow-sm); }
+  .stat-card--dark { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1); }
+  .stat-card__num { font-family:var(--font-serif); font-size:2rem; font-weight:700; color:var(--navy); }
+  .stat-card--dark .stat-card__num { color:var(--gold-light); }
+  .stat-card__lbl { font-size:.78rem; color:var(--text-soft); margin-top:.3rem; }
+  .stat-card--dark .stat-card__lbl { color:rgba(255,255,255,.5); }
+  .stat-card__icon { font-size:1.6rem; margin-bottom:.5rem; }
+
+  /* ── OL GRID ─────────────────────────────────────────────── */
+  .ol-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:.85rem; margin-top:1.5rem; }
+  .ol-card {
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:1rem; display:flex; align-items:center; gap:.75rem;
+    box-shadow:var(--shadow-sm); transition:transform .2s, box-shadow .2s;
+  }
+  .ol-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+  .ol-dot { width:12px; height:12px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+  .ol-name { font-weight:600; color:var(--navy); font-size:.88rem; }
+  .ol-region { font-size:.73rem; color:var(--text-soft); margin-top:.1rem; }
+
+  /* ── INF TEAM ────────────────────────────────────────────── */
+  .team-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .team-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:var(--shadow-sm); text-align:center; transition:transform .2s, box-shadow .2s; }
+  .team-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+  .team-card__avatar {
+    width:72px; height:72px; border-radius:50%; margin:1.5rem auto .75rem;
+    background:linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-serif); font-size:1.3rem; font-weight:700;
+    color:var(--gold-light); border:3px solid rgba(196,146,42,.3);
+  }
+  .team-card__name { font-family:var(--font-serif); font-size:1rem; font-weight:700; color:var(--navy); margin:0 0 .2rem; }
+  .team-card__role { font-size:.78rem; color:var(--gold-dark); font-weight:600; margin-bottom:.35rem; }
+  .team-card__ol   { font-size:.75rem; color:var(--text-soft); margin-bottom:1rem; padding:0 1rem; }
+  .team-card__grade {
+    display:inline-block; font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+    padding:.2rem .6rem; border-radius:5px; background:rgba(196,146,42,.1); color:var(--gold-dark);
+    margin-bottom:1.25rem;
+  }
+
+  /* ── TIMELINE ────────────────────────────────────────────── */
+  .timeline { position:relative; padding-left:3rem; }
+  .timeline::before {
+    content:''; position:absolute; left:18px; top:8px; bottom:8px;
+    width:3px; background:linear-gradient(180deg, var(--gold) 0%, var(--border) 100%);
+    border-radius:2px;
+  }
+  .tl-item { position:relative; margin-bottom:2.5rem; }
+  .tl-item:last-child { margin-bottom:0; }
+  .tl-dot {
+    position:absolute; left:-2.45rem; top:.25rem;
+    width:26px; height:26px; border-radius:50%;
+    background:#fff; border:3px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:.7rem; font-weight:700; color:var(--text-soft);
+    z-index:1;
+  }
+  .tl-dot--gold { background:var(--gold); border-color:var(--gold); color:#fff; }
+  .tl-dot--navy { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .tl-year { font-family:var(--font-serif); font-size:1rem; font-weight:700; color:var(--gold-dark); margin-bottom:.25rem; }
+  .tl-title { font-weight:700; color:var(--navy); font-size:.95rem; margin-bottom:.3rem; }
+  .tl-desc { font-size:.85rem; color:var(--text-soft); line-height:1.55; max-width:580px; }
+
+  /* ── CEN SECTION ─────────────────────────────────────────── */
+  .cen-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1rem; margin-top:1.5rem; }
+  .cen-role {
+    display:flex; align-items:center; gap:.85rem;
+    background:#fff; border:1px solid var(--border); border-radius:12px;
+    padding:1rem 1.1rem; box-shadow:var(--shadow-sm);
+  }
+  .cen-role__avatar {
+    width:46px; height:46px; border-radius:50%; flex-shrink:0;
+    background:var(--navy); display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-serif); font-size:.9rem; font-weight:700; color:var(--gold-light);
+    border:2px solid rgba(196,146,42,.25);
+  }
+  .cen-role__title { font-weight:700; color:var(--navy); font-size:.88rem; }
+  .cen-role__name  { font-size:.8rem; color:var(--text-soft); margin-top:.15rem; }
+
+  /* ── REJOINDRE SECTION ───────────────────────────────────── */
+  .rejoindre-steps { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.25rem; margin-top:1.5rem; }
+  .step-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:1.5rem; }
+  .step-card__num { width:40px; height:40px; border-radius:50%; background:var(--gold); color:#fff; font-family:var(--font-serif); font-size:1.1rem; font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:.85rem; }
+  .step-card__title { font-weight:700; color:#fff; font-size:.95rem; margin-bottom:.4rem; }
+  .step-card__desc  { font-size:.82rem; color:rgba(255,255,255,.6); line-height:1.55; }
+
+  /* ── INF BECOME ──────────────────────────────────────────── */
+  .inf-criteria { list-style:none; padding:0; margin:.75rem 0 0; }
+  .inf-criteria li { display:flex; align-items:flex-start; gap:.6rem; padding:.5rem 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:.85rem; color:rgba(255,255,255,.8); }
+  .inf-criteria li:last-child { border-bottom:none; }
+  .inf-criteria li::before { content:'✓'; color:var(--gold-light); font-weight:700; flex-shrink:0; margin-top:.05rem; }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────── */
+  .fade-up { opacity:0; transform:translateY(22px); transition:opacity .55s var(--ease-out), transform .55s var(--ease-out); }
+  .fade-up.is-visible { opacity:1; transform:none; }
+
+  @media(max-width:600px){
+    .stats-4 { grid-template-columns:1fr 1fr; }
+    .team-grid { grid-template-columns:1fr 1fr; }
+    .cen-grid  { grid-template-columns:1fr; }
+    .rejoindre-steps { grid-template-columns:1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="19" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFF">JCI</text></svg>
+      </div>
+      <div class="navbar__logo-text"><span class="navbar__logo-name">JCI TOGO</span><span class="navbar__logo-sub">Institut National de Formation</span></div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>Se connecter à la plateforme</a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+<section class="ap-header" aria-labelledby="ap-page-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'ariane"><a href="index.html">Accueil</a><span class="breadcrumb__sep">/</span><span aria-current="page">À propos</span></nav>
+    <span class="ap-eyebrow">Notre histoire</span>
+    <h1 id="ap-page-title">À propos de JCI Togo</h1>
+    <p class="ap-header__desc">
+      De Kansas City en 1915 à Lomé aujourd'hui — découvrez l'histoire de la Junior
+      Chamber International, son implantation au Togo et le rôle de l'Institut National
+      de Formation dans le développement de nos leaders.
+    </p>
+    <div class="ap-kpis" role="list">
+      <div class="ap-kpi" role="listitem"><span class="ap-kpi__dot ap-kpi__dot--gold"></span>Fondée au Togo en <strong>1956</strong></div>
+      <div class="ap-kpi" role="listitem"><span class="ap-kpi__dot ap-kpi__dot--green"></span><strong>10</strong> OL actives</div>
+      <div class="ap-kpi" role="listitem"><span class="ap-kpi__dot ap-kpi__dot--blue"></span><strong>500+</strong> membres actifs</div>
+      <div class="ap-kpi" role="listitem"><span class="ap-kpi__dot ap-kpi__dot--orange"></span>INF créé en <strong>1987</strong></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ NAVIGATION SECTIONS (ancres) ═════════════════════════ -->
+<nav class="section-nav" aria-label="Navigation dans la page">
+  <div class="container">
+    <div class="section-nav__inner">
+      <a href="#jci-international" class="section-nav__link">🌍 JCI Internationale</a>
+      <a href="#jci-togo"          class="section-nav__link">🇹🇬 JCI Togo</a>
+      <a href="#inf"               class="section-nav__link">🎓 Institut INF</a>
+      <a href="#cen"               class="section-nav__link">🏛️ Comité National</a>
+      <a href="#timeline"          class="section-nav__link">📅 Grandes dates</a>
+      <a href="#rejoindre"         class="section-nav__link">✋ Nous rejoindre</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══ SECTION 1 — JCI INTERNATIONALE ═══════════════════════ -->
+<section id="jci-international" class="ap-section" aria-labelledby="jci-intl-title">
+  <div class="container">
+    <div class="split">
+      <div class="fade-up">
+        <span class="sec-label">Depuis 1915</span>
+        <h2 class="sec-h2" id="jci-intl-title">Junior Chamber International</h2>
+        <div class="sec-divider" aria-hidden="true"></div>
+        <p class="sec-lead">
+          Fondée en 1915 à Kansas City (Missouri, États-Unis) par Henry Giessenbier Jr,
+          la Junior Chamber International (JCI) est une organisation mondiale dédiée au
+          développement du leadership chez les jeunes adultes de 18 à 40 ans.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0 0 1.25rem">
+          Avec une présence dans <strong>188 pays et territoires</strong> et plus de
+          <strong>200 000 membres actifs</strong> à travers le monde, JCI est l'une des plus
+          grandes organisations de jeunesse au monde. Sa mission : créer des opportunités
+          de développement pour les jeunes gens motivés à contribuer positivement à leur
+          communauté et au monde.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0 0 1.5rem">
+          JCI croit que la paix et l'épanouissement de l'humanité peuvent être atteints
+          lorsque les membres de la jeunesse du monde s'unissent dans un esprit de
+          fraternité pour développer le leadership, cultiver l'amitié, promouvoir
+          la citoyenneté et encourager la croissance personnelle.
+        </p>
+        <blockquote style="margin:0;padding:1rem 1.25rem;background:var(--cream);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-style:italic;color:var(--navy);font-size:.9rem;line-height:1.6">
+          «&nbsp;Nous croyons que la foi en Dieu, et la solidarité de la race humaine sont
+          des fondements de toute véritable prospérité.&nbsp;»<br>
+          <em style="font-size:.78rem;color:var(--text-soft);font-style:normal;margin-top:.35rem;display:block">— Credo de la JCI</em>
+        </blockquote>
+      </div>
+      <div class="fade-up">
+        <div class="stats-4" role="list" aria-label="Chiffres clés de la JCI Internationale">
+          <div class="stat-card" role="listitem">
+            <div class="stat-card__icon" aria-hidden="true">🌍</div>
+            <div class="stat-card__num">188</div>
+            <div class="stat-card__lbl">Pays et territoires</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card__icon" aria-hidden="true">👥</div>
+            <div class="stat-card__num">200k</div>
+            <div class="stat-card__lbl">Membres actifs</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card__icon" aria-hidden="true">🏢</div>
+            <div class="stat-card__num">5 000+</div>
+            <div class="stat-card__lbl">Organisations locales</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card__icon" aria-hidden="true">📅</div>
+            <div class="stat-card__num">110</div>
+            <div class="stat-card__lbl">Ans d'histoire</div>
+          </div>
+        </div>
+        <!-- Valeurs JCI -->
+        <div style="margin-top:1.5rem;background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;box-shadow:var(--shadow-sm)">
+          <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:700;color:var(--navy);margin:0 0 1rem">Les 4 valeurs fondatrices</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <div style="background:var(--cream);border-radius:10px;padding:.85rem;border-left:3px solid var(--gold)"><div style="font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:.2rem">🤝 Fraternité</div><div style="font-size:.78rem;color:var(--text-soft)">Solidarité entre membres du monde entier</div></div>
+            <div style="background:var(--cream);border-radius:10px;padding:.85rem;border-left:3px solid var(--gold)"><div style="font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:.2rem">🏛️ Citoyenneté</div><div style="font-size:.78rem;color:var(--text-soft)">Engagement dans la vie de la communauté</div></div>
+            <div style="background:var(--cream);border-radius:10px;padding:.85rem;border-left:3px solid var(--gold)"><div style="font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:.2rem">🌱 Leadership</div><div style="font-size:.78rem;color:var(--text-soft)">Développement des compétences de direction</div></div>
+            <div style="background:var(--cream);border-radius:10px;padding:.85rem;border-left:3px solid var(--gold)"><div style="font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:.2rem">📈 Croissance</div><div style="font-size:.78rem;color:var(--text-soft)">Épanouissement personnel continu</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 2 — JCI TOGO ═════════════════════════════════ -->
+<section id="jci-togo" class="ap-section ap-section--alt" aria-labelledby="jci-togo-title">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;max-width:720px;margin:0 auto 3rem">
+      <span class="sec-label">Depuis 1956</span>
+      <h2 class="sec-h2" id="jci-togo-title">JCI Togo</h2>
+      <div class="sec-divider" style="margin:0 auto .5rem" aria-hidden="true"></div>
+      <p class="sec-lead" style="margin:0 auto">
+        La JCI Togo a été fondée à Lomé en 1956, quelques années avant l'indépendance du pays.
+        Depuis lors, elle n'a cessé de croître pour devenir un acteur incontournable du
+        développement du leadership juvénile au Togo.
+      </p>
+    </div>
+
+    <div class="split fade-up" style="margin-bottom:3rem">
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:1.3rem;font-weight:700;color:var(--navy);margin:0 0 .85rem">Notre histoire au Togo</h3>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0 0 1rem">
+          Fondée à Lomé à l'initiative de jeunes entrepreneurs togolais visionnaires,
+          la JCI Togo a rapidement essaimé dans les principales villes du pays.
+          Aujourd'hui forte de <strong>10 Organisations Locales</strong> réparties
+          sur l'ensemble du territoire national, elle compte plus de
+          <strong>500 membres actifs</strong>.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0 0 1rem">
+          Chaque Organisation Locale mène des projets à fort impact dans sa région :
+          accès à l'eau potable, entrepreneuriat des jeunes, formation professionnelle,
+          sensibilisation civique et soutien aux communautés vulnérables.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0">
+          JCI Togo est membre affilié de JCI Africa et participe chaque année au
+          Congrès Mondial de la JCI, qui réunit des délégations de 188 nations.
+        </p>
+      </div>
+      <div>
+        <div class="stats-4" role="list" aria-label="Chiffres clés de JCI Togo">
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">🏙️</div><div class="stat-card__num">10</div><div class="stat-card__lbl">Organisations Locales</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">👤</div><div class="stat-card__num">500+</div><div class="stat-card__lbl">Membres actifs</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">📅</div><div class="stat-card__num">69</div><div class="stat-card__lbl">Ans d'histoire</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">🏆</div><div class="stat-card__num">120+</div><div class="stat-card__lbl">Projets réalisés</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte des OL -->
+    <div class="fade-up">
+      <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Les 13 Organisations Locales</h3>
+      <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 1rem">Neuf OL dans le Grand Lomé et quatre en régions : Aného, Tsévié, Kpalimé et Kara.</p>
+      <div class="ol-grid" role="list" aria-label="Liste des organisations locales JCI Togo">
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Flamboyant</div><div class="ol-region">Grand Lomé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Prestige</div><div class="ol-region">Grand Lomé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Cocotier</div><div class="ol-region">Grand Lomé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Azur</div><div class="ol-region">Grand Lomé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Universitaire Lomé</div><div class="ol-region">Grand Lomé · Université de Lomé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Baguida Impact</div><div class="ol-region">Grand Lomé · Baguida</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Agoè-Nyivé Pioneer</div><div class="ol-region">Grand Lomé · Agoè-Nyivé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Sanguéra Excellence</div><div class="ol-region">Grand Lomé · Sanguéra</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Djagble Leader</div><div class="ol-region">Grand Lomé · Djagblé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Aného Solidarité</div><div class="ol-region">Région Maritime · Aného</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Tsévié Palme d'Or</div><div class="ol-region">Région Maritime · Tsévié</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kpalimé Tsitsatsè</div><div class="ol-region">Région des Plateaux · Kpalimé</div></div></div>
+        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kara Elite</div><div class="ol-region">Région de la Kara · Kara</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 3 — INSTITUT NATIONAL DE FORMATION ═══════════ -->
+<section id="inf" class="ap-section" aria-labelledby="inf-title">
+  <div class="container">
+    <div class="split fade-up" style="margin-bottom:3rem">
+      <div>
+        <span class="sec-label">Fondé en 1987</span>
+        <h2 class="sec-h2" id="inf-title">Institut National<br>de Formation</h2>
+        <div class="sec-divider" aria-hidden="true"></div>
+        <p class="sec-lead">
+          Créé en 1987 sous l'impulsion du Président National de l'époque, l'INF est
+          le bras pédagogique de la JCI Togo. Il conçoit, coordonne et évalue toutes
+          les activités de formation organisées au sein du mouvement.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0 0 1rem">
+          L'INF certifie les formateurs JCI Togo à travers un système de grades progressifs,
+          supervise la qualité des formations dispensées dans les 10 Organisations Locales
+          et développe les ressources pédagogiques de l'organisation.
+        </p>
+        <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;margin:0">
+          Fort aujourd'hui de <strong>47 formateurs certifiés</strong>, l'INF a formé plus de
+          <strong>3 500 membres</strong> depuis sa création et organisé plus de
+          <strong>400 sessions de formation</strong> à travers le Togo.
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:1.5rem;box-shadow:var(--shadow-sm)">
+          <h3 style="font-family:var(--font-serif);font-size:1rem;font-weight:700;color:var(--navy);margin:0 0 .85rem">Missions de l'INF</h3>
+          <div style="display:flex;flex-direction:column;gap:.65rem">
+            <div style="display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem"><span style="color:var(--gold-dark);font-weight:700;flex-shrink:0">📐</span><span style="color:var(--text)"><strong>Concevoir</strong> les programmes et curricula de formation JCI Togo</span></div>
+            <div style="display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem"><span style="color:var(--gold-dark);font-weight:700;flex-shrink:0">🎓</span><span style="color:var(--text)"><strong>Former et certifier</strong> les formateurs à travers le système de grades</span></div>
+            <div style="display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem"><span style="color:var(--gold-dark);font-weight:700;flex-shrink:0">📊</span><span style="color:var(--text)"><strong>Évaluer</strong> la qualité des formations et le développement des compétences</span></div>
+            <div style="display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem"><span style="color:var(--gold-dark);font-weight:700;flex-shrink:0">🔗</span><span style="color:var(--text)"><strong>Coordonner</strong> avec JCI University et les INF d'autres nations</span></div>
+            <div style="display:flex;gap:.65rem;align-items:flex-start;font-size:.85rem"><span style="color:var(--gold-dark);font-weight:700;flex-shrink:0">📚</span><span style="color:var(--text)"><strong>Produire</strong> les ressources pédagogiques et les bibliothèques de formation</span></div>
+          </div>
+        </div>
+        <div class="stats-4" role="list">
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">🎓</div><div class="stat-card__num">47</div><div class="stat-card__lbl">Formateurs certifiés</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">👥</div><div class="stat-card__num">3 500+</div><div class="stat-card__lbl">Membres formés</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">📋</div><div class="stat-card__num">400+</div><div class="stat-card__lbl">Sessions organisées</div></div>
+          <div class="stat-card" role="listitem"><div class="stat-card__icon">⭐</div><div class="stat-card__num">4,6/5</div><div class="stat-card__lbl">Satisfaction moyenne</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Équipe de direction INF -->
+    <div class="fade-up">
+      <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Équipe de direction INF 2027</h3>
+      <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 .25rem">Mandat 2027 du Président National Hodabalo AKATITO — sous la supervision du Comité Exécutif National.</p>
+      <div class="team-grid" role="list" aria-label="Équipe de direction de l'Institut National de Formation">
+        <div class="team-card" role="listitem">
+          <div class="team-card__avatar" aria-hidden="true">AK</div>
+          <div class="team-card__name">Kokou Jean-Pierre AGONGLOVI</div>
+          <div class="team-card__role">Directeur National INF</div>
+          <div class="team-card__ol">JCI Aného Solidarité</div>
+          <span class="team-card__grade">Formateur Local Alpha</span>
+        </div>
+        <div class="team-card" role="listitem">
+          <!-- À COMPLÉTER : membre de l'équipe INF 2027 -->
+          <div class="team-card__avatar" aria-hidden="true">?</div>
+          <div class="team-card__name">À compléter</div>
+          <div class="team-card__role">Directrice adjointe</div>
+          <div class="team-card__ol">OL à préciser</div>
+          <span class="team-card__grade">Formateur National</span>
+        </div>
+        <div class="team-card" role="listitem">
+          <!-- À COMPLÉTER : membre de l'équipe INF 2027 -->
+          <div class="team-card__avatar" aria-hidden="true">?</div>
+          <div class="team-card__name">À compléter</div>
+          <div class="team-card__role">Responsable Certification</div>
+          <div class="team-card__ol">OL à préciser</div>
+          <span class="team-card__grade">Formateur Local Alpha</span>
+        </div>
+        <div class="team-card" role="listitem">
+          <!-- À COMPLÉTER : membre de l'équipe INF 2027 -->
+          <div class="team-card__avatar" aria-hidden="true">?</div>
+          <div class="team-card__name">À compléter</div>
+          <div class="team-card__role">Responsable Ressources</div>
+          <div class="team-card__ol">OL à préciser</div>
+          <span class="team-card__grade">Grade à compléter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 4 — COMITÉ EXÉCUTIF NATIONAL ════════════════ -->
+<section id="cen" class="ap-section ap-section--alt" aria-labelledby="cen-title">
+  <div class="container fade-up">
+    <span class="sec-label">Gouvernance</span>
+    <h2 class="sec-h2" id="cen-title">Comité Exécutif National</h2>
+    <div class="sec-divider" aria-hidden="true"></div>
+    <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;max-width:680px;margin:0 0 2rem">
+      Le Comité Exécutif National (CEN) est l'organe de gouvernance de la JCI Togo pour l'année civile.
+      Il est élu chaque année lors du Congrès National et supervise l'ensemble des activités,
+      projets et partenariats de l'organisation.
+    </p>
+    <div class="cen-grid" role="list" aria-label="Membres du Comité Exécutif National 2027">
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AH</div><div><div class="cen-role__title">Président National 2027</div><div class="cen-role__name">Hodabalo AKATITO · JCI Lomé Prestige</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Vice-Président</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Secrétaire Général</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Trésorier National</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AK</div><div><div class="cen-role__title">Dir. National INF</div><div class="cen-role__name">Kokou Jean-Pierre AGONGLOVI · JCI Aného Solidarité</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. National Projets</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Communication</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Partenariats</div><div class="cen-role__name">À compléter</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 5 — TIMELINE ══════════════════════════════════ -->
+<section id="timeline" class="ap-section" aria-labelledby="timeline-title">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;max-width:640px;margin:0 auto 3rem">
+      <span class="sec-label">Grandes dates</span>
+      <h2 class="sec-h2" id="timeline-title">Notre histoire en quelques jalons</h2>
+      <div class="sec-divider" style="margin:0 auto" aria-hidden="true"></div>
+    </div>
+    <div style="max-width:680px;margin:0 auto" class="fade-up">
+      <div class="timeline" role="list" aria-label="Chronologie de la JCI Togo">
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--gold" aria-label="1915">🌐</div>
+          <div class="tl-year">1915</div>
+          <div class="tl-title">Fondation de la JCI mondiale</div>
+          <div class="tl-desc">Henry Giessenbier Jr fonde la Junior Citizens à Kansas City, Missouri. L'organisation promeut l'engagement civique des jeunes adultes.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--navy" aria-label="1944">📜</div>
+          <div class="tl-year">1944</div>
+          <div class="tl-title">Charte internationale adoptée</div>
+          <div class="tl-desc">Lors du Congrès de Mexico, la Charte de la JCI est formellement adoptée. Elle pose les bases de l'organisation mondiale que nous connaissons aujourd'hui.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--gold" aria-label="1956">🇹🇬</div>
+          <div class="tl-year">1956</div>
+          <div class="tl-title">Création de la JCI Togo</div>
+          <div class="tl-desc">À Lomé, quelques années avant l'indépendance du Togo, des jeunes entrepreneurs fondent la première Organisation Locale togolaise affiliée à la JCI Internationale.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot" aria-label="1972">🏛️</div>
+          <div class="tl-year">1972</div>
+          <div class="tl-title">Premier Congrès National</div>
+          <div class="tl-desc">Le premier Congrès National de la JCI Togo réunit les premières Organisations Locales pour élire le premier Président National.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--gold" aria-label="1987">🎓</div>
+          <div class="tl-year">1987</div>
+          <div class="tl-title">Création de l'Institut National de Formation</div>
+          <div class="tl-desc">L'INF est fondé pour structurer et professionnaliser les activités de formation au sein de la JCI Togo.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--navy" aria-label="2010">🎯</div>
+          <div class="tl-year">2010</div>
+          <div class="tl-title">Adhésion à JCI University</div>
+          <div class="tl-desc">JCI Togo intègre la plateforme d'apprentissage en ligne de la JCI Internationale, ouvrant l'accès à des centaines de modules de formation digitaux.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--gold" aria-label="2018">🔄</div>
+          <div class="tl-year">2018</div>
+          <div class="tl-title">Refonte du Programme de Certification</div>
+          <div class="tl-desc">Le système de grades est modernisé et aligné sur les standards JCI Internationale. Les grades de formateur, du Formateur Alpha au Formateur International Sénior, sont définis.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot" aria-label="2023">📍</div>
+          <div class="tl-year">2023</div>
+          <div class="tl-title">Premier amendement du Programme de certification</div>
+          <div class="tl-desc">Adopté à Kara le 28 octobre 2023, il précise les conditions d'accès aux grades de formateur de la JCI Togo.</div>
+        </div>
+        <div class="tl-item" role="listitem">
+          <div class="tl-dot tl-dot--gold" aria-label="2027">🚀</div>
+          <div class="tl-year">2027</div>
+          <div class="tl-title">Lancement de la plateforme numérique INF</div>
+          <div class="tl-desc">La présente plateforme web est mise en ligne, permettant aux formateurs de gérer leur profil, leurs formations et leur certification entièrement en ligne.</div>
+        </div>
+      </div><!-- /.timeline -->
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 6 — NOUS REJOINDRE ═══════════════════════════ -->
+<section id="rejoindre" class="ap-section ap-section--dark" aria-labelledby="rejoindre-title">
+  <div class="container fade-up">
+    <div style="text-align:center;margin-bottom:3rem">
+      <span class="sec-label" style="color:var(--gold-light)">Rejoindre JCI Togo</span>
+      <h2 class="sec-h2 sec-h2--white" id="rejoindre-title">Devenez acteur du changement</h2>
+      <div class="sec-divider" style="margin:.75rem auto 1rem" aria-hidden="true"></div>
+      <p class="sec-lead sec-lead--white" style="margin:0 auto;max-width:600px">
+        JCI Togo accueille les jeunes adultes de 18 à 40 ans souhaitant développer
+        leur leadership, élargir leur réseau et contribuer positivement à leur communauté.
+      </p>
+    </div>
+
+    <div class="rejoindre-steps" role="list" aria-label="Étapes pour rejoindre JCI Togo">
+      <div class="step-card" role="listitem">
+        <div class="step-card__num" aria-hidden="true">1</div>
+        <div class="step-card__title">Trouver votre OL</div>
+        <div class="step-card__desc">Identifiez l'Organisation Locale la plus proche de chez vous parmi nos 10 OL actives à travers le Togo.</div>
+      </div>
+      <div class="step-card" role="listitem">
+        <div class="step-card__num" aria-hidden="true">2</div>
+        <div class="step-card__title">Rencontrer l'équipe</div>
+        <div class="step-card__desc">Assistez à une réunion d'information pour découvrir les projets, membres et activités de l'OL de votre secteur.</div>
+      </div>
+      <div class="step-card" role="listitem">
+        <div class="step-card__num" aria-hidden="true">3</div>
+        <div class="step-card__title">Déposer votre dossier</div>
+        <div class="step-card__desc">Remplissez le formulaire d'adhésion, acquittez la cotisation annuelle et obtenez votre carte de membre JCI.</div>
+      </div>
+      <div class="step-card" role="listitem">
+        <div class="step-card__num" aria-hidden="true">4</div>
+        <div class="step-card__title">Devenir formateur INF</div>
+        <div class="step-card__desc">Après 6 mois d'engagement actif, candidatez à l'INF pour rejoindre le corps des formateurs certifiés.</div>
+      </div>
+    </div>
+
+    <!-- Devenir formateur INF -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;align-items:start" class="fade-up">
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:#fff;margin:0 0 .75rem">Critères pour rejoindre l'INF</h3>
+        <ul class="inf-criteria" role="list" aria-label="Critères d'admission à l'INF">
+          <li role="listitem">Être membre JCI en règle depuis au moins 6 mois</li>
+          <li role="listitem">Avoir participé à au moins 3 formations JCI en tant qu'apprenant</li>
+          <li role="listitem">Avoir une appétence pour la pédagogie et la transmission du savoir</li>
+          <li role="listitem">Disposer de compétences dans au moins un domaine thématique INF</li>
+          <li role="listitem">Obtenir la recommandation de son Président d'OL</li>
+          <li role="listitem">Réussir la formation d'initiation des formateurs (2 jours)</li>
+        </ul>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.75rem">
+        <h3 style="font-family:var(--font-serif);font-size:1rem;font-weight:700;color:#fff;margin:0 0 .5rem">Intéressé(e) ?</h3>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.6);margin:0 0 1.25rem;line-height:1.6">Contactez-nous pour en savoir plus sur le parcours formateur INF ou pour postuler à la prochaine cohorte.</p>
+        <div style="display:flex;flex-direction:column;gap:.65rem">
+          <a href="mailto:difjcitogo@gmail.com" style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--gold);color:#fff;border-radius:10px;padding:.75rem 1rem;font-size:.88rem;font-weight:600;text-decoration:none;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+            ✉ Contacter l'INF
+          </a>
+          <a href="ol.html" style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:.75rem 1rem;font-size:.88rem;font-weight:600;text-decoration:none;transition:background .15s" onmouseover="this.style.background='rgba(255,255,255,.13)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">
+            Trouver mon OL →
+          </a>
+        </div>
+      </div>
+    </div>
+    @media(max-width:768px){ #rejoindre .fade-up > div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns:1fr!important; } }
+  </div>
+</section>
+
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" fill="#FFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li><a href="certification.html" class="footer__link">Certification</a></li><li><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var nb=document.getElementById('navbar'),tg=document.getElementById('navToggle'),dr=document.getElementById('navDrawer');
+  function sc(){ nb.classList.toggle('navbar--scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  function open(){ tg.setAttribute('aria-expanded','true'); tg.classList.add('is-open'); dr.classList.add('is-open'); dr.setAttribute('aria-hidden','false'); document.body.classList.add('nav-open'); var f=dr.querySelector('.navbar__drawer-link'); if(f)f.focus(); }
+  function close(){ tg.setAttribute('aria-expanded','false'); tg.classList.remove('is-open'); dr.classList.remove('is-open'); dr.setAttribute('aria-hidden','true'); document.body.classList.remove('nav-open'); }
+  tg.addEventListener('click',function(){ tg.getAttribute('aria-expanded')==='true'?close():open(); });
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){ l.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dr.classList.contains('is-open')){ close(); tg.focus(); } });
+  var cf=(window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){ if(el.dataset.page===cf){ el.classList.add('is-active'); el.setAttribute('aria-current','page'); } });
+  var y=document.getElementById('footerYear'); if(y) y.textContent=new Date().getFullYear();
+
+  /* Section nav active on scroll */
+  var slinks=document.querySelectorAll('.section-nav__link');
+  var sections=['jci-international','jci-togo','inf','cen','timeline','rejoindre'].map(function(id){ return document.getElementById(id); });
+  function onScrollSection(){
+    var scrollY=window.scrollY+120;
+    var current='';
+    sections.forEach(function(s){ if(s&&s.offsetTop<=scrollY) current=s.id; });
+    slinks.forEach(function(l){
+      var href=l.getAttribute('href').replace('#','');
+      l.classList.toggle('is-active',href===current);
+    });
+  }
+  window.addEventListener('scroll',onScrollSection,{passive:true}); onScrollSection();
+
+  /* Smooth scroll for anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var target=document.getElementById(a.getAttribute('href').replace('#',''));
+      if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+
+  /* Fade-up */
+  var fels=document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); fo.unobserve(e.target); } }); },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    fels.forEach(function(el){ fo.observe(el); });
+  } else { fels.forEach(function(el){ el.classList.add('is-visible'); }); }
+}());
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

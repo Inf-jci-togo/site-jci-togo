@@ -1,0 +1,1122 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  JCI TOGO — Institut National de Formation (INF)            ║
+  ║  PAGE : Organisations Locales                               ║
+  ║  Dépendances : css/base.css · css/components.css            ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organisations Locales — JCI TOGO</title>
+  <meta name="description" content="Découvrez les 10 Organisations Locales de la JCI Togo réparties sur tout le territoire national, leurs présidents, projets et formateurs INF.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+  /* ── COULEURS RÉGIONALES ─────────────────────────────────── */
+  :root {
+    --reg-lome:     #1D4ED8;
+    --reg-maritime: #059669;
+    --reg-plateaux: #D97706;
+    --reg-centrale: #7C3AED;
+    --reg-kara:     #DC2626;
+    --reg-savanes:  #0891B2;
+  }
+
+  /* ── PAGE HEADER ─────────────────────────────────────────── */
+  .ol-header {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);
+    position: relative; overflow: hidden;
+  }
+  .ol-header::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 55% 75% at 85% 50%, rgba(196,146,42,.09), transparent);
+    pointer-events: none;
+  }
+  .breadcrumb { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:1rem; }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .breadcrumb a:hover { color:var(--gold-light); }
+  .breadcrumb__sep { color:rgba(255,255,255,.3); }
+  .ol-eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); margin-bottom:.9rem; }
+  .ol-eyebrow::before { content:''; display:inline-block; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+  .ol-header h1 { font-family:var(--font-serif); font-size:clamp(1.9rem,4vw,2.8rem); font-weight:700; color:#fff; margin:0 0 .75rem; line-height:1.15; }
+  .ol-header__desc { font-size:clamp(.9rem,1.8vw,1rem); color:rgba(255,255,255,.7); max-width:600px; line-height:1.65; margin:0 0 1.75rem; }
+  .ol-kpis { display:flex; flex-wrap:wrap; gap:.75rem; }
+  .ol-kpi { display:flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:rgba(250,247,242,.78); backdrop-filter:blur(4px); }
+  .ol-kpi__dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .ol-kpi strong { color:#fff; font-weight:600; }
+
+  /* ── FILTER BAR ──────────────────────────────────────────── */
+  .filter-bar {
+    background: #fff; border-bottom: 1px solid var(--border);
+    padding: .85rem 0; position: sticky; top: 64px; z-index: 90;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .filter-bar__inner { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .filter-bar__label { font-size:.78rem; font-weight:600; color:var(--text-soft); white-space:nowrap; flex-shrink:0; }
+  .filter-chips { display:flex; gap:.4rem; flex-wrap:wrap; flex:1; }
+  .fchip {
+    padding:.35rem .85rem; border-radius:50px; font-size:.8rem; font-weight:500;
+    background:var(--cream); border:1.5px solid var(--border); color:var(--text-soft);
+    cursor:pointer; transition:all .18s; white-space:nowrap;
+  }
+  .fchip:hover { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .fchip.is-active { color:#fff; }
+  .fchip[data-reg="all"].is-active    { background:var(--navy); border-color:var(--navy); }
+  .fchip[data-reg="lome"].is-active     { background:var(--reg-lome); border-color:var(--reg-lome); }
+  .fchip[data-reg="maritime"].is-active { background:var(--reg-maritime); border-color:var(--reg-maritime); }
+  .fchip[data-reg="plateaux"].is-active { background:var(--reg-plateaux); border-color:var(--reg-plateaux); }
+  .fchip[data-reg="centrale"].is-active { background:var(--reg-centrale); border-color:var(--reg-centrale); }
+  .fchip[data-reg="kara"].is-active     { background:var(--reg-kara); border-color:var(--reg-kara); }
+  .fchip[data-reg="savanes"].is-active  { background:var(--reg-savanes); border-color:var(--reg-savanes); }
+  .filter-count { font-size:.78rem; color:var(--text-soft); white-space:nowrap; flex-shrink:0; }
+  .filter-count strong { color:var(--navy); }
+
+  /* ── BODY LAYOUT ─────────────────────────────────────────── */
+  .ol-body { padding: clamp(2rem,4vw,3rem) 0 4rem; }
+  .ol-layout { display:grid; grid-template-columns:1fr 300px; gap:2rem; align-items:start; }
+  @media(max-width:1040px){ .ol-layout { grid-template-columns:1fr; } }
+
+  /* ── OL CARDS GRID ───────────────────────────────────────── */
+  .ol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .olcard {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+    transition: transform .22s var(--ease-out), box-shadow .22s;
+  }
+  .olcard:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .olcard[hidden] { display: none; }
+
+  /* Bande colorée + header */
+  .olcard__band { height: 5px; }
+  .olcard__band--lome     { background: linear-gradient(90deg, var(--reg-lome), #3B82F6); }
+  .olcard__band--maritime { background: linear-gradient(90deg, var(--reg-maritime), #34D399); }
+  .olcard__band--plateaux { background: linear-gradient(90deg, var(--reg-plateaux), #FBBf24); }
+  .olcard__band--centrale { background: linear-gradient(90deg, var(--reg-centrale), #A78BFA); }
+  .olcard__band--kara     { background: linear-gradient(90deg, var(--reg-kara), #F87171); }
+  .olcard__band--savanes  { background: linear-gradient(90deg, var(--reg-savanes), #38BDF8); }
+
+  .olcard__header {
+    padding: 1.1rem 1.25rem .85rem;
+    display: flex; align-items: center; gap: .85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .olcard__badge {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: .8rem; font-weight: 700;
+    color: #fff; letter-spacing: .03em; text-align: center; line-height: 1.1;
+  }
+  .olcard__badge--lome     { background: var(--reg-lome); }
+  .olcard__badge--maritime { background: var(--reg-maritime); }
+  .olcard__badge--plateaux { background: var(--reg-plateaux); }
+  .olcard__badge--centrale { background: var(--reg-centrale); }
+  .olcard__badge--kara     { background: var(--reg-kara); }
+  .olcard__badge--savanes  { background: var(--reg-savanes); }
+
+  .olcard__name-wrap { flex: 1; min-width: 0; }
+  .olcard__name {
+    font-family: var(--font-serif); font-size: 1rem; font-weight: 700;
+    color: var(--navy); margin: 0 0 .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .olcard__region-badge {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: .15rem .5rem; border-radius: 5px;
+  }
+  .olcard__region-badge--lome     { background: #DBEAFE; color: var(--reg-lome); }
+  .olcard__region-badge--maritime { background: #D1FAE5; color: var(--reg-maritime); }
+  .olcard__region-badge--plateaux { background: #FEF3C7; color: var(--reg-plateaux); }
+  .olcard__region-badge--centrale { background: #EDE9FE; color: var(--reg-centrale); }
+  .olcard__region-badge--kara     { background: #FEE2E2; color: var(--reg-kara); }
+  .olcard__region-badge--savanes  { background: #E0F2FE; color: var(--reg-savanes); }
+
+  .olcard__siege {
+    font-size: .65rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    background: rgba(196,146,42,.12); color: var(--gold-dark);
+    border: 1px solid rgba(196,146,42,.25); border-radius: 5px;
+    padding: .15rem .5rem; margin-left: auto; flex-shrink: 0;
+  }
+
+  /* Body */
+  .olcard__body { padding: 1.1rem 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .85rem; }
+
+  .olcard__president {
+    display: flex; align-items: center; gap: .65rem;
+    background: var(--cream); border-radius: 10px; padding: .6rem .85rem;
+    border: 1px solid var(--border);
+  }
+  .olcard__president-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif); font-size: .7rem; font-weight: 700;
+    color: #fff; border: 2px solid rgba(196,146,42,.3);
+  }
+  .olcard__president-lbl { font-size: .7rem; color: var(--text-soft); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .olcard__president-name { font-size: .85rem; font-weight: 700; color: var(--navy); }
+
+  /* Stats row */
+  .olcard__stats { display: flex; gap: 1rem; }
+  .olcard__stat { flex: 1; text-align: center; padding: .5rem; background: var(--cream); border-radius: 8px; border: 1px solid var(--border); }
+  .olcard__stat-num { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .olcard__stat-lbl { font-size: .68rem; color: var(--text-soft); margin-top: .1rem; }
+
+  /* Projets */
+  .olcard__projets-label { font-size: .72rem; font-weight: 600; color: var(--text-soft); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .4rem; }
+  .olcard__projets { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .olcard__projet-tag {
+    font-size: .72rem; font-weight: 500; padding: .2rem .6rem;
+    border-radius: 6px; background: #fff; border: 1px solid var(--border); color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* Footer */
+  .olcard__footer {
+    padding: .85rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: .65rem;
+  }
+  .olcard__fondee { font-size: .73rem; color: var(--text-soft); }
+  .olcard__fondee strong { color: var(--navy); }
+  .olcard__btn {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .4rem .95rem; border-radius: 8px; font-size: .8rem; font-weight: 600;
+    font-family: var(--font-sans); text-decoration: none; border: none; cursor: pointer;
+    background: var(--navy); color: #fff;
+    transition: background .18s, transform .15s;
+  }
+  .olcard__btn:hover { background: #0d2647; transform: translateY(-1px); }
+  .olcard__btn svg { width: 13px; height: 13px; }
+
+  /* ── SIDEBAR ─────────────────────────────────────────────── */
+  .ol-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+  .scard { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
+  .scard__head { padding: .85rem 1.1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .5rem; }
+  .scard__head--navy { background: var(--navy); border-bottom: none; }
+  .scard__head.scard__head--navy h3 { color: #fff; }
+  .scard__head--navy svg { color: var(--gold); }
+  .scard__head h3 { font-size: .9rem; font-weight: 700; color: var(--navy); margin: 0; }
+  .scard__body { padding: 1.1rem; }
+
+  /* Région list */
+  .region-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .55rem 0; border-bottom: 1px solid var(--border); cursor: pointer;
+    transition: background .12s; border-radius: 4px; padding-left: .4rem;
+  }
+  .region-item:last-child { border-bottom: none; }
+  .region-item:hover { background: var(--cream); }
+  .region-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .region-name { flex: 1; font-size: .85rem; font-weight: 600; color: var(--navy); }
+  .region-count { font-size: .73rem; font-weight: 700; padding: .15rem .5rem; border-radius: 50px; background: var(--cream); border: 1px solid var(--border); color: var(--text-soft); }
+
+  /* Infos rejoindre */
+  .join-step { display: flex; align-items: flex-start; gap: .65rem; padding: .55rem 0; border-bottom: 1px solid var(--border); font-size: .82rem; }
+  .join-step:last-child { border-bottom: none; }
+  .join-step__num { width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #fff; font-size: .7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .join-step__text { color: var(--text); line-height: 1.45; }
+
+  /* Stat boxes */
+  .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .mini-stat { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: .75rem; text-align: center; }
+  .mini-stat__num { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--navy); }
+  .mini-stat__lbl { font-size: .7rem; color: var(--text-soft); margin-top: .15rem; }
+
+  /* ── CTA REJOINDRE ───────────────────────────────────────── */
+  .join-cta {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(3rem,6vw,5rem) 0;
+    position: relative; overflow: hidden;
+  }
+  .join-cta::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 70% at 80% 50%, rgba(196,146,42,.1), transparent); pointer-events:none; }
+  .join-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); align-items: center; position: relative; }
+  @media(max-width:860px){ .join-inner { grid-template-columns: 1fr; } }
+  .join-cta h2 { font-family: var(--font-serif); font-size: clamp(1.6rem,3.5vw,2.2rem); font-weight: 700; color: #fff; margin: 0 0 .5rem; }
+  .join-cta__sub { font-size: .72rem; font-weight: 600; color: var(--gold-light); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
+  .join-cta__sub::before { content:''; width:16px; height:2px; background:var(--gold); border-radius:2px; }
+  .join-cta p { font-size: .9rem; color: rgba(255,255,255,.7); line-height: 1.7; margin: 0 0 1.5rem; }
+
+  /* Form côté droit */
+  .join-form { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 1.75rem; }
+  .jf-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0 0 1.25rem; }
+  .jf-row { display: grid; grid-template-columns: 1fr 1fr; gap:.85rem; margin-bottom: .85rem; }
+  .jf-row--full { grid-template-columns: 1fr; }
+  @media(max-width:560px){ .jf-row { grid-template-columns: 1fr; } }
+  .jf-group { display: flex; flex-direction: column; gap: .3rem; }
+  .jf-label { font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.7); }
+  .jf-label span { color: var(--gold-light); }
+  .jf-input, .jf-select {
+    padding: .6rem .8rem; border: 1.5px solid rgba(255,255,255,.15); border-radius: 8px;
+    font-size: .86rem; font-family: var(--font-sans); color: #fff;
+    background: rgba(255,255,255,.06); transition: border-color .2s; outline: none;
+    width: 100%; box-sizing: border-box;
+  }
+  .jf-input::placeholder { color: rgba(255,255,255,.35); }
+  .jf-input:focus, .jf-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,146,42,.15); }
+  .jf-select option { background: #1a3a6e; color: #fff; }
+  .jf-btn {
+    width: 100%; padding: .85rem; background: var(--gold); color: #fff;
+    border: none; border-radius: 10px; font-size: .92rem; font-weight: 600;
+    font-family: var(--font-sans); cursor: pointer; margin-top: .85rem;
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+  }
+  .jf-btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────── */
+  .fade-up { opacity:0; transform:translateY(20px); transition:opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .fade-up.is-visible { opacity:1; transform:none; }
+
+  @media(max-width:640px){
+    .ol-grid { grid-template-columns: 1fr; }
+    .olcard__stats { gap: .5rem; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="19" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFF">JCI</text></svg>
+      </div>
+      <div class="navbar__logo-text"><span class="navbar__logo-name">JCI TOGO</span><span class="navbar__logo-sub">Institut National de Formation</span></div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>Se connecter à la plateforme</a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<!-- ═══ PAGE HEADER ══════════════════════════════════════════ -->
+<section class="ol-header" aria-labelledby="ol-page-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'ariane">
+      <a href="index.html">Accueil</a><span class="breadcrumb__sep">/</span><span aria-current="page">Organisations Locales</span>
+    </nav>
+    <span class="ol-eyebrow">Réseau national</span>
+    <h1 id="ol-page-title">Organisations Locales</h1>
+    <p class="ol-header__desc">
+      13 OL actives, de Lomé à Kara — découvrez leurs présidents 2027, leurs formateurs INF
+      et leur activité de formation. Trouvez l'organisation la plus proche de chez vous.
+    </p>
+    <div class="ol-kpis" role="list">
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:var(--gold-light)"></span><strong>13</strong>&nbsp;OL actives</div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#4ADE80"></span><strong>316</strong>&nbsp;formations en 2026</div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#60A5FA"></span><strong>149</strong>&nbsp;formateurs INF</div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#C084FC"></span><strong>4</strong>&nbsp;régions couvertes</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FILTER BAR ═══════════════════════════════════════════ -->
+<div class="filter-bar" role="search" aria-label="Filtrer par région">
+  <div class="container">
+    <div class="filter-bar__inner">
+      <span class="filter-bar__label">Région :</span>
+      <div class="filter-chips" role="group" aria-label="Filtres par région">
+        <button class="fchip is-active" data-reg="all"      onclick="filterOL(this,'all')"      aria-pressed="true">Toutes les OL</button>
+        <button class="fchip"           data-reg="lome"     onclick="filterOL(this,'lome')"     aria-pressed="false">🏙 Grand Lomé</button>
+        <button class="fchip"           data-reg="maritime" onclick="filterOL(this,'maritime')" aria-pressed="false">🌊 Maritime</button>
+        <button class="fchip"           data-reg="plateaux" onclick="filterOL(this,'plateaux')" aria-pressed="false">🌿 Plateaux</button>
+        <button class="fchip"           data-reg="kara"     onclick="filterOL(this,'kara')"     aria-pressed="false">⛰ Kara</button>
+      </div>
+      <span class="filter-count" role="status" aria-live="polite"><strong id="olCount">13</strong> OL affichées</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ BODY ═════════════════════════════════════════════════ -->
+<div class="ol-body">
+  <div class="container">
+    <div class="ol-layout">
+
+      <!-- ── GRILLE DES OL ───────────────────────────────── -->
+      <div>
+        <div class="ol-grid" id="olGrid" role="list" aria-label="Liste des organisations locales JCI Togo">
+
+          <!-- ════ 1. JCI Lomé Flamboyant ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="lome-flamboyant" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>LF</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Lomé Flamboyant</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Lomé Flamboyant -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Lomé Flamboyant">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">37</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">14</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">30</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Lomé Flamboyant" aria-label="Contacter JCI Lomé Flamboyant">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 2. JCI Lomé Prestige ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="lome-prestige" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>LP</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Lomé Prestige</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Lomé Prestige -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Lomé Prestige">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">29</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">5</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">27</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Lomé Prestige" aria-label="Contacter JCI Lomé Prestige">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 3. JCI Lomé Cocotier ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="lome-cocotier" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>LC</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Lomé Cocotier</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Lomé Cocotier -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Lomé Cocotier">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">20</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">5</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">24</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Lomé Cocotier" aria-label="Contacter JCI Lomé Cocotier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 4. JCI Lomé Azur ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="lome-azur" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>LA</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Lomé Azur</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Lomé Azur -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Lomé Azur">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">17</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">5</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">26</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Lomé Azur" aria-label="Contacter JCI Lomé Azur">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 5. JCI Universitaire Lomé ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="universitaire-lome" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>UL</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Universitaire Lomé</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé · Université de Lomé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Universitaire Lomé -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Universitaire Lomé">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">10</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">27</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Universitaire Lomé" aria-label="Contacter JCI Universitaire Lomé">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 6. JCI Baguida Impact ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="baguida-impact" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>BI</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Baguida Impact</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé · Baguida</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Baguida Impact -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Baguida Impact">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">7</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">2</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">13</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Baguida Impact" aria-label="Contacter JCI Baguida Impact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 7. JCI Agoè-Nyivé Pioneer ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="agoe-nyive-pioneer" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>AP</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Agoè-Nyivé Pioneer</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé · Agoè-Nyivé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Agoè-Nyivé Pioneer -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Agoè-Nyivé Pioneer">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">6</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">32</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Agoè-Nyivé Pioneer" aria-label="Contacter JCI Agoè-Nyivé Pioneer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 8. JCI Sanguéra Excellence ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="sanguera-excellence" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>SE</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Sanguéra Excellence</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé · Sanguéra</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Sanguéra Excellence -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Sanguéra Excellence">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">4</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">1</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">34</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Sanguéra Excellence" aria-label="Contacter JCI Sanguéra Excellence">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 9. JCI Djagble Leader ════ -->
+          <article class="olcard fade-up" data-region="lome" data-ol="djagble-leader" role="listitem">
+            <div class="olcard__band olcard__band--lome"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>DL</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Djagble Leader</h2>
+                <span class="olcard__region-badge olcard__region-badge--lome">Grand Lomé · Djagblé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Djagble Leader -->
+                <div class="olcard__president-avatar" style="background:var(--reg-lome)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Djagble Leader">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">5</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Djagble Leader" aria-label="Contacter JCI Djagble Leader">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 10. JCI Aného Solidarité ════ -->
+          <article class="olcard fade-up" data-region="maritime" data-ol="aneho-solidarite" role="listitem">
+            <div class="olcard__band olcard__band--maritime"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--maritime" aria-hidden="true">JCI<br>AS</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Aného Solidarité</h2>
+                <span class="olcard__region-badge olcard__region-badge--maritime">Région Maritime · Aného</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Aného Solidarité -->
+                <div class="olcard__president-avatar" style="background:var(--reg-maritime)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Aného Solidarité">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">7</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">14</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Aného Solidarité" aria-label="Contacter JCI Aného Solidarité">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 11. JCI Tsévié Palme d'Or ════ -->
+          <article class="olcard fade-up" data-region="maritime" data-ol="tsevie-palme-d-or" role="listitem">
+            <div class="olcard__band olcard__band--maritime"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--maritime" aria-hidden="true">JCI<br>TP</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Tsévié Palme d'Or</h2>
+                <span class="olcard__region-badge olcard__region-badge--maritime">Région Maritime · Tsévié</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Tsévié Palme d'Or -->
+                <div class="olcard__president-avatar" style="background:var(--reg-maritime)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Tsévié Palme d&#39;Or">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">7</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">1</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">14</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Tsévié Palme d&#39;Or" aria-label="Contacter JCI Tsévié Palme d&#39;Or">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 12. JCI Kpalimé Tsitsatsè ════ -->
+          <article class="olcard fade-up" data-region="plateaux" data-ol="kpalime-tsitsatse" role="listitem">
+            <div class="olcard__band olcard__band--plateaux"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--plateaux" aria-hidden="true">JCI<br>KT</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Kpalimé Tsitsatsè</h2>
+                <span class="olcard__region-badge olcard__region-badge--plateaux">Région des Plateaux · Kpalimé</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Kpalimé Tsitsatsè -->
+                <div class="olcard__president-avatar" style="background:var(--reg-plateaux)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Kpalimé Tsitsatsè">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">4</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">1</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">16</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Kpalimé Tsitsatsè" aria-label="Contacter JCI Kpalimé Tsitsatsè">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+          <!-- ════ 13. JCI Kara Elite ════ -->
+          <article class="olcard fade-up" data-region="kara" data-ol="kara-elite" role="listitem">
+            <div class="olcard__band olcard__band--kara"></div>
+            <div class="olcard__header">
+              <div class="olcard__badge olcard__badge--kara" aria-hidden="true">JCI<br>KE</div>
+              <div class="olcard__name-wrap">
+                <h2 class="olcard__name">JCI Kara Elite</h2>
+                <span class="olcard__region-badge olcard__region-badge--kara">Région de la Kara · Kara</span>
+              </div>
+            </div>
+            <div class="olcard__body">
+              <div class="olcard__president">
+                <!-- À COMPLÉTER : Président(e) 2027 de JCI Kara Elite -->
+                <div class="olcard__president-avatar" style="background:var(--reg-kara)" aria-hidden="true">?</div>
+                <div>
+                  <div class="olcard__president-lbl">Président(e) 2027</div>
+                  <div class="olcard__president-name">À compléter</div>
+                </div>
+              </div>
+              <div class="olcard__stats" role="list" aria-label="Statistiques de JCI Kara Elite">
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Formateurs INF</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">0</div><div class="olcard__stat-lbl">Nationaux &amp; Int.</div></div>
+                <div class="olcard__stat" role="listitem"><div class="olcard__stat-num">22</div><div class="olcard__stat-lbl">Formations 2026</div></div>
+              </div>
+            </div>
+            <div class="olcard__footer">
+              <span class="olcard__fondee">Mandat <strong>2027</strong></span>
+              <a href="#joinForm" class="olcard__btn" data-ol-name="JCI Kara Elite" aria-label="Contacter JCI Kara Elite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Contacter
+              </a>
+            </div>
+          </article>
+
+        </div><!-- /#olGrid -->
+      </div>
+
+      <!-- ── SIDEBAR ──────────────────────────────────────── -->
+      <aside class="ol-sidebar" aria-label="Informations sur les organisations locales">
+
+        <!-- Stats globales -->
+        <div class="scard fade-up">
+          <div class="scard__head scard__head--navy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h3>Réseau en chiffres</h3>
+          </div>
+          <div class="scard__body">
+            <div class="mini-stats" role="list">
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num">13</div><div class="mini-stat__lbl">OL actives</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num">316</div><div class="mini-stat__lbl">Formations 2026</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num">149</div><div class="mini-stat__lbl">Formateurs INF</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num">32</div><div class="mini-stat__lbl">Formations INF 2026</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Régions -->
+        <div class="scard fade-up">
+          <div class="scard__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3>Par région</h3>
+          </div>
+          <div class="scard__body" role="list" aria-label="OL par région">
+            <div class="region-item" role="listitem" onclick="filterByClick('lome')" tabindex="0" aria-label="Filtrer Grand Lomé">
+              <span class="region-dot" style="background:var(--reg-lome)"></span>
+              <span class="region-name">Grand Lomé</span>
+              <span class="region-count">9 OL</span>
+            </div>
+            <div class="region-item" role="listitem" onclick="filterByClick('maritime')" tabindex="0" aria-label="Filtrer Région Maritime">
+              <span class="region-dot" style="background:var(--reg-maritime)"></span>
+              <span class="region-name">Région Maritime</span>
+              <span class="region-count">2 OL</span>
+            </div>
+            <div class="region-item" role="listitem" onclick="filterByClick('plateaux')" tabindex="0" aria-label="Filtrer Région des Plateaux">
+              <span class="region-dot" style="background:var(--reg-plateaux)"></span>
+              <span class="region-name">Région des Plateaux</span>
+              <span class="region-count">1 OL</span>
+            </div>
+            <div class="region-item" role="listitem" onclick="filterByClick('kara')" tabindex="0" aria-label="Filtrer Région de la Kara">
+              <span class="region-dot" style="background:var(--reg-kara)"></span>
+              <span class="region-name">Région de la Kara</span>
+              <span class="region-count">1 OL</span>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Comment rejoindre -->
+        <div class="scard fade-up">
+          <div class="scard__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <h3>Comment rejoindre ?</h3>
+          </div>
+          <div class="scard__body">
+            <div class="join-step"><span class="join-step__num">1</span><span class="join-step__text">Identifier l'OL la plus proche de votre lieu de résidence ou de travail.</span></div>
+            <div class="join-step"><span class="join-step__num">2</span><span class="join-step__text">Prendre contact avec l'OL choisie via le formulaire « Prendre contact » ci-dessous.</span></div>
+            <div class="join-step"><span class="join-step__num">3</span><span class="join-step__text">Assister à une réunion d'information (généralement mensuelle).</span></div>
+            <div class="join-step"><span class="join-step__num">4</span><span class="join-step__text">Déposer le formulaire d'adhésion et régler la cotisation annuelle.</span></div>
+            <div style="margin-top:.85rem;padding:.65rem .8rem;background:var(--cream);border-radius:8px;border:1px solid var(--border);font-size:.78rem;color:var(--text-soft)">
+              Âge requis : <strong style="color:var(--navy)">18 à 40 ans</strong>. Cotisation annuelle : renseignez-vous auprès de votre OL.
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact national -->
+        <div class="scard fade-up" style="background:var(--navy);border-color:var(--navy)">
+          <div class="scard__body" style="padding:1.25rem">
+            <h3 style="font-family:var(--font-serif);font-size:1rem;font-weight:700;color:#fff;margin:0 0 .4rem">Pas encore d'OL près de chez vous ?</h3>
+            <p style="font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.55;margin:0 0 1rem">Contactez le Secrétariat National pour envisager la création d'une nouvelle OL dans votre ville.</p>
+            <a href="mailto:secretariat@jcitogo.tg" style="display:flex;align-items:center;justify-content:center;gap:.4rem;background:var(--gold);color:#fff;border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:600;text-decoration:none;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+              ✉ secretariat@jcitogo.tg
+            </a>
+          </div>
+        </div>
+
+      </aside>
+    </div><!-- /.ol-layout -->
+  </div><!-- /.container -->
+</div><!-- /.ol-body -->
+
+
+<!-- ═══ CTA — REJOINDRE UNE OL ═══════════════════════════════ -->
+<section class="join-cta" aria-labelledby="join-title">
+  <div class="container">
+    <div class="join-inner">
+
+      <div class="fade-up">
+        <span class="join-cta__sub">Rejoindre le mouvement</span>
+        <h2 id="join-title">Intégrez une Organisation Locale JCI Togo</h2>
+        <p>
+          La JCI Togo accueille les jeunes adultes de 18 à 40 ans prêts à s'engager
+          pour leur communauté. Rejoignez l'une de nos 13 OL et développez votre
+          leadership, votre réseau et vos compétences.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:.65rem;max-width:400px">
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:rgba(255,255,255,.8)"><span style="color:var(--gold-light);font-weight:700">✓</span> Réseau de leaders actifs dans 13 Organisations Locales</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:rgba(255,255,255,.8)"><span style="color:var(--gold-light);font-weight:700">✓</span> Accès aux formations INF et ressources pédagogiques</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:rgba(255,255,255,.8)"><span style="color:var(--gold-light);font-weight:700">✓</span> Participation aux événements nationaux et internationaux</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:rgba(255,255,255,.8)"><span style="color:var(--gold-light);font-weight:700">✓</span> Mobilité dans les 188 pays membres de la JCI</div>
+        </div>
+      </div>
+
+      <!-- Formulaire de contact -->
+      <div class="join-form fade-up" role="form" aria-label="Formulaire de contact pour rejoindre une OL">
+        <h3 class="jf-title">Prendre contact</h3>
+        <form id="joinForm" novalidate>
+          <div class="jf-row">
+            <div class="jf-group">
+              <label class="jf-label" for="joinPrenom">Prénom <span>*</span></label>
+              <input class="jf-input" id="joinPrenom" type="text" placeholder="Prénom" required>
+            </div>
+            <div class="jf-group">
+              <label class="jf-label" for="joinNom">Nom <span>*</span></label>
+              <input class="jf-input" id="joinNom" type="text" placeholder="Nom" required>
+            </div>
+          </div>
+          <div class="jf-row jf-row--full">
+            <div class="jf-group">
+              <label class="jf-label" for="joinEmail">E-mail <span>*</span></label>
+              <input class="jf-input" id="joinEmail" type="email" placeholder="vous@exemple.com" required>
+            </div>
+          </div>
+          <div class="jf-row">
+            <div class="jf-group">
+              <label class="jf-label" for="joinAge">Âge <span>*</span></label>
+              <input class="jf-input" id="joinAge" type="number" min="18" max="40" placeholder="18–40" required>
+            </div>
+            <div class="jf-group">
+              <label class="jf-label" for="joinVille">Ville <span>*</span></label>
+              <input class="jf-input" id="joinVille" type="text" placeholder="Lomé, Kpalimé, Kara…" required>
+            </div>
+          </div>
+          <div class="jf-row jf-row--full">
+            <div class="jf-group">
+              <label class="jf-label" for="joinOL">OL souhaitée <span>*</span></label>
+              <select class="jf-select" id="joinOL" required>
+                <option value="">— Sélectionner une OL —</option>
+                <option>JCI Lomé Flamboyant</option>
+                <option>JCI Lomé Prestige</option>
+                <option>JCI Lomé Cocotier</option>
+                <option>JCI Lomé Azur</option>
+                <option>JCI Universitaire Lomé</option>
+                <option>JCI Baguida Impact</option>
+                <option>JCI Agoè-Nyivé Pioneer</option>
+                <option>JCI Sanguéra Excellence</option>
+                <option>JCI Djagble Leader</option>
+                <option>JCI Aného Solidarité</option>
+                <option>JCI Tsévié Palme d&#39;Or</option>
+                <option>JCI Kpalimé Tsitsatsè</option>
+                <option>JCI Kara Elite</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="jf-btn" id="joinSubmitBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            Envoyer ma demande
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO INF — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" fill="#FFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li><a href="certification.html" class="footer__link">Certification</a></li><li><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── NAVBAR ─────────────────────────────────────────────── */
+  var nb = document.getElementById('navbar');
+  var tg = document.getElementById('navToggle');
+  var dr = document.getElementById('navDrawer');
+  function sc() { nb.classList.toggle('navbar--scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', sc, { passive: true }); sc();
+  function openD() { tg.setAttribute('aria-expanded','true'); tg.classList.add('is-open'); dr.classList.add('is-open'); dr.setAttribute('aria-hidden','false'); document.body.classList.add('nav-open'); var f=dr.querySelector('.navbar__drawer-link'); if(f)f.focus(); }
+  function closeD() { tg.setAttribute('aria-expanded','false'); tg.classList.remove('is-open'); dr.classList.remove('is-open'); dr.setAttribute('aria-hidden','true'); document.body.classList.remove('nav-open'); }
+  tg.addEventListener('click', function() { tg.getAttribute('aria-expanded')==='true' ? closeD() : openD(); });
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){ l.addEventListener('click',closeD); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&dr.classList.contains('is-open')){ closeD(); tg.focus(); } });
+  var cf = (window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){ if(el.dataset.page===cf){ el.classList.add('is-active'); el.setAttribute('aria-current','page'); } });
+
+  /* ── FOOTER YEAR ────────────────────────────────────────── */
+  var yr = document.getElementById('footerYear'); if(yr) yr.textContent = new Date().getFullYear();
+
+  /* ── FILTRE OL ──────────────────────────────────────────── */
+  var activeReg = 'all';
+
+  function applyFilter() {
+    var cards = document.querySelectorAll('.olcard');
+    var count = 0;
+    cards.forEach(function(c) {
+      var show = activeReg === 'all' || c.dataset.region === activeReg;
+      c.hidden = !show;
+      if (show) count++;
+    });
+    var cv = document.getElementById('olCount'); if(cv) cv.textContent = count;
+  }
+
+  window.filterOL = function(btn, reg) {
+    activeReg = reg;
+    document.querySelectorAll('.fchip').forEach(function(c) {
+      c.classList.remove('is-active'); c.setAttribute('aria-pressed','false');
+    });
+    btn.classList.add('is-active'); btn.setAttribute('aria-pressed','true');
+    applyFilter();
+  };
+
+  /* Sidebar region items click */
+  window.filterByClick = function(reg) {
+    var btn = document.querySelector('.fchip[data-reg="'+reg+'"]');
+    if(btn) filterOL(btn, reg);
+    var bar = document.querySelector('.filter-bar');
+    if(bar) bar.scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+
+  /* ── FORMULAIRE REJOINDRE ────────────────────────────────── */
+  var jf = document.getElementById('joinForm');
+  if(jf) {
+    jf.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('joinSubmitBtn');
+      if(btn) {
+        btn.textContent = '✓ Demande envoyée — L\'OL vous contactera sous 48h';
+        btn.style.background = '#16A34A';
+        btn.disabled = true;
+      }
+    });
+  }
+
+  /* ── FADE-UP ────────────────────────────────────────────── */
+  var fels = document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window) {
+    var fo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if(e.isIntersecting){ e.target.classList.add('is-visible'); fo.unobserve(e.target); } });
+    }, { threshold: .08, rootMargin: '0px 0px -25px 0px' });
+    fels.forEach(function(el) { fo.observe(el); });
+  } else {
+    fels.forEach(function(el) { el.classList.add('is-visible'); });
+  }
+
+}());
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script>
+document.querySelectorAll('.olcard__btn[data-ol-name]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var sel = document.getElementById('joinOL');
+    if (sel) sel.value = btn.getAttribute('data-ol-name');
+  });
+});
+</script>
+</body>
+</html>

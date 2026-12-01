@@ -1,0 +1,935 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Espace personnel formateur JCI Togo — Consultez votre profil, vos heures de formation, votre grade et vos badges INF.">
+  <title>Mon Profil — JCI TOGO Institut National de Formation</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+  /* ================================================================
+     PROFIL.HTML — Styles page
+     ================================================================ */
+
+  /* ── HERO PROFIL ───────────────────────────────────────────────── */
+  .profil-hero {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 55%, #132C52 100%);
+    padding: clamp(3rem, 6vw, 5rem) 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .profil-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(196,146,42,0.07) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+  .profil-hero__inner { position: relative; z-index: 1; }
+
+  .profil-identity {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    flex-wrap: wrap;
+  }
+  .profil-identity__avatar-wrap { position: relative; flex-shrink: 0; }
+  .profil-identity__avatar {
+    width: clamp(80px, 12vw, 110px);
+    height: clamp(80px, 12vw, 110px);
+    border-radius: 50%;
+    background: var(--navy-mid);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    box-shadow: 0 0 0 6px rgba(196,146,42,0.12);
+    overflow: hidden;
+  }
+  .profil-identity__grade-badge {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--navy-dark);
+    font-size: 0.8rem;
+    background: var(--gold);
+  }
+
+  .profil-identity__info { flex: 1; min-width: 0; padding-bottom: 0.5rem; }
+  .profil-identity__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+  }
+  .profil-identity__grade-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    background: rgba(196,146,42,0.15);
+    border: 1px solid rgba(196,146,42,0.3);
+    padding: 0.22rem 0.7rem;
+    border-radius: 20px;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .profil-identity__grade-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-light); }
+  .profil-identity__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .profil-identity__meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .profil-identity__meta-item svg { width: 13px; height: 13px; color: var(--gold); opacity: 0.75; flex-shrink: 0; }
+  .profil-identity__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding-bottom: 0.5rem; flex-shrink: 0; }
+
+  /* Onglets */
+  .profil-tabs {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .profil-tabs::-webkit-scrollbar { display: none; }
+  .profil-tab {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color var(--transition), border-color var(--transition);
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .profil-tab:hover { color: rgba(255,255,255,0.85); }
+  .profil-tab.is-active { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .profil-tab__count { font-size: 0.68rem; background: rgba(196,146,42,0.2); color: var(--gold-light); padding: 0.1rem 0.4rem; border-radius: 8px; font-weight: 700; }
+
+  /* Corps */
+  .profil-body { background: var(--cream); padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(4rem, 8vw, 6rem); }
+  .profil-layout { display: grid; grid-template-columns: 300px 1fr; gap: 1.75rem; align-items: start; }
+
+  /* ── SIDEBAR ────────────────────────────────────────────────────── */
+  .stats-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .stats-card__header { background: var(--navy); padding: 0.9rem 1.25rem; }
+  .stats-card__title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); margin: 0; }
+  .stats-card__body { padding: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-item { text-align: center; padding: 0.75rem 0.5rem; border-radius: 8px; background: var(--cream); }
+  .stat-item__value { font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; color: var(--navy); line-height: 1; display: block; }
+  .stat-item__label { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; display: block; text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-item--gold .stat-item__value { color: var(--gold-dark); }
+
+  .grade-progress-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .grade-progress-card__header { background: var(--navy); padding: 0.9rem 1.25rem; }
+  .grade-progress-card__title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-light); margin: 0; }
+  .grade-progress-card__body { padding: 1.25rem; }
+  .grade-progress-card__current { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--cream-dark); }
+  .grade-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; background: rgba(196,146,42,0.12); }
+  .grade-progress-card__grade-name { font-weight: 700; font-size: 0.92rem; color: var(--text); display: block; }
+  .grade-progress-card__grade-sub { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 0.1rem; }
+
+  .grade-roadmap { display: flex; flex-direction: column; gap: 0.6rem; }
+  .grade-roadmap-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.55rem 0.65rem; border-radius: 8px; transition: background var(--transition); }
+  .grade-roadmap-item--current { background: rgba(196,146,42,0.07); border: 1.5px solid rgba(196,146,42,0.2); }
+  .grade-roadmap-item--done    { opacity: 0.65; }
+  .grade-roadmap-item--next    { background: var(--cream); }
+  .grade-roadmap-item__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .grade-roadmap-item__dot--done    { background: #16A34A; }
+  .grade-roadmap-item__dot--current { background: var(--gold); }
+  .grade-roadmap-item__dot--next    { background: var(--cream-dark); border: 1.5px solid var(--muted); }
+  .grade-roadmap-item__name { flex: 1; font-size: 0.82rem; font-weight: 500; color: var(--text-soft); }
+  .grade-roadmap-item--current .grade-roadmap-item__name { font-weight: 700; color: var(--text); }
+  .grade-roadmap-item__threshold { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+
+  .hours-progress { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--cream-dark); }
+  .hours-progress__header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+  .hours-progress__label { font-size: 0.78rem; color: var(--muted); }
+  .hours-progress__value { font-size: 0.78rem; font-weight: 700; color: var(--gold-dark); }
+  .hours-progress__bar { height: 8px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
+  .hours-progress__fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); border-radius: 4px; transition: width 1.2s var(--ease-out); }
+  .hours-progress__next { display: flex; justify-content: space-between; margin-top: 0.4rem; }
+  .hours-progress__next-label { font-size: 0.7rem; color: var(--muted); }
+  .hours-progress__next-val   { font-size: 0.7rem; font-weight: 600; color: var(--navy); }
+
+  /* ── PANNEAU PRINCIPAL ──────────────────────────────────────────── */
+  .tab-panel { display: none; }
+  .tab-panel.is-active { display: block; }
+
+  .info-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .info-card__header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--cream-dark); display: flex; align-items: center; justify-content: space-between; }
+  .info-card__title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0; }
+  .info-card__edit { font-size: 0.78rem; color: var(--gold-dark); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 0.3rem; transition: color var(--transition); }
+  .info-card__edit:hover { color: var(--navy); }
+  .info-card__edit svg { width: 12px; height: 12px; }
+  .info-card__body { padding: 1.5rem; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .info-field__label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.3rem; display: block; }
+  .info-field__value { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .info-field--full { grid-column: 1 / -1; }
+
+  .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .skill-tag { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.75rem; background: var(--cream); border: 1px solid var(--cream-dark); border-radius: 20px; font-size: 0.78rem; color: var(--text-soft); font-weight: 500; }
+  .skill-tag--active { background: rgba(196,146,42,0.08); border-color: rgba(196,146,42,0.3); color: var(--gold-dark); }
+
+  /* Historique */
+  .formations-history { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .history-header { padding: 1rem 1.5rem; border-bottom: 1px solid var(--cream-dark); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+  .history-header__title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0; }
+  .history-header__filter { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+  .history-filter-btn { padding: 0.3rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 500; border: 1.5px solid var(--cream-dark); background: var(--cream); color: var(--text-soft); cursor: pointer; transition: all var(--transition); }
+  .history-filter-btn.is-active, .history-filter-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  .history-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--cream-dark); transition: background var(--transition); }
+  .history-item:last-child { border-bottom: none; }
+  .history-item:hover { background: var(--cream); }
+  .history-item__icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; background: rgba(11,31,58,0.06); }
+  .history-item__body { flex: 1; min-width: 0; }
+  .history-item__title { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-item__meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .history-item__meta-span { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem; }
+  .history-item__meta-span svg { width: 11px; height: 11px; }
+  .history-item__right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; flex-shrink: 0; }
+  .history-item__hours { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold-dark); line-height: 1; }
+  .history-item__hours span { font-size: 0.7rem; font-weight: 500; color: var(--muted); margin-left: 0.2rem; }
+  .history-item__role-badge { font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 8px; }
+  .history-item__role-badge--animateur   { background: #DBEAFE; color: #1E40AF; }
+  .history-item__role-badge--co-animateur{ background: #FEF3C7; color: #92400E; }
+  .history-item__role-badge--participant  { background: #F3F4F6; color: #6B7280; }
+
+  /* Badges */
+  .badges-section { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .badges-grid { padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; }
+  .badge-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; padding: 1rem 0.75rem; border-radius: 10px; border: 1.5px solid var(--cream-dark); transition: all var(--transition-md); }
+  .badge-item--earned { border-color: rgba(196,146,42,0.3); background: rgba(196,146,42,0.04); }
+  .badge-item--locked { opacity: 0.45; filter: grayscale(0.6); }
+  .badge-item:hover:not(.badge-item--locked) { border-color: var(--gold); box-shadow: 0 4px 16px rgba(196,146,42,0.12); transform: translateY(-2px); }
+  .badge-item__icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(196,146,42,0.1); }
+  .badge-item__name { font-size: 0.72rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .badge-item--locked .badge-item__name { color: var(--muted); }
+  .badge-item__date { font-size: 0.65rem; color: var(--muted); }
+
+  /* Feedbacks */
+  .feedbacks-section { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 1.25rem; }
+  .feedback-summary { padding: 1.5rem; border-bottom: 1px solid var(--cream-dark); display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .feedback-score { text-align: center; flex-shrink: 0; }
+  .feedback-score__value { font-family: var(--font-display); font-size: 3rem; font-weight: 700; color: var(--gold-dark); line-height: 1; display: block; }
+  .feedback-score__stars { display: flex; gap: 0.2rem; justify-content: center; margin: 0.3rem 0 0.2rem; }
+  .feedback-score__star { width: 16px; height: 16px; color: var(--gold); }
+  .feedback-score__count { font-size: 0.75rem; color: var(--muted); }
+  .feedback-bars { flex: 1; min-width: 200px; }
+  .feedback-bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem; }
+  .feedback-bar-row__label { font-size: 0.72rem; color: var(--muted); width: 12px; text-align: right; flex-shrink: 0; }
+  .feedback-bar-row__bar { flex: 1; height: 6px; background: var(--cream-dark); border-radius: 3px; overflow: hidden; }
+  .feedback-bar-row__fill { height: 100%; background: var(--gold); border-radius: 3px; }
+  .feedback-bar-row__count { font-size: 0.7rem; color: var(--muted); width: 20px; text-align: right; flex-shrink: 0; }
+  .feedback-item { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--cream-dark); }
+  .feedback-item:last-child { border-bottom: none; }
+  .feedback-item__header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+  .feedback-item__avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0; }
+  .feedback-item__name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .feedback-item__date { font-size: 0.72rem; color: var(--muted); margin-top: 0.05rem; }
+  .feedback-item__stars { display: flex; gap: 0.15rem; margin-left: auto; flex-shrink: 0; }
+  .feedback-item__star { width: 13px; height: 13px; color: var(--gold); }
+  .feedback-item__text { font-size: 0.85rem; color: var(--text-soft); line-height: 1.65; }
+  .feedback-item__formation { font-size: 0.72rem; color: var(--muted); margin-top: 0.5rem; }
+  .feedback-item__formation strong { color: var(--text-soft); font-weight: 500; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .profil-layout { grid-template-columns: 1fr; }
+    .profil-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .grade-progress-card, .stats-card { margin-bottom: 0; }
+  }
+  @media (max-width: 768px) {
+    .profil-identity { align-items: flex-start; }
+    .profil-identity__actions { width: 100%; }
+    .info-grid { grid-template-columns: 1fr; }
+    .profil-sidebar { grid-template-columns: 1fr; }
+    .badges-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .profil-tab { padding: 0.75rem 0.85rem; font-size: 0.78rem; }
+    .badges-grid { grid-template-columns: repeat(2, 1fr); }
+    .history-item__right { display: none; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="19" cy="19" r="19" fill="#C4922A"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text>
+        </svg>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">JCI TOGO</span>
+        <span class="navbar__logo-sub">Institut National de Formation</span>
+      </div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Votre profil">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Mon profil
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon" aria-hidden="true">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon" aria-hidden="true">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon" aria-hidden="true">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon" aria-hidden="true">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon" aria-hidden="true">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon" aria-hidden="true">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon" aria-hidden="true">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Mon espace formateur
+      </a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<main id="main-content">
+
+  <!-- HERO PROFIL -->
+  <section class="profil-hero" aria-label="Profil formateur">
+    <div class="container profil-hero__inner">
+      <div class="profil-identity">
+
+        <div class="profil-identity__avatar-wrap">
+          <div class="profil-identity__avatar" aria-hidden="true" data-auth-display="avatar">FD</div>
+          <div class="profil-identity__grade-badge" title="Formateur Alpha (Fα)" aria-label="Grade : Formateur Alpha">🌱</div>
+        </div>
+
+        <div class="profil-identity__info">
+          <h1 class="profil-identity__name" data-auth-display="nomComplet">Formateur DÉMO</h1>
+          <div class="profil-identity__grade-label">
+            <span class="profil-identity__grade-dot" aria-hidden="true"></span>
+            <span data-auth-display="grade">Formateur Alpha (Fα)</span>
+          </div>
+          <div class="profil-identity__meta">
+            <span class="profil-identity__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-auth-display="ol">JCI Lomé Flamboyant</span>
+            </span>
+            <span class="profil-identity__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span data-auth-display="role">Membre depuis 2021</span>
+            </span>
+            <span class="profil-identity__meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span data-auth-display="email">formateur.demo@jci.tg</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="profil-identity__actions">
+          <a href="certification.html" class="btn-primary" data-auth-min-role="2" style="padding:0.65rem 1.25rem;font-size:0.85rem;">
+            Demander une certification
+          </a>
+          <button class="btn-outline"
+                  style="padding:0.65rem 1.25rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);"
+                  onclick="switchTab('tab-infos')">
+            Modifier le profil
+          </button>
+          <button class="btn-outline" type="button"
+                  style="padding:0.65rem 1.25rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.75);"
+                  onclick="JCIAuth.logout()">
+            Se déconnecter
+          </button>
+        </div>
+
+      </div>
+
+      <nav class="profil-tabs" role="tablist" aria-label="Sections du profil">
+        <button class="profil-tab is-active" role="tab" aria-selected="true"  id="btn-apercu"    aria-controls="tab-apercu"    onclick="switchTab('tab-apercu')">Vue d'ensemble</button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-formations" aria-controls="tab-formations" onclick="switchTab('tab-formations')">Formations <span class="profil-tab__count">14</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-badges"     aria-controls="tab-badges"     onclick="switchTab('tab-badges')">Badges <span class="profil-tab__count">6</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-feedbacks"  aria-controls="tab-feedbacks"  onclick="switchTab('tab-feedbacks')">Feedbacks <span class="profil-tab__count">23</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ═══ Liaison du compte à la fiche formateur ═══ -->
+  <section class="container" id="liaisonBox" hidden aria-labelledby="liaisonTitle" style="margin-top:1.5rem">
+    <div style="background:var(--white,#fff);border:1px solid rgba(196,146,42,.35);border-left:4px solid var(--gold);border-radius:12px;padding:1.25rem 1.4rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end;justify-content:space-between">
+      <div style="flex:1 1 320px">
+        <h2 id="liaisonTitle" style="font-family:var(--font-serif);font-size:1.25rem;color:var(--navy);margin:0 0 .35rem">Vous êtes formateur ou formatrice de l'INF ?</h2>
+        <p id="liaisonText" style="margin:0;font-size:.88rem;color:var(--text-soft,#5b6472);line-height:1.55">Indiquez votre NIF pour relier votre compte à votre fiche : grade, heures et rapports s'afficheront ici. La liaison est automatique si votre adresse e-mail est celle enregistrée à l'INF ; sinon la Direction de l'INF la valide.</p>
+      </div>
+      <form id="liaisonForm" style="display:flex;gap:.5rem;flex-wrap:wrap" novalidate>
+        <label for="liaisonNif" class="sr-only" style="position:absolute;left:-9999px">NIF</label>
+        <input id="liaisonNif" inputmode="numeric" maxlength="20" placeholder="Mon NIF (ex. 2026XXX)" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit;min-width:200px">
+        <button type="submit" class="btn-primary" style="padding:.6rem 1.1rem;font-size:.85rem">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+
+  <div class="profil-body">
+    <div class="container">
+      <div class="profil-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="profil-sidebar" aria-label="Statistiques et progression">
+
+          <div class="stats-card">
+            <div class="stats-card__header"><h2 class="stats-card__title">Statistiques</h2></div>
+            <div class="stats-card__body">
+              <div class="stat-item stat-item--gold">
+                <span class="stat-item__value">17</span>
+                <span class="stat-item__label">Heures tot.</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__value">14</span>
+                <span class="stat-item__label">Formations</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__value">9</span>
+                <span class="stat-item__label">Animées</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__value">4.7</span>
+                <span class="stat-item__label">Note / 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grade-progress-card">
+            <div class="grade-progress-card__header"><h2 class="grade-progress-card__title">Progression</h2></div>
+            <div class="grade-progress-card__body">
+              <div class="grade-progress-card__current">
+                <div class="grade-icon" aria-hidden="true">🌱</div>
+                <div>
+                  <span class="grade-progress-card__grade-name" data-regle-libelle="alpha">Formateur Alpha (Fα)</span>
+                  <span class="grade-progress-card__grade-sub">Grade 1 sur 5 · Obtenu le 10 mars 2026</span>
+                </div>
+              </div>
+              <div class="grade-roadmap" role="list">
+                <div class="grade-roadmap-item grade-roadmap-item--current" role="listitem" aria-current="step">
+                  <div class="grade-roadmap-item__dot grade-roadmap-item__dot--current"></div>
+                  <span class="grade-roadmap-item__name" data-regle-libelle="alpha">Formateur Alpha (Fα)</span>
+                  <span class="grade-roadmap-item__threshold" data-regle-seuil="alpha">ALPHA CLASS</span>
+                </div>
+                <div class="grade-roadmap-item grade-roadmap-item--next" role="listitem">
+                  <div class="grade-roadmap-item__dot grade-roadmap-item__dot--next"></div>
+                  <span class="grade-roadmap-item__name" data-regle-libelle="local">Formateur Local Alpha (FLα)</span>
+                  <span class="grade-roadmap-item__threshold" data-regle-seuil="local">25 h</span>
+                </div>
+                <div class="grade-roadmap-item grade-roadmap-item--next" role="listitem">
+                  <div class="grade-roadmap-item__dot grade-roadmap-item__dot--next"></div>
+                  <span class="grade-roadmap-item__name" data-regle-libelle="national">Formateur National Alpha (FNα)</span>
+                  <span class="grade-roadmap-item__threshold" data-regle-seuil="national">30 h</span>
+                </div>
+                <div class="grade-roadmap-item grade-roadmap-item--next" role="listitem">
+                  <div class="grade-roadmap-item__dot grade-roadmap-item__dot--next"></div>
+                  <span class="grade-roadmap-item__name" data-regle-libelle="fij">Formateur International Junior (FIJ)</span>
+                  <span class="grade-roadmap-item__threshold" data-regle-seuil="fij">30 h</span>
+                </div>
+                <div class="grade-roadmap-item grade-roadmap-item--next" role="listitem">
+                  <div class="grade-roadmap-item__dot grade-roadmap-item__dot--next"></div>
+                  <span class="grade-roadmap-item__name" data-regle-libelle="fis">Formateur International Sénior (FIS)</span>
+                  <span class="grade-roadmap-item__threshold" data-regle-seuil="fis">40 h</span>
+                </div>
+              </div>
+              <div class="hours-progress">
+                <div class="hours-progress__header">
+                  <span class="hours-progress__label">Vers <span data-regle-libelle="local">Formateur Local Alpha (FLα)</span></span>
+                  <span class="hours-progress__value">17 / 25 h</span>
+                </div>
+                <div class="hours-progress__bar" role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="25" aria-label="17 h sur 25 requises">
+                  <div class="hours-progress__fill" id="gradeProgressBar" style="width:0%"></div>
+                </div>
+                <div class="hours-progress__next">
+                  <span class="hours-progress__next-label">Encore 8 h, puis FACILITATOR · <a href="certification.html" style="color:inherit">détail</a></span>
+                  <span class="hours-progress__next-val">68 %</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <div class="profil-main">
+
+          <!-- ONGLET : VUE D'ENSEMBLE -->
+          <div class="tab-panel is-active" id="tab-apercu" role="tabpanel" aria-labelledby="btn-apercu">
+
+            <div class="info-card fade-up">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Activité récente</h2>
+                <a href="#" class="info-card__edit" onclick="switchTab('tab-formations');return false;">
+                  Voir tout
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+              <div>
+                <div class="history-item">
+                  <div class="history-item__icon" aria-hidden="true">🎯</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Leadership Authentique — Diriger avec Impact</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>15 avril 2027</span>
+                      <span class="history-item__meta-span">JCI Lomé Flamboyant</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right">
+                    <span class="history-item__hours">8<span>h</span></span>
+                    <span class="history-item__role-badge history-item__role-badge--animateur">Animateur</span>
+                  </div>
+                </div>
+                <div class="history-item">
+                  <div class="history-item__icon" aria-hidden="true">🎤</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Prise de Parole en Public — Maîtrise & Aisance</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2 mars 2027</span>
+                      <span class="history-item__meta-span">JCI Kpalimé Tsitsatsè</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right">
+                    <span class="history-item__hours">8<span>h</span></span>
+                    <span class="history-item__role-badge history-item__role-badge--co-animateur">Co-animateur</span>
+                  </div>
+                </div>
+                <div class="history-item">
+                  <div class="history-item__icon" aria-hidden="true">📊</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Management de Projet — Méthodes Agiles JCI</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>18 janvier 2027</span>
+                      <span class="history-item__meta-span">JCI Agoè-Nyivé Pioneer</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right">
+                    <span class="history-item__hours">2.5<span>h</span></span>
+                    <span class="history-item__role-badge history-item__role-badge--participant">Participant</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card fade-up" data-delay="1">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Badges récents</h2>
+                <a href="#" class="info-card__edit" onclick="switchTab('tab-badges');return false;">
+                  Voir tous
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+              <div style="padding:1.25rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                <div class="badge-item badge-item--earned"><div class="badge-item__icon" aria-hidden="true">🏅</div><span class="badge-item__name">Formateur Alpha</span><span class="badge-item__date">Mars 2026</span></div>
+                <div class="badge-item badge-item--earned"><div class="badge-item__icon" aria-hidden="true">🎯</div><span class="badge-item__name">10 formations</span><span class="badge-item__date">Nov. 2026</span></div>
+                <div class="badge-item badge-item--earned"><div class="badge-item__icon" aria-hidden="true">⭐</div><span class="badge-item__name">Top formateur</span><span class="badge-item__date">Déc. 2026</span></div>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- ONGLET : FORMATIONS -->
+          <div class="tab-panel" id="tab-formations" role="tabpanel" aria-labelledby="btn-formations">
+            <div class="formations-history fade-up">
+              <div class="history-header">
+                <h2 class="history-header__title">Historique (14)</h2>
+                <div class="history-header__filter">
+                  <button class="history-filter-btn is-active" onclick="historyFilter(this,'all')">Toutes</button>
+                  <button class="history-filter-btn" onclick="historyFilter(this,'animateur')">Animateur</button>
+                  <button class="history-filter-btn" onclick="historyFilter(this,'co-animateur')">Co-animateur</button>
+                  <button class="history-filter-btn" onclick="historyFilter(this,'participant')">Participant</button>
+                </div>
+              </div>
+              <div role="list">
+                <div class="history-item" role="listitem" data-role="animateur">
+                  <div class="history-item__icon" aria-hidden="true">🎯</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Leadership Authentique — Diriger avec Impact</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>15 avril 2027</span>
+                      <span class="history-item__meta-span">JCI Lomé Flamboyant</span>
+                      <span class="history-item__meta-span">Leadership</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right"><span class="history-item__hours">8<span>h</span></span><span class="history-item__role-badge history-item__role-badge--animateur">Animateur</span></div>
+                </div>
+                <div class="history-item" role="listitem" data-role="co-animateur">
+                  <div class="history-item__icon" aria-hidden="true">🎤</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Prise de Parole en Public — Maîtrise & Aisance</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>2 mars 2027</span>
+                      <span class="history-item__meta-span">JCI Kpalimé Tsitsatsè</span>
+                      <span class="history-item__meta-span">Communication</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right"><span class="history-item__hours">8<span>h</span></span><span class="history-item__role-badge history-item__role-badge--co-animateur">Co-animateur</span></div>
+                </div>
+                <div class="history-item" role="listitem" data-role="participant">
+                  <div class="history-item__icon" aria-hidden="true">📊</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Management de Projet — Méthodes Agiles JCI</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>18 janvier 2027</span>
+                      <span class="history-item__meta-span">JCI Agoè-Nyivé Pioneer</span>
+                      <span class="history-item__meta-span">Management</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right"><span class="history-item__hours">2.5<span>h</span></span><span class="history-item__role-badge history-item__role-badge--participant">Participant</span></div>
+                </div>
+                <div class="history-item" role="listitem" data-role="animateur">
+                  <div class="history-item__icon" aria-hidden="true">🚀</div>
+                  <div class="history-item__body">
+                    <p class="history-item__title">Entrepreneuriat Social — Créer de la Valeur</p>
+                    <div class="history-item__meta">
+                      <span class="history-item__meta-span"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>10 novembre 2026</span>
+                      <span class="history-item__meta-span">JCI Lomé Prestige</span>
+                      <span class="history-item__meta-span">Entrepreneuriat</span>
+                    </div>
+                  </div>
+                  <div class="history-item__right"><span class="history-item__hours">8<span>h</span></span><span class="history-item__role-badge history-item__role-badge--animateur">Animateur</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ONGLET : BADGES -->
+          <div class="tab-panel" id="tab-badges" role="tabpanel" aria-labelledby="btn-badges">
+            <div class="badges-section fade-up">
+              <div class="info-card__header" style="padding:1rem 1.5rem;border-bottom:1px solid var(--cream-dark);">
+                <h2 class="info-card__title">Badges obtenus (6 / 12)</h2>
+              </div>
+              <div class="badges-grid" role="list">
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">🎓</div><span class="badge-item__name">PRESENTER</span><span class="badge-item__date">Oct. 2025</span></div>
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">🎤</div><span class="badge-item__name">5 présentations</span><span class="badge-item__date">Fév. 2026</span></div>
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">🌱</div><span class="badge-item__name">Formateur Alpha</span><span class="badge-item__date">Mars 2026</span></div>
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">🎯</div><span class="badge-item__name">10 formations</span><span class="badge-item__date">Nov. 2026</span></div>
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">⭐</div><span class="badge-item__name">Top formateur</span><span class="badge-item__date">Déc. 2026</span></div>
+                <div class="badge-item badge-item--earned" role="listitem"><div class="badge-item__icon" aria-hidden="true">🏢</div><span class="badge-item__name">1er cadre hors JCI</span><span class="badge-item__date">Jan. 2027</span></div>
+                <div class="badge-item badge-item--locked" role="listitem" aria-label="Verrouillé — Formateur Local Alpha"><div class="badge-item__icon" aria-hidden="true">🏅</div><span class="badge-item__name">Formateur Local Alpha</span><span class="badge-item__date">25 h + FACILITATOR</span></div>
+                <div class="badge-item badge-item--locked" role="listitem" aria-label="Verrouillé — 20 formations"><div class="badge-item__icon" aria-hidden="true">🏆</div><span class="badge-item__name">20 formations</span><span class="badge-item__date">6 restantes</span></div>
+                <div class="badge-item badge-item--locked" role="listitem" aria-label="Verrouillé — Formateur National Alpha"><div class="badge-item__icon" aria-hidden="true">🌍</div><span class="badge-item__name">Formateur National Alpha</span><span class="badge-item__date">30 h + DESIGNER</span></div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ONGLET : FEEDBACKS -->
+          <div class="tab-panel" id="tab-feedbacks" role="tabpanel" aria-labelledby="btn-feedbacks">
+            <div class="feedbacks-section fade-up">
+              <div class="info-card__header" style="padding:1rem 1.5rem;border-bottom:1px solid var(--cream-dark);">
+                <h2 class="info-card__title">Évaluations des participants (23)</h2>
+              </div>
+              <div class="feedback-summary">
+                <div class="feedback-score" aria-label="Note globale 4.7 sur 5">
+                  <span class="feedback-score__value">4.7</span>
+                  <div class="feedback-score__stars" aria-hidden="true">
+                    <svg class="feedback-score__star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="feedback-score__star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="feedback-score__star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="feedback-score__star" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="feedback-score__star" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.3"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </div>
+                  <span class="feedback-score__count">23 avis</span>
+                </div>
+                <div class="feedback-bars" aria-label="Distribution des notes">
+                  <div class="feedback-bar-row"><span class="feedback-bar-row__label">5</span><div class="feedback-bar-row__bar"><div class="feedback-bar-row__fill" style="width:70%"></div></div><span class="feedback-bar-row__count">16</span></div>
+                  <div class="feedback-bar-row"><span class="feedback-bar-row__label">4</span><div class="feedback-bar-row__bar"><div class="feedback-bar-row__fill" style="width:22%"></div></div><span class="feedback-bar-row__count">5</span></div>
+                  <div class="feedback-bar-row"><span class="feedback-bar-row__label">3</span><div class="feedback-bar-row__bar"><div class="feedback-bar-row__fill" style="width:9%"></div></div><span class="feedback-bar-row__count">2</span></div>
+                  <div class="feedback-bar-row"><span class="feedback-bar-row__label">2</span><div class="feedback-bar-row__bar"><div class="feedback-bar-row__fill" style="width:0%"></div></div><span class="feedback-bar-row__count">0</span></div>
+                  <div class="feedback-bar-row"><span class="feedback-bar-row__label">1</span><div class="feedback-bar-row__bar"><div class="feedback-bar-row__fill" style="width:0%"></div></div><span class="feedback-bar-row__count">0</span></div>
+                </div>
+              </div>
+              <div role="list">
+                <div class="feedback-item" role="listitem">
+                  <div class="feedback-item__header">
+                    <div class="feedback-item__avatar" aria-hidden="true">PA</div>
+                    <div><p class="feedback-item__name">Participant DÉMO A</p><p class="feedback-item__date">16 avril 2027</p></div>
+                    <div class="feedback-item__stars" aria-label="5 étoiles sur 5">
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                  </div>
+                  <p class="feedback-item__text">Formation exceptionnelle ! Le formateur a su rendre les concepts de leadership très accessibles. Les exercices pratiques étaient pertinents et engageants. Je repars avec des outils concrets à appliquer immédiatement au sein de mon OL.</p>
+                  <p class="feedback-item__formation">Formation : <strong>Leadership Authentique — Diriger avec Impact</strong></p>
+                </div>
+                <div class="feedback-item" role="listitem">
+                  <div class="feedback-item__header">
+                    <div class="feedback-item__avatar" aria-hidden="true">PB</div>
+                    <div><p class="feedback-item__name">Participant DÉMO B</p><p class="feedback-item__date">3 mars 2027</p></div>
+                    <div class="feedback-item__stars" aria-label="4 étoiles sur 5">
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                      <svg class="feedback-item__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="opacity:0.25"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                  </div>
+                  <p class="feedback-item__text">Très bonne co-animation, belle énergie. Le contenu était bien structuré. Un peu plus de temps pour les exercices pratiques serait apprécié, mais dans l'ensemble une excellente journée.</p>
+                  <p class="feedback-item__formation">Formation : <strong>Prise de Parole en Public</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ONGLET : INFORMATIONS -->
+          <div class="tab-panel" id="tab-infos" role="tabpanel" aria-labelledby="btn-infos">
+            <div class="info-card fade-up">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Informations personnelles</h2>
+                <a href="#" class="info-card__edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Modifier
+                </a>
+              </div>
+              <div class="info-card__body">
+                <div class="info-grid">
+                  <div class="info-field"><label class="info-field__label">Prénom</label><span class="info-field__value" data-auth-display="prenom">Formateur</span></div>
+                  <div class="info-field"><label class="info-field__label">Nom</label><span class="info-field__value" data-auth-display="nom">DÉMO</span></div>
+                  <div class="info-field"><label class="info-field__label">Email</label><span class="info-field__value" data-auth-display="email">formateur.demo@jci.tg</span></div>
+                  <div class="info-field"><label class="info-field__label">Téléphone</label><span class="info-field__value">+228 90 12 34 56</span></div>
+                  <div class="info-field"><label class="info-field__label">Organisation Locale</label><span class="info-field__value" data-auth-display="ol">JCI Lomé Flamboyant</span></div>
+                  <div class="info-field"><label class="info-field__label">Ville</label><span class="info-field__value">Lomé, Togo</span></div>
+                  <div class="info-field info-field--full">
+                    <label class="info-field__label">Bio</label>
+                    <span class="info-field__value">Entrepreneur et leader JCI, passionné par le développement du leadership africain. Formateur depuis 2021, spécialisé en leadership et communication interpersonnelle.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="info-card fade-up" data-delay="1">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Domaines d'expertise</h2>
+                <a href="#" class="info-card__edit">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Modifier
+                </a>
+              </div>
+              <div class="info-card__body">
+                <div class="skills-list" role="list">
+                  <span class="skill-tag skill-tag--active" role="listitem">Leadership</span>
+                  <span class="skill-tag skill-tag--active" role="listitem">Communication</span>
+                  <span class="skill-tag skill-tag--active" role="listitem">Prise de parole</span>
+                  <span class="skill-tag" role="listitem">Management</span>
+                  <span class="skill-tag" role="listitem">Entrepreneuriat</span>
+                  <span class="skill-tag" role="listitem">Développement personnel</span>
+                  <span class="skill-tag" role="listitem">Gestion de projet</span>
+                  <span class="skill-tag" role="listitem">Coaching</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.profil-main -->
+      </div><!-- /.profil-layout -->
+    </div><!-- /.container -->
+  </div><!-- /.profil-body -->
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li><a href="certification.html" class="footer__link">Certification</a></li><li><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address">
+      <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div>
+      <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div>
+      
+      <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><a href="https://jcitogo.tg" class="footer__contact-link" target="_blank" rel="noopener noreferrer">www.jcitogo.tg ↗</a></div>
+    </address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+
+<script>
+/* NAVBAR */
+(function(){
+  'use strict';
+  var nb=document.getElementById('navbar'),tg=document.getElementById('navToggle'),dr=document.getElementById('navDrawer');
+  function onScroll(){nb.classList.toggle('navbar--scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function open(){tg.setAttribute('aria-expanded','true');tg.classList.add('is-open');dr.classList.add('is-open');dr.setAttribute('aria-hidden','false');document.body.classList.add('nav-open');var fl=dr.querySelector('.navbar__drawer-link');if(fl)fl.focus();}
+  function close(){tg.setAttribute('aria-expanded','false');tg.classList.remove('is-open');dr.classList.remove('is-open');dr.setAttribute('aria-hidden','true');document.body.classList.remove('nav-open');}
+  tg.addEventListener('click',function(){tg.getAttribute('aria-expanded')==='true'?close():open();});
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){l.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('is-open')){close();tg.focus();}});
+  var cf=(window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){if(el.dataset.page===cf){el.classList.add('is-active');el.setAttribute('aria-current','page');}});
+}());
+
+/* ANNÉE */
+(function(){var el=document.getElementById('footerYear');if(el)el.textContent=new Date().getFullYear();}());
+
+/* ONGLETS */
+window.switchTab=function(targetId){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('is-active');});
+  document.querySelectorAll('.profil-tab').forEach(function(t){t.classList.remove('is-active');t.setAttribute('aria-selected','false');});
+  var panel=document.getElementById(targetId);
+  if(panel)panel.classList.add('is-active');
+  var btnId='btn-'+targetId.replace('tab-','');
+  var btn=document.getElementById(btnId);
+  if(btn){btn.classList.add('is-active');btn.setAttribute('aria-selected','true');}
+  var body=document.querySelector('.profil-body');
+  if(body)body.scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+/* FILTRE HISTORIQUE */
+window.historyFilter=function(btn,role){
+  var container=btn.closest('.formations-history');
+  container.querySelectorAll('.history-filter-btn').forEach(function(b){b.classList.remove('is-active');});
+  btn.classList.add('is-active');
+  container.querySelectorAll('.history-item[data-role]').forEach(function(item){
+    item.style.display=(role==='all'||item.dataset.role===role)?'':'none';
+  });
+};
+
+/* FADE-UP */
+(function(){
+  var items=document.querySelectorAll('.fade-up');
+  if(!items.length)return;
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target);}});},{threshold:0.1});
+  items.forEach(function(el){obs.observe(el);});
+}());
+
+/* BARRE PROGRESSION */
+(function(){
+  var bar=document.getElementById('gradeProgressBar');
+  if(!bar)return;
+  bar.style.width='0%';
+  var obs=new IntersectionObserver(function(entries){
+    if(entries[0].isIntersecting){bar.style.width='68%';obs.disconnect();}
+  },{threshold:0.3});
+  obs.observe(bar.parentElement);
+}());
+</script>
+
+<script src="js/regles-grades.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  function majLiaison(s) {
+    var box = document.getElementById('liaisonBox');
+    if (!box || !window.JCIAuth) return;
+    box.hidden = !s || !!s.nif || s.role >= 4;
+    if (box.hidden || !JCIAuth.client()) return;
+    JCIAuth.client().from('demandes_liaison').select('nif, statut, motif, created_at')
+      .order('created_at', { ascending: false }).limit(1)
+      .then(function (r) {
+        var d = r.data && r.data[0]; var t = document.getElementById('liaisonText');
+        if (!d) return;
+        if (d.statut === 'en_attente') t.textContent = 'Demande de liaison au NIF ' + d.nif + ' en attente de validation par la Direction de l\'INF. Vous pouvez corriger le NIF ci-contre si besoin.';
+        if (d.statut === 'refusee') t.textContent = 'Votre demande de liaison au NIF ' + d.nif + ' a été refusée' + (d.motif ? ' (' + d.motif + ')' : '') + '. Vérifiez le NIF ou écrivez à difjcitogo@gmail.com.';
+      });
+  }
+  document.addEventListener('jci:auth', function (e) { majLiaison(e.detail); });
+  var f = document.getElementById('liaisonForm');
+  if (f) f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nif = document.getElementById('liaisonNif').value.trim();
+    var t = document.getElementById('liaisonText');
+    if (!/^\d{4,12}$/.test(nif)) { t.textContent = 'Le NIF ne contient que des chiffres (ex. 2026XXX).'; return; }
+    JCIAuth.requestLink(nif).then(function (r) {
+      if (!r.ok) { t.textContent = r.error; return; }
+      if (r.statut === 'lie' || r.statut === 'deja_lie') { JCIAuth.refresh().then(function () { location.reload(); }); return; }
+      t.textContent = 'Demande envoyée pour le NIF ' + nif + '. La Direction de l\'INF va la vérifier ; vous verrez votre grade ici dès validation.';
+    });
+  });
+})();
+</script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,964 @@
+/* ===================================================================
+   JCI TOGO — Institut National de Formation (INF)
+   css/components.css — Composants réutilisables : Navbar & Footer
+   Dépend de : css/base.css (variables, reset, utilitaires)
+   =================================================================== */
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ▌ SECTION 1 — NAVBAR
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ─────────────────────────────────────────────────────────────────
+   1.1 BASE — Barre fixe en haut de chaque page
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar {
+  position        : fixed;
+  top             : 0;
+  left            : 0;
+  right           : 0;
+  height          : 64px;
+  background-color: var(--navy);                  /* #0B1F3A        */
+  z-index         : var(--z-sticky);              /* 200            */
+  /* Transition vers l'ombre au scroll (.navbar--scrolled via JS) */
+  transition      : box-shadow    var(--transition-md),
+                    border-color  var(--transition-md);
+  border-bottom   : 1px solid transparent;
+}
+
+/* Fil doré très fin en bas de la navbar */
+.navbar::after {
+  content          : '';
+  position         : absolute;
+  bottom           : 0;
+  left             : 0;
+  right            : 0;
+  height           : 1px;
+  background       : linear-gradient(
+    90deg,
+    transparent     0%,
+    rgba(196,146,42,0.35) 20%,
+    rgba(196,146,42,0.60) 50%,
+    rgba(196,146,42,0.35) 80%,
+    transparent    100%
+  );
+  pointer-events   : none;
+}
+
+/* État scrollé : ombre portée (ajoutée par JS après 8px de scroll) */
+.navbar--scrolled {
+  box-shadow : 0 4px 32px rgba(6, 15, 30, 0.45);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.2 INNER — Conteneur flex de la navbar
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__inner {
+  height          : 100%;
+  display         : flex;
+  align-items     : center;
+  gap             : clamp(0.75rem, 2vw, 1.75rem);
+  /* .container (base.css) gère max-width et padding horizontal */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.3 LOGO
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__logo {
+  display        : flex;
+  align-items    : center;
+  gap            : 0.65rem;
+  flex-shrink    : 0;         /* Ne se compresse jamais */
+  text-decoration: none;
+  transition     : opacity var(--transition);
+}
+.navbar__logo:hover { opacity: 0.88; text-decoration: none; }
+
+/* Cercle or avec le monogramme SVG */
+.navbar__logo-badge {
+  width       : 38px;
+  height      : 38px;
+  flex-shrink : 0;
+  border-radius: 50%;
+  overflow    : hidden;
+  /* Ombre dorée subtile */
+  box-shadow  : 0 0 0 2px rgba(196,146,42,0.30);
+  transition  : box-shadow var(--transition);
+}
+.navbar__logo:hover .navbar__logo-badge {
+  box-shadow: 0 0 0 3px rgba(196,146,42,0.60);
+}
+.navbar__logo-badge svg {
+  width : 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bloc texte (nom + sous-titre) */
+.navbar__logo-text {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+  line-height   : 1;
+}
+
+.navbar__logo-name {
+  font-family   : var(--font-display);
+  font-size     : clamp(13px, 1.1vw, 16px);
+  font-weight   : 700;
+  color         : var(--white);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  display       : block;
+}
+
+.navbar__logo-sub {
+  font-family   : var(--font-body);
+  font-size     : clamp(7.5px, 0.6vw, 9.5px);
+  font-weight   : 400;
+  color         : rgba(250,247,242,0.52);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  display       : block;
+  white-space   : nowrap;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.4 NAVIGATION DESKTOP
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__nav {
+  flex       : 1;                  /* Prend l'espace disponible   */
+  display    : flex;
+  justify-content: center;
+  overflow   : hidden;             /* Masque le débordement       */
+  min-width  : 0;
+}
+
+.navbar__links {
+  display    : flex;
+  align-items: center;
+  gap        : clamp(0px, 0.8vw, 1rem);
+  list-style : none;
+  margin     : 0;
+  padding    : 0;
+  flex-wrap  : nowrap;
+}
+
+/* ── Lien individuel ── */
+.navbar__link {
+  position       : relative;
+  display        : inline-flex;
+  align-items    : center;
+  padding        : 0.4em clamp(0.3rem, 0.6vw, 0.7rem);
+  font-family    : var(--font-body);
+  font-size      : clamp(11px, 0.82vw, 13.5px);
+  font-weight    : 500;
+  color          : rgba(250,247,242,0.78);
+  letter-spacing : 0.012em;
+  white-space    : nowrap;
+  text-decoration: none;
+  border-radius  : var(--radius-xs);
+  transition     : color var(--transition);
+}
+
+/* Trait doré animé en bas (indicateur actif / hover) */
+.navbar__link::after {
+  content         : '';
+  position        : absolute;
+  bottom          : 0;
+  left            : 50%;
+  width           : 0;
+  height          : 2px;
+  background-color: var(--gold);
+  border-radius   : var(--radius-full);
+  transform       : translateX(-50%);
+  transition      : width var(--transition-md) var(--ease-out);
+}
+
+/* État hover */
+.navbar__link:hover {
+  color          : var(--white);
+  text-decoration: none;
+}
+.navbar__link:hover::after {
+  width: calc(100% - 1rem); /* Trait légèrement plus court que le texte */
+}
+
+/* État actif (page courante — classe ajoutée par JS) */
+.navbar__link.is-active {
+  color: var(--gold-light);
+}
+.navbar__link.is-active::after {
+  width: calc(100% - 1rem);
+  background-color: var(--gold);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.5 BOUTON CONNEXION DESKTOP
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__actions {
+  display    : flex;
+  align-items: center;
+  gap        : 0.6rem;
+  flex-shrink: 0;
+}
+
+.navbar__btn-login {
+  /* Hérite de .btn-primary (base.css) — surcharge de taille */
+  display        : inline-flex;
+  align-items    : center;
+  gap            : 0.4rem;
+  padding        : 0.52em 1.15em;
+  background     : var(--gold);
+  color          : var(--white);
+  font-family    : var(--font-body);
+  font-size      : clamp(11px, 0.82vw, 13px);
+  font-weight    : 500;
+  letter-spacing : 0.025em;
+  border-radius  : var(--radius);
+  text-decoration: none;
+  white-space    : nowrap;
+  transition     : background var(--transition),
+                   box-shadow  var(--transition),
+                   transform   var(--transition-xs);
+}
+.navbar__btn-login:hover {
+  background    : var(--gold-light);
+  box-shadow    : 0 4px 18px rgba(196,146,42,0.40);
+  transform     : translateY(-1px);
+  text-decoration: none;
+  color         : var(--white);
+}
+.navbar__btn-login:active {
+  background: var(--gold-dark);
+  transform : translateY(0);
+  box-shadow: none;
+}
+
+/* Icône dans le bouton connexion */
+.navbar__btn-icon {
+  width      : 14px;
+  height     : 14px;
+  flex-shrink: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.6 HAMBURGER — Visible uniquement sur mobile (< 768px)
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__hamburger {
+  display        : none;          /* Masqué sur desktop            */
+  flex-direction : column;
+  justify-content: center;
+  align-items    : center;
+  gap            : 5.5px;
+  width          : 40px;
+  height         : 40px;
+  padding        : 8px;
+  border-radius  : var(--radius-sm);
+  background     : transparent;
+  border         : none;
+  cursor         : pointer;
+  transition     : background var(--transition);
+  flex-shrink    : 0;
+  /* Assure l'ordre d'affichage */
+  position       : relative;
+  z-index        : 1;
+}
+.navbar__hamburger:hover {
+  background: rgba(250,247,242,0.10);
+}
+.navbar__hamburger:focus-visible {
+  outline       : 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Les 3 traits */
+.navbar__hamburger-line {
+  display         : block;
+  width           : 22px;
+  height          : 2px;
+  background-color: rgba(250,247,242,0.88);
+  border-radius   : 2px;
+  transform-origin: center;
+  /* Transitions individuelles */
+  transition      : transform  0.38s var(--ease-out),
+                    opacity    0.28s var(--ease-out),
+                    width      0.28s var(--ease-out),
+                    background 0.20s var(--ease-out);
+}
+
+/* ── Animation vers X quand .is-open ── */
+/* Trait 1 : diagonale haut-droite */
+.navbar__hamburger.is-open .navbar__hamburger-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+/* Trait 2 : disparaît vers le centre */
+.navbar__hamburger.is-open .navbar__hamburger-line:nth-child(2) {
+  opacity  : 0;
+  width    : 0;
+}
+/* Trait 3 : diagonale bas-gauche */
+.navbar__hamburger.is-open .navbar__hamburger-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+/* Les traits du X deviennent légèrement dorés */
+.navbar__hamburger.is-open .navbar__hamburger-line {
+  background-color: rgba(232,185,79,0.90);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.7 DRAWER MOBILE — Panneau déroulant sous la navbar
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar__drawer {
+  position        : absolute;
+  top             : 64px;          /* Juste sous la navbar         */
+  left            : 0;
+  right           : 0;
+  background-color: #07162B;       /* Plus foncé que --navy        */
+  border-top      : 1px solid rgba(196,146,42,0.14);
+  /* Animation de dépliement via max-height */
+  max-height      : 0;
+  overflow        : hidden;
+  visibility      : hidden;
+  transition      : max-height 0.46s var(--ease-out),
+                    visibility  0s    linear 0.46s;
+  box-shadow      : 0 16px 48px rgba(6, 15, 30, 0.55);
+  /* Empêche les interactions quand fermé */
+  pointer-events  : none;
+}
+
+/* État ouvert */
+.navbar__drawer.is-open {
+  max-height    : 540px;       /* Assez pour 7 liens + footer  */
+  visibility    : visible;
+  pointer-events: auto;
+  transition    : max-height 0.46s var(--ease-out),
+                  visibility  0s    linear 0s;
+}
+
+/* Conteneur des liens */
+.navbar__drawer-nav {
+  padding: 0.5rem 0;
+}
+
+.navbar__drawer-links {
+  list-style: none;
+  margin    : 0;
+  padding   : 0.5rem 0;
+}
+
+.navbar__drawer-links li {
+  border-bottom: 1px solid rgba(250,247,242,0.05);
+}
+.navbar__drawer-links li:last-child {
+  border-bottom: none;
+}
+
+/* Lien individuel dans le drawer */
+.navbar__drawer-link {
+  display        : flex;
+  align-items    : center;
+  gap            : 0.85rem;
+  padding        : 1rem 1.5rem;
+  font-family    : var(--font-body);
+  font-size      : 0.9375rem;     /* 15px */
+  font-weight    : 500;
+  color          : rgba(250,247,242,0.82);
+  text-decoration: none;
+  transition     : color        var(--transition),
+                   background   var(--transition),
+                   padding-left var(--transition-md);
+  position       : relative;
+}
+
+/* Trait or gauche sur hover / actif */
+.navbar__drawer-link::before {
+  content         : '';
+  position        : absolute;
+  left            : 0;
+  top             : 20%;
+  height          : 60%;
+  width           : 2px;
+  background-color: var(--gold);
+  border-radius   : var(--radius-full);
+  opacity         : 0;
+  transform       : scaleY(0.5);
+  transition      : opacity  var(--transition),
+                    transform var(--transition-md);
+}
+
+.navbar__drawer-link:hover {
+  color          : var(--white);
+  background-color: rgba(250,247,242,0.04);
+  padding-left   : 1.85rem;
+  text-decoration: none;
+}
+.navbar__drawer-link:hover::before,
+.navbar__drawer-link.is-active::before {
+  opacity  : 1;
+  transform: scaleY(1);
+}
+
+.navbar__drawer-link.is-active {
+  color          : var(--gold-light);
+  padding-left   : 1.85rem;
+  text-decoration: none;
+}
+
+/* Icône décorative dans le drawer (Unicode) */
+.navbar__drawer-icon {
+  display   : inline-flex;
+  align-items: center;
+  justify-content: center;
+  width     : 22px;
+  height    : 22px;
+  font-size : 0.75rem;
+  color     : var(--gold);
+  opacity   : 0.75;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+.navbar__drawer-link:hover .navbar__drawer-icon,
+.navbar__drawer-link.is-active .navbar__drawer-icon {
+  opacity: 1;
+}
+
+/* Pied du drawer : bouton connexion */
+.navbar__drawer-footer {
+  padding      : 1rem 1.5rem 1.5rem;
+  border-top   : 1px solid rgba(196,146,42,0.12);
+  background   : rgba(196,146,42,0.04);
+}
+
+.navbar__drawer-cta {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  gap            : 0.55rem;
+  width          : 100%;
+  padding        : 0.85em 1.5em;
+  background     : var(--gold);
+  color          : var(--white);
+  font-family    : var(--font-body);
+  font-size      : 0.9375rem;
+  font-weight    : 500;
+  letter-spacing : 0.02em;
+  border-radius  : var(--radius);
+  text-decoration: none;
+  transition     : background var(--transition), box-shadow var(--transition);
+}
+.navbar__drawer-cta svg {
+  width     : 17px;
+  height    : 17px;
+  flex-shrink: 0;
+}
+.navbar__drawer-cta:hover {
+  background    : var(--gold-light);
+  box-shadow    : 0 4px 20px rgba(196,146,42,0.40);
+  text-decoration: none;
+  color         : var(--white);
+}
+
+.navbar__drawer-mention {
+  margin-top : 0.65rem;
+  text-align : center;
+  font-size  : 0.72rem;
+  color      : rgba(250,247,242,0.32);
+  letter-spacing: 0.03em;
+  max-width  : none;
+}
+
+/* Verrou scroll du body quand le menu mobile est ouvert */
+body.nav-open {
+  overflow: hidden;
+  /* Sur iOS : empêche le rebond de scroll en arrière-plan */
+  position: fixed;
+  width   : 100%;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.8 ESPACE COMPENSATOIRE NAVBAR (évite que le contenu passe derrière)
+   ───────────────────────────────────────────────────────────────── */
+
+.navbar-spacer {
+  height: 64px;       /* = hauteur de .navbar   */
+  display: block;
+}
+
+/* Quand une page a un hero plein écran qui doit commencer derrière
+   la navbar, utiliser .page--hero-overlap sur le <body> ou la page :
+   cela supprime le spacer et laisse le hero déborder sous la navbar. */
+.page--hero-overlap .navbar-spacer {
+  display: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1.9 RESPONSIVE NAVBAR
+   ───────────────────────────────────────────────────────────────── */
+
+/* Desktop intermédiaire (769px – 1100px) :
+   liens plus compacts, sous-titre logo masqué */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .navbar__logo-sub  { display: none; }
+  .navbar__logo-name { font-size: 14px; }
+  .navbar__logo-badge{ width: 34px; height: 34px; }
+
+  .navbar__link {
+    font-size: 11.5px;
+    padding  : 0.35em 0.4rem;
+  }
+  .navbar__links { gap: 0.15rem; }
+
+  .navbar__btn-login {
+    font-size: 11px;
+    padding  : 0.48em 0.9em;
+  }
+  .navbar__btn-icon { width: 12px; height: 12px; }
+}
+
+/* Mobile (< 768px) : masque la nav desktop, affiche le burger */
+@media (max-width: 768px) {
+  .navbar__nav      { display: none; }        /* Nav desktop masquée  */
+  .navbar__btn-login { display: none; }       /* Bouton desktop masqué*/
+  .navbar__hamburger { display: flex; }       /* Burger affiché       */
+}
+
+/* Très petit mobile (< 360px) : réduit le logo */
+@media (max-width: 360px) {
+  .navbar__logo-name { font-size: 12px; }
+  .navbar__logo-sub  { display: none; }
+  .navbar__logo-badge { width: 32px; height: 32px; }
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ▌ SECTION 2 — FOOTER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ─────────────────────────────────────────────────────────────────
+   2.1 BASE — Fond très sombre, texte crème atténué
+   ───────────────────────────────────────────────────────────────── */
+
+.footer {
+  background-color: #060F1C;          /* Plus sombre que --navy-dark */
+  color           : rgba(250,247,242,0.72);
+  font-family     : var(--font-body);
+  position        : relative;
+}
+
+/* Liseré doré dégradé en haut du footer */
+.footer::before {
+  content   : '';
+  display   : block;
+  height    : 1px;
+  background: linear-gradient(
+    90deg,
+    transparent           0%,
+    rgba(196,146,42,0.18) 10%,
+    rgba(196,146,42,0.55) 35%,
+    var(--gold)           50%,
+    rgba(196,146,42,0.55) 65%,
+    rgba(196,146,42,0.18) 90%,
+    transparent          100%
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.2 SECTION PRINCIPALE — Grid 4 colonnes
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__main {
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.footer__grid {
+  display              : grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.25fr;
+  gap                  : clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items          : start;
+}
+
+/* Colonne générique */
+.footer__col {
+  display       : flex;
+  flex-direction: column;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.3 COLONNE BRAND
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__logo {
+  display        : inline-flex;
+  align-items    : center;
+  gap            : 0.7rem;
+  text-decoration: none;
+  margin-bottom  : 1.2rem;
+  transition     : opacity var(--transition);
+}
+.footer__logo:hover { opacity: 0.85; text-decoration: none; }
+
+.footer__logo-badge {
+  width        : 42px;
+  height       : 42px;
+  border-radius: 50%;
+  overflow     : hidden;
+  flex-shrink  : 0;
+  box-shadow   : 0 0 0 2px rgba(196,146,42,0.25),
+                 0 4px 16px rgba(196,146,42,0.20);
+  transition   : box-shadow var(--transition);
+}
+.footer__logo:hover .footer__logo-badge {
+  box-shadow: 0 0 0 3px rgba(196,146,42,0.50),
+              0 4px 20px rgba(196,146,42,0.30);
+}
+.footer__logo-badge svg {
+  width : 100%;
+  height: 100%;
+  display: block;
+}
+
+.footer__logo-text {
+  display       : flex;
+  flex-direction: column;
+  gap           : 3px;
+  line-height   : 1;
+}
+
+.footer__logo-name {
+  font-family   : var(--font-display);
+  font-size     : 17px;
+  font-weight   : 700;
+  color         : var(--white);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  display       : block;
+}
+
+.footer__logo-sub {
+  font-family   : var(--font-body);
+  font-size     : 9px;
+  font-weight   : 400;
+  color         : rgba(250,247,242,0.42);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  display       : block;
+}
+
+/* Tagline italique en Cormorant */
+.footer__tagline {
+  font-family: var(--font-display);
+  font-size  : clamp(0.9rem, 1.1vw, 1.05rem);
+  font-style : italic;
+  font-weight: 300;
+  color      : rgba(250,247,242,0.52);
+  line-height: 1.65;
+  max-width  : 28ch;
+  margin     : 0 0 1.6rem 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.4 ICÔNES RÉSEAUX SOCIAUX
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__social {
+  display: flex;
+  gap    : 0.7rem;
+  flex-wrap: wrap;
+}
+
+.footer__social-link {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  width          : 38px;
+  height         : 38px;
+  border-radius  : 50%;
+  border         : 1px solid rgba(196,146,42,0.28);
+  color          : rgba(250,247,242,0.60);
+  text-decoration: none;
+  flex-shrink    : 0;
+  transition     : background    var(--transition),
+                   border-color  var(--transition),
+                   color         var(--transition),
+                   transform     var(--transition-xs),
+                   box-shadow    var(--transition);
+}
+.footer__social-link svg {
+  width      : 15px;
+  height     : 15px;
+  flex-shrink: 0;
+}
+.footer__social-link:hover {
+  background   : var(--gold);
+  border-color : var(--gold);
+  color        : var(--white);
+  transform    : translateY(-3px);
+  box-shadow   : 0 6px 20px rgba(196,146,42,0.40);
+  text-decoration: none;
+}
+.footer__social-link:active {
+  transform : translateY(0);
+  box-shadow: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.5 TITRES ET LIENS DES COLONNES NAVIGATION / ORGANISATION
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__heading {
+  font-family   : var(--font-body);
+  font-size     : 0.68rem;
+  font-weight   : 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color         : var(--gold);
+  margin-bottom : 1.35rem;
+  /* Trait doré sous le heading */
+  padding-bottom: 0.65rem;
+  border-bottom : 1px solid rgba(196,146,42,0.18);
+}
+
+.footer__links {
+  list-style    : none;
+  display       : flex;
+  flex-direction: column;
+  gap           : 0.6rem;
+}
+
+.footer__link {
+  display        : inline-flex;
+  align-items    : center;
+  font-family    : var(--font-body);
+  font-size      : clamp(0.8rem, 0.9vw, 0.9rem);
+  color          : rgba(250,247,242,0.62);
+  text-decoration: none;
+  transition     : color          var(--transition),
+                   letter-spacing var(--transition-md);
+  position       : relative;
+  padding-left   : 0;
+}
+
+/* Flèche animée au hover */
+.footer__link::before {
+  content    : '→';
+  font-size  : 0.72em;
+  color      : var(--gold);
+  margin-right: 0;
+  width      : 0;
+  overflow   : hidden;
+  display    : inline-block;
+  opacity    : 0;
+  transition : width   0.25s var(--ease-out),
+               opacity 0.20s var(--ease-out),
+               margin  0.25s var(--ease-out);
+}
+
+.footer__link:hover {
+  color          : rgba(250,247,242,0.92);
+  text-decoration: none;
+}
+.footer__link:hover::before {
+  width       : 1.1em;
+  opacity     : 1;
+  margin-right: 0.35em;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.6 COLONNE CONTACT / ADRESSE
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__address {
+  font-style    : normal;   /* Annule l'italique natif de <address> */
+  display       : flex;
+  flex-direction: column;
+  gap           : 1rem;
+}
+
+.footer__contact-item {
+  display    : flex;
+  align-items: flex-start;
+  gap        : 0.7rem;
+  font-size  : clamp(0.8rem, 0.9vw, 0.875rem);
+  color      : rgba(250,247,242,0.62);
+  line-height: 1.5;
+}
+
+/* Icônes SVG dans les items contact */
+.footer__contact-item svg {
+  width      : 15px;
+  height     : 15px;
+  flex-shrink: 0;
+  margin-top : 2px;
+  color      : var(--gold);
+  opacity    : 0.80;
+  transition : opacity var(--transition);
+}
+.footer__contact-item:hover svg {
+  opacity: 1;
+}
+
+.footer__contact-link {
+  color          : rgba(250,247,242,0.62);
+  text-decoration: none;
+  transition     : color var(--transition);
+}
+.footer__contact-link:hover {
+  color          : rgba(232,185,79,0.90);     /* --gold-light */
+  text-decoration: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.7 BARRE COPYRIGHT
+   ───────────────────────────────────────────────────────────────── */
+
+.footer__bottom {
+  border-top : 1px solid rgba(250,247,242,0.07);
+  padding    : 1.2rem 0;
+}
+
+.footer__bottom-inner {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  gap            : 1rem;
+  flex-wrap      : wrap;
+}
+
+.footer__copyright {
+  font-size     : 0.775rem;
+  color         : rgba(250,247,242,0.36);
+  margin        : 0;
+  max-width     : none;
+  letter-spacing: 0.01em;
+}
+
+/* Navigation légale (mentions, confidentialité, accessibilité) */
+.footer__legal {
+  display    : flex;
+  align-items: center;
+  gap        : 0.7rem;
+  flex-wrap  : wrap;
+}
+
+.footer__legal-sep {
+  color    : rgba(250,247,242,0.20);
+  font-size: 0.775rem;
+  user-select: none;
+}
+
+.footer__legal-link {
+  font-size      : 0.775rem;
+  color          : rgba(250,247,242,0.36);
+  text-decoration: none;
+  transition     : color var(--transition);
+}
+.footer__legal-link:hover {
+  color          : rgba(232,185,79,0.80);
+  text-decoration: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2.8 RESPONSIVE FOOTER
+   ───────────────────────────────────────────────────────────────── */
+
+/* Tablette paysage (≤ 1024px) :
+   Brand sur toute la largeur, Navigation + Organisation + Contact
+   en 3 colonnes égales */
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer__col--brand {
+    grid-column: 1 / -1;       /* Brand traverse toute la largeur */
+    display    : grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows   : auto auto;
+    column-gap : 2.5rem;
+    row-gap    : 0;
+    align-items: start;
+  }
+  .footer__logo   { grid-row: 1; grid-column: 1; margin-bottom: 0; }
+  .footer__tagline{ grid-row: 1; grid-column: 2; margin-bottom: 0; align-self: center; }
+  .footer__social { grid-row: 2; grid-column: 1 / -1; margin-top: 1.25rem; }
+}
+
+/* Tablette portrait (≤ 768px) :
+   2 colonnes (Brand + Contact en haut, Nav + Organisation en bas) */
+@media (max-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer__col--brand {
+    grid-column: 1 / -1;
+    display    : block;          /* Revient en bloc simple         */
+  }
+  .footer__logo    { margin-bottom: 1rem; }
+  .footer__tagline { margin-bottom: 1.25rem; }
+}
+
+/* Mobile (≤ 480px) : colonne unique */
+@media (max-width: 480px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .footer__bottom-inner {
+    flex-direction : column;
+    align-items    : center;
+    text-align     : center;
+    gap            : 0.6rem;
+  }
+  .footer__legal {
+    justify-content: center;
+  }
+  .footer__tagline {
+    max-width: 100%;
+  }
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ▌ SECTION 3 — RÉSERVÉE AUX COMPOSANTS FUTURS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Les blocs suivants seront ajoutés au fur et à mesure :
+
+   § 3.01 Cards (formation, formateur, partenaire, actualité, ressource)
+   § 3.02 Modals (overlay, conteneur, header, body, footer)
+   § 3.03 Formulaires (form-group, form-input, form-select, form-textarea)
+   § 3.04 Badges & statuts (programmée, en validation, confirmée, annulée)
+   § 3.05 Progression (barre heures, progress-steps workflow 1–4)
+   § 3.06 Roadmap grades (timeline horizontale)
+   § 3.07 Notifications (toast, cloche, panneau)
+   § 3.08 Tableaux (table stylisée, tri, pagination)
+   § 3.09 Avatars (cercle, initiales, tailles sm/md/lg)
+   § 3.10 Sidebar (navigation verticale admin / profil)
+   § 3.11 Skeleton loaders (cards, tables, profil)
+
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */

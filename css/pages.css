@@ -1,0 +1,712 @@
+/*
+ * ════════════════════════════════════════════════════════════════════
+ *  JCI TOGO — Institut National de Formation (INF)
+ *  FICHIER : css/pages.css — Finitions visuelles
+ *  Charge après base.css et components.css
+ * ════════════════════════════════════════════════════════════════════
+ *
+ *  ÉTAPE 1  Fondations globales
+ *  ÉTAPE 2  Typographie fine
+ *  ÉTAPE 3  Composants transversaux
+ *  ÉTAPE 4  Polissage index + formations
+ *  ÉTAPE 5  Polissage certification + profil
+ *  ÉTAPE 6  Responsive final + print
+ *
+ * ════════════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 1 — FONDATIONS GLOBALES
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Scrollbar globale (Chromium) ──────────────────────────── */
+:root {
+  scrollbar-width: thin;                        /* Firefox */
+  scrollbar-color: #CBD5E1 transparent;
+}
+::-webkit-scrollbar              { width: 6px; height: 6px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: #CBD5E1; border-radius: 50px; }
+::-webkit-scrollbar-thumb:hover  { background: #94A3B8; }
+
+/* ── Sélection de texte ────────────────────────────────────── */
+::selection      { background: rgba(196, 146, 42, .22); color: inherit; }
+::-moz-selection { background: rgba(196, 146, 42, .22); color: inherit; }
+
+/* ── Focus visible (accessibilité clavier) ─────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* Supprimer l'outline par défaut (peu esthétique) sauf clavier */
+:focus:not(:focus-visible) { outline: none; }
+
+/* ── Lien "Aller au contenu" (skip link) ───────────────────── */
+.skip-link {
+  position: fixed;
+  top: -9999px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-dark);
+  color: #fff;
+  font-size: .85rem; font-weight: 600;
+  padding: .6rem 1.25rem;
+  border-radius: 0 0 10px 10px;
+  z-index: 10000;
+  text-decoration: none;
+  transition: top .15s;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+.skip-link:focus { top: 0; outline: none; }
+
+/* ── Smooth scroll global ──────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Transitions de page (légères) ────────────────────────── */
+body {
+  animation: pageFadeIn .25s ease-out both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Image responsive par défaut ───────────────────────────── */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Lien externe discret ──────────────────────────────────── */
+a[target="_blank"]::after {
+  content: '\2009↗';
+  font-size: .75em;
+  opacity: .6;
+  vertical-align: super;
+}
+/* Exception : liens dans la nav, footer, boutons */
+.navbar__link[target="_blank"]::after,
+.footer__link[target="_blank"]::after,
+.btn[target="_blank"]::after,
+a.btn[target="_blank"]::after { content: none; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 2 — TYPOGRAPHIE FINE
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Texte lead (introduction de section) ──────────────────── */
+.lead {
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  color: var(--text-soft);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+/* ── Chapeau (eyebrow label au-dessus d'un titre) ──────────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .75rem;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 18px; height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Blockquote stylisé ────────────────────────────────────── */
+blockquote.stylized {
+  position: relative;
+  padding: 1.25rem 1.5rem 1.25rem 3rem;
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.65;
+  margin: 0;
+}
+blockquote.stylized::before {
+  content: '\201C';
+  position: absolute;
+  left: .65rem; top: .4rem;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  color: var(--gold);
+  line-height: 1;
+  opacity: .5;
+}
+blockquote.stylized cite {
+  display: block;
+  font-style: normal;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-top: .65rem;
+}
+
+/* ── Code inline ───────────────────────────────────────────── */
+code:not([class]) {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: .82em;
+  background: rgba(196, 146, 42, .1);
+  color: var(--gold-dark);
+  padding: .1em .4em;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 146, 42, .2);
+}
+
+/* ── Listes stylisées (class .list--check) ─────────────────── */
+.list--check {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.list--check li {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .88rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.list--check li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(22, 163, 74, .12);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 11px;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-top: .1rem;
+}
+
+/* ── Séparateur décoratif ──────────────────────────────────── */
+.divider--gold {
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  border-radius: 2px;
+  margin: 2rem 0;
+  opacity: .4;
+}
+
+/* ── Surbrillance de terme ──────────────────────────────────── */
+mark.highlight {
+  background: rgba(196, 146, 42, .18);
+  color: var(--navy-dark);
+  padding: .05em .3em;
+  border-radius: 3px;
+  font-style: normal;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 3 — COMPOSANTS TRANSVERSAUX
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Tooltip ────────────────────────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+  cursor: default;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--navy-dark);
+  color: #fff;
+  font-size: .72rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  white-space: nowrap;
+  padding: .3rem .65rem;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s, transform .18s;
+  z-index: 9000;
+  max-width: 220px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+[data-tooltip]::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%; transform: translateX(-50%) translateY(4px);
+  border: 5px solid transparent;
+  border-top-color: var(--navy-dark);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s, transform .18s;
+  z-index: 9000;
+}
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+[data-tooltip]:hover::before,
+[data-tooltip]:focus-visible::before {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* ── Badge "Nouveau" ────────────────────────────────────────── */
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .5rem;
+  background: linear-gradient(90deg, var(--gold), #E8B84B);
+  color: #fff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  vertical-align: middle;
+  margin-left: .4rem;
+  box-shadow: 0 2px 6px rgba(196,146,42,.4);
+  animation: badgePulse 2s ease infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 2px 6px rgba(196,146,42,.4); }
+  50%       { box-shadow: 0 2px 12px rgba(196,146,42,.7); }
+}
+
+/* ── Bouton "Retour en haut" ────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(11,31,58,.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .25s, transform .25s, background .15s;
+  z-index: 800;
+  pointer-events: none;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover { background: var(--navy-dark); }
+
+/* ── Skeleton loading ───────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s infinite;
+  border-radius: 6px;
+  color: transparent !important;
+  pointer-events: none;
+}
+@keyframes skeletonShimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Tag coloré générique ───────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .65rem;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 600;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.tag--gold    { background: rgba(196,146,42,.1); border-color: rgba(196,146,42,.25); color: var(--gold-dark); }
+.tag--navy    { background: rgba(11,31,58,.07);  border-color: rgba(11,31,58,.15);   color: var(--navy); }
+.tag--green   { background: rgba(22,163,74,.1);  border-color: rgba(22,163,74,.2);   color: #15803D; }
+.tag--red     { background: rgba(220,38,38,.1);  border-color: rgba(220,38,38,.2);   color: #B91C1C; }
+
+/* ── Carte statique de stat ─────────────────────────────────── */
+.stat-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .15rem;
+  padding: .6rem 1rem;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+}
+.stat-chip__num {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.stat-chip__lbl {
+  font-size: .7rem;
+  color: rgba(255,255,255,.6);
+  white-space: nowrap;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 4 — POLISSAGE INDEX + FORMATIONS
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Hero — surbrillance de mot-clé ────────────────────────── */
+.hero__highlight {
+  position: relative;
+  display: inline;
+  color: var(--gold-light);
+}
+.hero__highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -.1em;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+  opacity: .5;
+}
+
+/* ── Cartes actualités (index) — hover raffiné ──────────────── */
+.news-card {
+  position: relative;
+  overflow: hidden;
+}
+.news-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(196,146,42,.04), transparent);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.news-card:hover::before { opacity: 1; }
+
+/* ── Cartes formations — bande thématique plus visible ──────── */
+.fcard {
+  transition: transform .22s var(--ease-out), box-shadow .22s;
+}
+.fcard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(11,31,58,.12);
+}
+.fcard:hover .fcard__title {
+  color: var(--gold-dark);
+}
+
+/* Bande thématique (couleur selon data-theme si JS non chargé) */
+.fcard__theme-bar {
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 0;
+}
+.fcard[data-theme="leadership"]      .fcard__theme-bar { background: linear-gradient(90deg,#1D4ED8,#60A5FA); }
+.fcard[data-theme="communication"]   .fcard__theme-bar { background: linear-gradient(90deg,#7C3AED,#A78BFA); }
+.fcard[data-theme="entrepreneuriat"] .fcard__theme-bar { background: linear-gradient(90deg,#D97706,#FBBf24); }
+.fcard[data-theme="management"]      .fcard__theme-bar { background: linear-gradient(90deg,#0B1F3A,#3B82F6); }
+.fcard[data-theme="developpement"]   .fcard__theme-bar { background: linear-gradient(90deg,#059669,#34D399); }
+.fcard[data-theme="pedagogie"]       .fcard__theme-bar { background: linear-gradient(90deg,#0891B2,#38BDF8); }
+
+/* ── Filtre chips (formations + OL) — état hover plus net ────── */
+.fchip:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ── Sidebar des formations — section titre ─────────────────── */
+.sidebar-section-title {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text-soft);
+  padding: .5rem 0 .35rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: .65rem;
+}
+
+/* ── Règle de grade (sidebar) ──────────────────────────────── */
+.grade-rule {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .8rem;
+}
+.grade-rule:last-child { border-bottom: none; }
+.grade-rule__dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.grade-rule__name { font-weight: 600; color: var(--navy-dark); flex: 1; }
+.grade-rule__hours { color: var(--text-soft); font-size: .75rem; white-space: nowrap; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 5 — POLISSAGE CERTIFICATION + PROFIL
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Barre de progression grade (certification) ─────────────── */
+.grade-progress-wrap {
+  position: relative;
+  height: 8px;
+  background: var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+}
+.grade-progress-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.grade-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35));
+  border-radius: 0 50px 50px 0;
+  animation: shimmerProgress 2s ease infinite;
+}
+@keyframes shimmerProgress {
+  0%   { opacity: 0; }
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ── Badge de grade (profil) ───────────────────────────────── */
+.grade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 700;
+  border: 2px solid currentColor;
+  letter-spacing: .03em;
+}
+.grade-badge--associe  { color: #1D4ED8; background: rgba(29,78,216,.08); }
+.grade-badge--actif    { color: #059669; background: rgba(5,150,105,.08); }
+.grade-badge--alpha    { color: var(--gold-dark); background: rgba(196,146,42,.1); }
+.grade-badge--national { color: #7C3AED; background: rgba(124,58,237,.08); }
+.grade-badge--intl     { color: #C2410C; background: rgba(194,65,12,.08); }
+
+/* ── Onglets profil — indicateur actif affiné ──────────────── */
+.tab-bar { position: relative; }
+.tab-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.tab-btn {
+  position: relative; z-index: 1;
+}
+.tab-btn.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px 2px 0 0;
+}
+
+/* ── Certificat (carte de grade obtenu) ─────────────────────── */
+.cert-card {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, #1a3a6e 100%);
+  border: 1px solid rgba(196,146,42,.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,146,42,.12), transparent 70%);
+  pointer-events: none;
+}
+.cert-card__seal {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(196,146,42,.15);
+  border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--gold-light);
+}
+.cert-card__grade {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: .25rem;
+}
+.cert-card__date {
+  font-size: .75rem;
+  color: rgba(255,255,255,.5);
+}
+
+/* ── Historique de sessions (tableau profil) ─────────────────── */
+.session-row:hover td { background: rgba(196,146,42,.04); }
+.session-hours {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+/* ── Roadmap steps (certification) — connecteur animé ─────── */
+.roadmap-step--done .roadmap-step__circle {
+  background: rgba(22,163,74,.1);
+  border-color: #16A34A;
+  color: #16A34A;
+}
+.roadmap-step--done .roadmap-step__circle::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(22,163,74,.2);
+  animation: donePulse 2.5s ease-out infinite;
+}
+@keyframes donePulse {
+  0%   { transform: scale(1); opacity: .8; }
+  70%  { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAPE 6 — RESPONSIVE FINAL + PRINT
+══════════════════════════════════════════════════════════════════ */
+
+/* ── Ajustements 480 px ─────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* Container padding réduit */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Cacher les colonnes cachables dans les tableaux */
+  .table-hide-xs { display: none !important; }
+
+  /* Toasts en bas de page pleine largeur */
+  #toastContainer {
+    right: .75rem !important;
+    left: .75rem !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  /* Panneau notif pleine largeur */
+  #notifPanel {
+    right: .5rem !important;
+    left: .5rem !important;
+    width: auto !important;
+  }
+
+  /* Bouton retour en haut plus petit */
+  .back-to-top { width: 38px; height: 38px; bottom: 1rem; right: 1rem; }
+
+  /* KPI admin : 1 colonne */
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Print ──────────────────────────────────────────────────── */
+@media print {
+  /* Masquer les éléments non pertinents */
+  .navbar,
+  .navbar-spacer,
+  .footer,
+  .filter-bar,
+  .back-to-top,
+  #toastContainer,
+  #notifPanel,
+  .adm-banner,
+  .admin-sidebar,
+  button:not(.print-visible),
+  .fchip,
+  [data-auth-min-role] { display: none !important; }
+
+  /* Corps sans fond coloré */
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    animation: none;
+  }
+
+  /* Conteneur pleine largeur */
+  .container { max-width: 100% !important; padding: 0 !important; }
+
+  /* Liens visibles */
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: .7em;
+    color: #666;
+  }
+  a.navbar__link::after,
+  a.footer__link::after { content: none; }
+
+  /* Tableaux non morcelés */
+  table { page-break-inside: avoid; }
+  tr    { page-break-inside: avoid; }
+
+  /* Couleur de sélection désactivée à l'impression */
+  ::selection { background: transparent; }
+
+  /* Gradients → aplats */
+  .cert-card,
+  .ol-header,
+  .adm-banner { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; }
+}

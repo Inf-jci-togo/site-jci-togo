@@ -1,0 +1,2048 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  JCI TOGO — Institut National de Formation (INF)                ║
+  ║  PAGE : Certifications & Grades                                 ║
+  ║  Dépendances : css/base.css · css/components.css                ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications & Grades — JCI TOGO INF</title>
+  <meta name="description" content="Suivez votre progression de grade INF, soumettez votre dossier de certification et consultez la file de validation du comité.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <style>
+  /* ================================================================
+     CERTIFICATION PAGE — Styles spécifiques
+     ================================================================ */
+
+  /* ── Variables locales ──────────────────────────────────────── */
+  :root {
+    --cert-green:  #16A34A;
+    --cert-green-bg: #DCFCE7;
+    --cert-orange: #D97706;
+    --cert-orange-bg: #FEF3C7;
+    --cert-red:    #DC2626;
+    --cert-red-bg: #FEE2E2;
+    --cert-blue:   #1D4ED8;
+    --cert-blue-bg:#DBEAFE;
+  }
+
+  /* ── KPI CHIPS ─────────────────────────────────────────────── */
+  .cert-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.75rem;
+  }
+  .cert-kpi {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50px;
+    padding: .45rem 1rem;
+    font-size: .82rem;
+    color: rgba(250,247,242,.78);
+    backdrop-filter: blur(4px);
+  }
+  .cert-kpi__dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cert-kpi__dot--gold   { background: var(--gold-light); }
+  .cert-kpi__dot--green  { background: #4ADE80; }
+  .cert-kpi__dot--blue   { background: #60A5FA; }
+  .cert-kpi__dot--cream  { background: var(--cream-dark); }
+  .cert-kpi strong { color: #fff; font-weight: 600; }
+
+  /* ── PAGE HEADER ────────────────────────────────────────────── */
+  .cert-header {
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .cert-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(196,146,42,.08), transparent);
+    pointer-events: none;
+  }
+  .cert-header__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: .9rem;
+  }
+  .cert-header__eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .cert-header h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 .75rem;
+    line-height: 1.15;
+  }
+  .cert-header__desc {
+    font-size: clamp(.9rem, 1.8vw, 1rem);
+    color: rgba(255,255,255,.7);
+    max-width: 600px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 1rem;
+  }
+  .breadcrumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--gold-light); }
+  .breadcrumb__sep { color: rgba(255,255,255,.3); }
+
+  /* ── GRADE ROADMAP ──────────────────────────────────────────── */
+  .roadmap-section {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: clamp(2rem, 4vw, 3rem) 0;
+  }
+  .roadmap-section h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 .5rem;
+  }
+  .roadmap-section__sub {
+    font-size: .88rem;
+    color: var(--text-soft);
+    margin: 0 0 2rem;
+  }
+  .roadmap {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    position: relative;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(10% + 18px);
+    right: calc(10% + 18px);
+    height: 3px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .roadmap-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 .5rem;
+  }
+  .roadmap-step__circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--border);
+    background: #fff;
+    margin-bottom: .75rem;
+    font-size: 1.2rem;
+    transition: all .3s var(--ease-out);
+    position: relative;
+  }
+  .roadmap-step--done .roadmap-step__circle {
+    border-color: var(--cert-green);
+    background: var(--cert-green-bg);
+  }
+  .roadmap-step--current .roadmap-step__circle {
+    border-color: var(--gold);
+    background: rgba(196,146,42,.1);
+    box-shadow: 0 0 0 6px rgba(196,146,42,.15);
+  }
+  .roadmap-step--future .roadmap-step__circle {
+    border-color: var(--border);
+    background: var(--cream);
+    opacity: .65;
+  }
+  .roadmap-step__check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--cert-green);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    bottom: -4px; right: -4px;
+    font-size: .65rem;
+  }
+  .roadmap-step__grade {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: .2rem;
+    line-height: 1.2;
+  }
+  .roadmap-step--future .roadmap-step__grade { color: var(--text-soft); }
+  .roadmap-step--current .roadmap-step__grade { color: var(--gold-dark); }
+  .roadmap-step__hours {
+    font-size: .72rem;
+    color: var(--text-soft);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: .15rem .55rem;
+    display: inline-block;
+    margin-top: .2rem;
+  }
+  .roadmap-step--current .roadmap-step__hours {
+    background: rgba(196,146,42,.1);
+    border-color: rgba(196,146,42,.3);
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+  .roadmap-step__current-badge {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .2rem .55rem;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+  /* Progress line fill */
+  .roadmap-progress {
+    position: absolute;
+    top: 28px;
+    left: calc(10% + 18px);
+    height: 3px;
+    background: linear-gradient(90deg, var(--cert-green), var(--gold));
+    z-index: 0;
+    border-radius: 2px;
+    transition: width 1.4s var(--ease-out);
+  }
+
+  /* ── MAIN LAYOUT ────────────────────────────────────────────── */
+  .cert-body {
+    padding: clamp(2rem, 4vw, 3.5rem) 0 4rem;
+  }
+  .cert-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 1060px) {
+    .cert-layout { grid-template-columns: 1fr; }
+  }
+
+  /* ── SECTION TITLES ─────────────────────────────────────────── */
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 1.25rem;
+    padding-bottom: .65rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .section-title__icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(196,146,42,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+    flex-shrink: 0;
+  }
+
+  /* ── POSTULATION FORM ───────────────────────────────────────── */
+  .postulation-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .postulation-status-banner {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--cert-orange-bg);
+    border: 1px solid rgba(217,119,6,.2);
+    border-radius: 10px;
+    padding: .85rem 1.1rem;
+    margin-bottom: 1.5rem;
+    font-size: .88rem;
+    color: #92400E;
+  }
+  .postulation-status-banner svg {
+    width: 18px; height: 18px;
+    flex-shrink: 0;
+    color: var(--cert-orange);
+  }
+  .postulation-status-banner strong { font-weight: 600; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-row--full { grid-template-columns: 1fr; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: .35rem; }
+  .form-label {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: .02em;
+  }
+  .form-label span { color: var(--cert-red); margin-left: .15rem; }
+  .form-input, .form-select, .form-textarea {
+    padding: .65rem .85rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: .88rem;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,146,42,.12);
+  }
+  .form-input--readonly {
+    background: var(--cream);
+    color: var(--text-soft);
+    cursor: default;
+  }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .form-hint {
+    font-size: .75rem;
+    color: var(--text-soft);
+    margin-top: .2rem;
+  }
+
+  /* Formations à soumettre — checklist */
+  .formations-checklist {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: .3rem;
+  }
+  .fcheck-header {
+    background: var(--cream);
+    padding: .6rem 1rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fcheck-header span { color: var(--text-soft); font-weight: 400; }
+  .fcheck-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .fcheck-item:last-child { border-bottom: none; }
+  .fcheck-item:hover { background: var(--cream); }
+  .fcheck-item input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .fcheck-item__info { flex: 1; min-width: 0; }
+  .fcheck-item__title {
+    font-weight: 500;
+    color: var(--navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fcheck-item__meta { font-size: .75rem; color: var(--text-soft); margin-top: .1rem; }
+  .fcheck-item__hours {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+    background: rgba(196,146,42,.1);
+    border-radius: 6px;
+    padding: .15rem .45rem;
+    flex-shrink: 0;
+  }
+
+  /* Upload zones */
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    margin-top: .35rem;
+  }
+  @media (max-width: 600px) { .upload-grid { grid-template-columns: 1fr; } }
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+  }
+  .upload-zone:hover {
+    border-color: var(--gold);
+    background: rgba(196,146,42,.04);
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+  .upload-zone__icon { font-size: 1.4rem; margin-bottom: .3rem; }
+  .upload-zone__label { font-size: .78rem; font-weight: 600; color: var(--navy); }
+  .upload-zone__hint { font-size: .7rem; color: var(--text-soft); margin-top: .15rem; }
+  .upload-zone--done { border-color: var(--cert-green); background: var(--cert-green-bg); }
+  .upload-zone--done .upload-zone__label { color: var(--cert-green); }
+
+  /* Submit button */
+  .btn-submit-cert {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    padding: .9rem 1.5rem;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: .95rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    margin-top: 1.5rem;
+  }
+  .btn-submit-cert:hover {
+    background: #0d2647;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(11,31,58,.2);
+  }
+  .btn-submit-cert svg { width: 18px; height: 18px; }
+
+  /* ── HISTORIQUE ─────────────────────────────────────────────── */
+  .history-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+  }
+  .history-card__head {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+  }
+  .history-table th {
+    background: var(--cream);
+    padding: .65rem 1rem;
+    text-align: left;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .history-table td {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text);
+  }
+  .history-table tr:last-child td { border-bottom: none; }
+  .history-table tr:hover td { background: rgba(250,247,242,.5); }
+  .hist-grade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .25rem .65rem;
+    border-radius: 6px;
+  }
+  .hist-grade-badge--approved { background: var(--cert-green-bg); color: var(--cert-green); }
+  .hist-grade-badge--pending  { background: var(--cert-orange-bg); color: var(--cert-orange); }
+  .hist-grade-badge--refused  { background: var(--cert-red-bg); color: var(--cert-red); }
+  .hist-grade-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .history-table .hist-arrow {
+    color: var(--text-soft);
+    font-size: .75rem;
+    margin: 0 .25rem;
+  }
+  .history-table .hist-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .78rem;
+    color: var(--gold-dark);
+    text-decoration: none;
+    padding: .2rem .5rem;
+    border-radius: 6px;
+    border: 1px solid rgba(196,146,42,.25);
+    transition: background .15s;
+  }
+  .history-table .hist-dl:hover { background: rgba(196,146,42,.08); }
+
+  /* ── FILE DE VALIDATION (Comité) ────────────────────────────── */
+  .committee-section {
+    background: var(--navy-dark);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .committee-section__header {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .committee-section__title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .committee-badge {
+    font-size: .68rem;
+    font-weight: 700;
+    background: var(--gold);
+    color: #fff;
+    padding: .2rem .55rem;
+    border-radius: 50px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .committee-sub {
+    font-size: .8rem;
+    color: rgba(255,255,255,.45);
+  }
+  .committee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .84rem;
+  }
+  .committee-table th {
+    background: rgba(255,255,255,.04);
+    padding: .6rem 1rem;
+    text-align: left;
+    font-size: .72rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.45);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .committee-table td {
+    padding: .9rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    color: rgba(255,255,255,.85);
+    vertical-align: middle;
+  }
+  .committee-table tr:last-child td { border-bottom: none; }
+  .committee-table tr:hover td { background: rgba(255,255,255,.03); }
+  .comm-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid rgba(196,146,42,.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+  .comm-name-cell { display: flex; align-items: center; gap: .65rem; }
+  .comm-name { font-weight: 600; color: #fff; font-size: .85rem; }
+  .comm-ol   { font-size: .73rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+  .comm-grade-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .8rem;
+    color: rgba(255,255,255,.7);
+  }
+  .comm-grade-arrow .arrow { color: var(--gold); font-size: .9rem; }
+  .comm-actions { display: flex; align-items: center; gap: .5rem; }
+  .comm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .3rem .75rem;
+    border-radius: 7px;
+    font-size: .78rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    border: none;
+    cursor: pointer;
+    transition: opacity .15s, transform .15s;
+  }
+  .comm-btn:hover { opacity: .85; transform: translateY(-1px); }
+  .comm-btn--approve { background: var(--cert-green); color: #fff; }
+  .comm-btn--refuse  { background: rgba(220,38,38,.15); color: #FCA5A5; border: 1px solid rgba(220,38,38,.25); }
+  .comm-btn--view    { background: rgba(255,255,255,.07); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); }
+  .comm-days {
+    font-size: .75rem;
+    color: rgba(255,255,255,.4);
+  }
+  .comm-days--urgent { color: #FCA5A5; font-weight: 600; }
+
+  /* ── SIDEBAR ────────────────────────────────────────────────── */
+  .cert-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .sidebar-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .sidebar-card__head {
+    padding: .9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  .sidebar-card__head h3 {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+  }
+  .sidebar-card__head--navy {
+    background: var(--navy);
+    border-bottom: none;
+  }
+  .sidebar-card__head--navy h3 { color: #fff; }
+  .sidebar-card__head--navy svg { color: var(--gold); }
+  .sidebar-card__body { padding: 1.1rem; }
+
+  /* Mon grade card */
+  .mygrade-display {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-bottom: 1.1rem;
+    padding: .85rem;
+    background: var(--cream);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .mygrade-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: rgba(196,146,42,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .mygrade-label {
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .25rem;
+  }
+  .mygrade-name {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .mygrade-sub { font-size: .75rem; color: var(--text-soft); margin-top: .15rem; }
+
+  .hours-bar-wrap { margin-bottom: .5rem; }
+  .hours-bar-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .78rem;
+    margin-bottom: .4rem;
+  }
+  .hours-bar-label strong { color: var(--navy); }
+  .hours-bar-label span { color: var(--text-soft); }
+  .hours-bar-track {
+    height: 8px;
+    background: var(--cream-dark);
+    border-radius: 50px;
+    overflow: hidden;
+  }
+  .hours-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+    border-radius: 50px;
+    transition: width 1.2s var(--ease-out);
+    width: 0%;
+  }
+  .hours-bar-remaining {
+    font-size: .75rem;
+    color: var(--text-soft);
+    margin-top: .4rem;
+    text-align: center;
+  }
+  .hours-bar-remaining strong { color: var(--gold-dark); }
+
+  /* Eligibilité */
+  .eligibility-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+  }
+  .eligibility-item:last-child { border-bottom: none; }
+  .eligibility-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    flex-shrink: 0;
+  }
+  .eligibility-icon--ok    { background: var(--cert-green-bg); color: var(--cert-green); }
+  .eligibility-icon--warn  { background: var(--cert-orange-bg); color: var(--cert-orange); }
+  .eligibility-icon--no    { background: var(--cert-red-bg); color: var(--cert-red); }
+  .eligibility-item__text { flex: 1; color: var(--text); }
+  .eligibility-item__text small { display: block; font-size: .72rem; color: var(--text-soft); margin-top: .1rem; }
+
+  /* Documents requis */
+  .doc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .83rem;
+  }
+  .doc-item:last-child { border-bottom: none; }
+  .doc-item__icon { font-size: 1rem; flex-shrink: 0; margin-top: .05rem; }
+  .doc-item__label { font-weight: 500; color: var(--navy); }
+  .doc-item__hint  { font-size: .72rem; color: var(--text-soft); margin-top: .1rem; }
+  .doc-item__status {
+    margin-left: auto;
+    font-size: .7rem;
+    font-weight: 600;
+    padding: .15rem .45rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .doc-item__status--req  { background: var(--cert-red-bg); color: var(--cert-red); }
+  .doc-item__status--opt  { background: var(--cream); color: var(--text-soft); border: 1px solid var(--border); }
+
+  /* Timeline mini */
+  .timeline-mini { padding: 0; list-style: none; position: relative; }
+  .timeline-mini::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-mini li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .4rem 0;
+    position: relative;
+    font-size: .82rem;
+  }
+  .timeline-mini__dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+  }
+  .timeline-mini__dot--done    { background: var(--cert-green); color: #fff; }
+  .timeline-mini__dot--current { background: var(--gold); color: #fff; box-shadow: 0 0 0 4px rgba(196,146,42,.2); }
+  .timeline-mini__dot--future  { background: var(--cream-dark); color: var(--text-soft); border: 2px solid var(--border); }
+  .timeline-mini__label { color: var(--text); font-weight: 500; padding-top: .15rem; }
+  .timeline-mini__hours { font-size: .72rem; color: var(--text-soft); margin-top: .1rem; }
+
+  /* ── EMPTY STATE ────────────────────────────────────────────── */
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--text-soft);
+  }
+  .empty-state__icon { font-size: 2.2rem; margin-bottom: .6rem; }
+  .empty-state__text { font-size: .9rem; }
+
+  /* ── SCROLL ANIMATIONS ──────────────────────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
+  }
+  .fade-up.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .roadmap { flex-direction: column; gap: .5rem; }
+    .roadmap::before { display: none; }
+    .roadmap-progress { display: none; }
+    .roadmap-step { flex-direction: row; align-items: center; text-align: left; gap: .75rem; padding: .4rem 0; }
+    .roadmap-step__circle { margin-bottom: 0; flex-shrink: 0; }
+    .roadmap-step__grade { font-size: .85rem; }
+    .roadmap-step__current-badge { position: static; transform: none; margin-bottom: .2rem; display: inline-block; }
+    .history-table thead { display: none; }
+    .history-table td {
+      display: flex;
+      padding: .4rem 1rem;
+      border-bottom: none;
+    }
+    .history-table td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: var(--text-soft);
+      font-size: .73rem;
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+    .history-table tr { border-bottom: 1px solid var(--border); display: block; padding: .5rem 0; }
+    .committee-table { font-size: .78rem; }
+    .comm-actions { flex-direction: column; gap: .3rem; }
+  }
+  </style>
+</head>
+
+<body>
+
+<!-- ── NAVBAR ───────────────────────────────────────────────── -->
+<!-- #include _navbar.html -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="19" cy="19" r="19" fill="#C4922A"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Cormorant Garamond, Georgia, serif"
+                font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text>
+        </svg>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">JCI TOGO</span>
+        <span class="navbar__logo-sub">Institut National de Formation</span>
+      </div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button"
+              aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon" aria-hidden="true">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon" aria-hidden="true">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon" aria-hidden="true">◉</span>Organisation Locale</a></li>
+        <li><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon" aria-hidden="true">✦</span>Certification</a></li>
+        <li><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon" aria-hidden="true">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon" aria-hidden="true">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon" aria-hidden="true">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+        </svg>
+        Se connecter à la plateforme
+      </a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 1 — PAGE HEADER
+     ════════════════════════════════════════════════════════════ -->
+<section class="cert-header" aria-labelledby="cert-page-title">
+  <div class="container">
+
+    <!-- Fil d'ariane -->
+    <nav class="breadcrumb" aria-label="Fil d'ariane">
+      <a href="index.html">Accueil</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Certifications</span>
+    </nav>
+
+    <span class="cert-header__eyebrow" aria-hidden="true">Grades INF</span>
+    <h1 id="cert-page-title">Certifications &amp; Grades</h1>
+    <p class="cert-header__desc">
+      Valorisez votre engagement de formateur JCI. Suivez votre progression selon le Programme
+      de formation et de certification des formateurs, déposez votre dossier et consultez la file
+      de la commission nationale de certification.
+    </p>
+
+    <!-- KPI chips -->
+    <div class="cert-kpis" role="list" aria-label="Indicateurs clés">
+      <div class="cert-kpi" role="listitem">
+        <span class="cert-kpi__dot cert-kpi__dot--gold" aria-hidden="true"></span>
+        Mon grade : <strong id="kpiGrade">Formateur Alpha (Fα)</strong>
+      </div>
+      <div class="cert-kpi" role="listitem">
+        <span class="cert-kpi__dot cert-kpi__dot--green" aria-hidden="true"></span>
+        Heures validées : <strong id="kpiHeures">17 h / 25 h</strong>
+      </div>
+      <div class="cert-kpi" role="listitem">
+        <span class="cert-kpi__dot cert-kpi__dot--blue" aria-hidden="true"></span>
+        Prochain grade : <strong id="kpiSuivant">Local Alpha (FLα)</strong>
+      </div>
+      <div class="cert-kpi" role="listitem">
+        <span class="cert-kpi__dot cert-kpi__dot--cream" aria-hidden="true"></span>
+        Formateurs certifiés : <strong>149</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 2 — ROADMAP DES GRADES
+     ════════════════════════════════════════════════════════════ -->
+<section class="roadmap-section" aria-labelledby="roadmap-title">
+  <div class="container">
+
+    <h2 id="roadmap-title">Parcours de certification INF</h2>
+    <p class="roadmap-section__sub">
+      5 grades jalonnent la progression d'un formateur de la JCI Togo. Chaque grade demande une
+      formation certifiante, des heures validées par catégorie et un dossier approuvé par la
+      commission nationale de certification. Le compteur d'heures repart de zéro à chaque grade.
+    </p>
+
+    <div class="roadmap" role="list" aria-label="Roadmap des grades INF" id="roadmapTrack">
+
+      <!-- Barre de progression remplie (JS calcule la largeur) -->
+      <div class="roadmap-progress" id="roadmapFill" aria-hidden="true"></div>
+
+      <!-- Étapes générées depuis js/regles-grades.js (voir script en bas de page) -->
+
+    </div><!-- /.roadmap -->
+
+    <!-- Conditions d'accès à chaque grade (générées depuis js/regles-grades.js) -->
+    <div class="history-card fade-up" style="margin-top:2.5rem" id="conditions">
+      <div class="history-card__head">
+        <h3 class="section-title" style="border:none;margin:0;padding:0;font-size:.95rem">
+          Conditions d'accès à chaque grade · <span id="reglesVersion"></span>
+        </h3>
+      </div>
+      <table class="history-table" aria-label="Conditions d'accès à chaque grade">
+        <thead>
+          <tr>
+            <th scope="col">Grade</th>
+            <th scope="col">Formation requise</th>
+            <th scope="col">Heures à valider</th>
+            <th scope="col">Autres exigences</th>
+          </tr>
+        </thead>
+        <tbody id="conditionsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="history-card fade-up" style="margin-top:1.5rem">
+      <div class="history-card__head">
+        <h3 class="section-title" style="border:none;margin:0;padding:0;font-size:.95rem">
+          Plafonds de validation des heures
+        </h3>
+      </div>
+      <table class="history-table" aria-label="Plafonds de validation des heures">
+        <thead><tr><th scope="col">Règle</th><th scope="col">Plafond</th></tr></thead>
+        <tbody id="plafondsBody"></tbody>
+      </table>
+      <p id="autresRegles" style="margin:0;padding:1rem 1.25rem;font-size:.8rem;color:var(--text-soft);line-height:1.6"></p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION 3 — BODY : Formulaire + Historique | Sidebar
+     ════════════════════════════════════════════════════════════ -->
+<div class="cert-body">
+  <div class="container">
+    <div class="cert-layout">
+
+      <!-- ╔══════════════════════════════════════════════════════
+           COLONNE PRINCIPALE
+           ══════════════════════════════════════════════════════ -->
+      <div class="cert-main">
+
+        <!-- ══ FILE DE VALIDATION (Comité — visible niveau 4+) ══ -->
+        <div class="committee-section fade-up" aria-labelledby="committee-title">
+          <div class="committee-section__header">
+            <h2 class="committee-section__title" id="committee-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              File de validation
+              <span class="committee-badge">Commission</span>
+            </h2>
+            <span class="committee-sub">3 dossiers en attente</span>
+          </div>
+
+          <table class="committee-table" aria-label="Dossiers de certification en attente de validation">
+            <thead>
+              <tr>
+                <th scope="col">Formateur</th>
+                <th scope="col">Demande</th>
+                <th scope="col">Dossier</th>
+                <th scope="col">Soumis il y a</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Formateur">
+                  <div class="comm-name-cell">
+                    <div class="comm-avatar" aria-hidden="true">CA</div>
+                    <div>
+                      <div class="comm-name">Candidat DÉMO A</div>
+                      <div class="comm-ol">JCI Lomé Flamboyant</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Demande">
+                  <span class="comm-grade-arrow">
+                    Fα <span class="arrow">→</span> FLα
+                  </span>
+                </td>
+                <td data-label="Dossier">
+                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO A">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                </td>
+                <td data-label="Soumis il y a">
+                  <span class="comm-days comm-days--urgent">⚠ 12 jours</span>
+                </td>
+                <td data-label="Actions">
+                  <div class="comm-actions">
+                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO A">✓ Approuver</button>
+                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO A">✕ Refuser</button>
+                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO A">Profil</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Formateur">
+                  <div class="comm-name-cell">
+                    <div class="comm-avatar" aria-hidden="true">CB</div>
+                    <div>
+                      <div class="comm-name">Candidat DÉMO B</div>
+                      <div class="comm-ol">JCI Agoè-Nyivé Pioneer</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Demande">
+                  <span class="comm-grade-arrow">
+                    FLα <span class="arrow">→</span> FNα
+                  </span>
+                </td>
+                <td data-label="Dossier">
+                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO B">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                </td>
+                <td data-label="Soumis il y a">
+                  <span class="comm-days">5 jours</span>
+                </td>
+                <td data-label="Actions">
+                  <div class="comm-actions">
+                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO B">✓ Approuver</button>
+                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO B">✕ Refuser</button>
+                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO B">Profil</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Formateur">
+                  <div class="comm-name-cell">
+                    <div class="comm-avatar" aria-hidden="true">CC</div>
+                    <div>
+                      <div class="comm-name">Candidat DÉMO C</div>
+                      <div class="comm-ol">JCI Sanguéra Excellence</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Demande">
+                  <span class="comm-grade-arrow">
+                    FNα <span class="arrow">→</span> FIJ
+                  </span>
+                </td>
+                <td data-label="Dossier">
+                  <a href="#" class="hist-dl" aria-label="Voir le dossier de Candidat DÉMO C">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Télécharger
+                  </a>
+                </td>
+                <td data-label="Soumis il y a">
+                  <span class="comm-days">2 jours</span>
+                </td>
+                <td data-label="Actions">
+                  <div class="comm-actions">
+                    <button class="comm-btn comm-btn--approve" aria-label="Approuver la demande de Candidat DÉMO C">✓ Approuver</button>
+                    <button class="comm-btn comm-btn--refuse"  aria-label="Refuser la demande de Candidat DÉMO C">✕ Refuser</button>
+                    <button class="comm-btn comm-btn--view"    aria-label="Voir le profil de Candidat DÉMO C">Profil</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div><!-- /.committee-section -->
+
+
+        <!-- ══ FORMULAIRE DE POSTULATION ════════════════════════ -->
+        <div class="fade-up">
+          <h2 class="section-title">
+            <span class="section-title__icon" aria-hidden="true">📋</span>
+            Soumettre un dossier de certification
+          </h2>
+
+          <div class="postulation-card" role="region" aria-label="Formulaire de postulation au grade supérieur">
+
+            <!-- Bandeau info — statut actuel -->
+            <div class="postulation-status-banner" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="postulationBanner">Calcul de votre éligibilité…</span>
+            </div>
+
+            <form id="certForm" novalidate aria-label="Formulaire de postulation de grade">
+
+              <!-- Grade actuel / cible -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="gradeActuel">Grade actuel</label>
+                  <input class="form-input form-input--readonly" id="gradeActuel"
+                         type="text" value="Formateur Alpha (Fα)" readonly
+                         aria-readonly="true">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="gradeCible">
+                    Grade sollicité <span aria-label="obligatoire">*</span>
+                  </label>
+                  <select class="form-select" id="gradeCible" required aria-required="true">
+                    <option value="">— Sélectionner —</option>
+                    <!-- Options générées depuis js/regles-grades.js -->
+                  </select>
+                  <span class="form-hint">Seul le prochain grade est disponible.</span>
+                </div>
+              </div>
+
+              <!-- Formateur + OL -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="nomFormateur">Nom complet</label>
+                  <input class="form-input form-input--readonly" id="nomFormateur"
+                         type="text" value="Formateur DÉMO" readonly aria-readonly="true">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="olFormateur">Organisation Locale</label>
+                  <input class="form-input form-input--readonly" id="olFormateur"
+                         type="text" value="JCI Lomé Flamboyant" readonly aria-readonly="true">
+                </div>
+              </div>
+
+              <!-- Formations à soumettre -->
+              <div class="form-row form-row--full" style="margin-bottom:.5rem">
+                <div class="form-group">
+                  <label class="form-label">
+                    Formations à valider <span aria-label="obligatoire">*</span>
+                  </label>
+                  <span class="form-hint" style="margin-bottom:.5rem">
+                    Seules les heures visées par le DINF sont retenues, dans la limite des plafonds
+                    par formation. Total retenu : <strong id="selectedHours">17 h</strong>
+                  </span>
+                  <div class="formations-checklist" role="group" aria-label="Formations à inclure dans le dossier">
+                    <div class="fcheck-header">
+                      Vos formations validées depuis l'obtention du grade Fα
+                      <span>Total : 17 h</span>
+                    </div>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="a1" checked data-heures="6" aria-label="Connaissance du Mouvement JCI ×6 — 6 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Connaissance du Mouvement JCI ×6</div>
+                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 6 formations × 1 h (plafond)</div>
+                      </div>
+                      <span class="fcheck-item__hours">6 h</span>
+                    </label>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="a2" checked data-heures="4" aria-label="Procédure parlementaire ×4 — 4 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Procédure parlementaire ×4</div>
+                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 4 formations × 1 h (plafond)</div>
+                      </div>
+                      <span class="fcheck-item__hours">4 h</span>
+                    </label>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="a3" checked data-heures="2" aria-label="Travail en équipe ×2 — 2 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Travail en équipe ×2</div>
+                        <div class="fcheck-item__meta">Cours libres en OL · Formateur assistant · 2 formations × 1 h (plafond)</div>
+                      </div>
+                      <span class="fcheck-item__hours">2 h</span>
+                    </label>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="p1" checked data-heures="2" aria-label="Code de protocole JCI — 2 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Code de protocole JCI</div>
+                        <div class="fcheck-item__meta">Formateur principal, avec guide · visa encadreur en attente · 2 h (plafond)</div>
+                      </div>
+                      <span class="fcheck-item__hours">2 h</span>
+                    </label>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="p2" checked data-heures="1" aria-label="Identité corporative JCI — 1 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Identité corporative JCI</div>
+                        <div class="fcheck-item__meta">Formateur principal, avec guide · 1 h</div>
+                      </div>
+                      <span class="fcheck-item__hours">1 h</span>
+                    </label>
+                    <label class="fcheck-item">
+                      <input type="checkbox" name="formations" value="h1" checked data-heures="2" aria-label="Prise de parole en public — 2 h">
+                      <div class="fcheck-item__info">
+                        <div class="fcheck-item__title">Prise de parole en public</div>
+                        <div class="fcheck-item__meta">Hors cadre JCI · association d'étudiants (cadre 1) · 2 h (plafond)</div>
+                      </div>
+                      <span class="fcheck-item__hours">2 h</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Documents à joindre -->
+              <div class="form-row form-row--full" style="margin-top:1.25rem">
+                <div class="form-group">
+                  <label class="form-label">
+                    Documents à joindre <span aria-label="obligatoire">*</span>
+                  </label>
+                  <span class="form-hint" style="margin-bottom:.6rem">
+                    Formats acceptés : PDF, JPG, PNG. Taille max. 5 Mo par fichier.
+                  </span>
+                  <div class="upload-grid">
+                    <div class="upload-zone upload-zone--done" role="button" tabindex="0"
+                         aria-label="Rapport d'animation — fichier chargé">
+                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le rapport d'animation">
+                      <div class="upload-zone__icon">📄</div>
+                      <div class="upload-zone__label">Rapports visés DINF ✓</div>
+                      <div class="upload-zone__hint">rapports_formations_2027.pdf</div>
+                    </div>
+                    <div class="upload-zone" role="button" tabindex="0"
+                         aria-label="Certificat FACILITATOR — cliquer pour charger">
+                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le certificat FACILITATOR">
+                      <div class="upload-zone__icon">🎓</div>
+                      <div class="upload-zone__label">Certificat FACILITATOR</div>
+                      <div class="upload-zone__hint">Cliquez pour charger</div>
+                    </div>
+                    <div class="upload-zone" role="button" tabindex="0"
+                         aria-label="Attestations hors cadre JCI — cliquer pour charger">
+                      <input type="file" accept=".pdf,.jpg,.png" multiple aria-label="Charger les attestations de formation">
+                      <div class="upload-zone__icon">🏅</div>
+                      <div class="upload-zone__label">Attestations hors JCI</div>
+                      <div class="upload-zone__hint">Une par cadre (2 minimum)</div>
+                    </div>
+                    <div class="upload-zone" role="button" tabindex="0"
+                         aria-label="Visa du formateur encadreur — cliquer pour charger">
+                      <input type="file" accept=".pdf,.jpg,.png" aria-label="Charger le visa du formateur encadreur">
+                      <div class="upload-zone__icon">✍️</div>
+                      <div class="upload-zone__label">Visa de l'encadreur</div>
+                      <div class="upload-zone__hint">Recommandation signée</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Commentaire libre -->
+              <div class="form-row form-row--full" style="margin-top:1.25rem">
+                <div class="form-group">
+                  <label class="form-label" for="commentaire">Message à la commission <em style="font-weight:400;color:var(--text-soft)">(optionnel)</em></label>
+                  <textarea class="form-textarea" id="commentaire" name="commentaire"
+                            placeholder="Contexte, précisions sur vos cadres hors JCI, nom de votre formateur encadreur…"
+                            aria-label="Message optionnel à la commission de certification"></textarea>
+                </div>
+              </div>
+
+              <!-- Bouton soumettre -->
+              <button type="submit" class="btn-submit-cert" id="submitCertBtn" aria-disabled="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 2L11 13"/>
+                  <path d="M22 2L15 22 11 13 2 9l20-7z"/>
+                </svg>
+                Soumettre le dossier de certification
+              </button>
+
+            </form><!-- /#certForm -->
+
+          </div><!-- /.postulation-card -->
+        </div><!-- /.fade-up -->
+
+
+        <!-- ══ HISTORIQUE DES CERTIFICATIONS ═══════════════════ -->
+        <div class="fade-up">
+          <h2 class="section-title">
+            <span class="section-title__icon" aria-hidden="true">🕐</span>
+            Historique de certifications
+          </h2>
+
+          <div class="history-card">
+            <div class="history-card__head">
+              <h3 class="section-title" style="border:none;margin:0;padding:0;font-size:.95rem">
+                Formateur DÉMO — 3 demandes enregistrées
+              </h3>
+            </div>
+            <table class="history-table" aria-label="Historique des demandes de certification de Formateur DÉMO">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Demande</th>
+                  <th scope="col">Heures soumises</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">Attestation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Date">8 jan. 2027</td>
+                  <td data-label="Demande">Validation des heures — 4e trimestre 2026</td>
+                  <td data-label="Heures soumises">9 h</td>
+                  <td data-label="Statut">
+                    <span class="hist-grade-badge hist-grade-badge--approved">Validé</span>
+                  </td>
+                  <td data-label="Attestation"><span style="font-size:.78rem;color:var(--text-soft)">Visa DINF</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Date">6 oct. 2026</td>
+                  <td data-label="Demande">Validation des heures — 3e trimestre 2026</td>
+                  <td data-label="Heures soumises">3 h</td>
+                  <td data-label="Statut">
+                    <span class="hist-grade-badge hist-grade-badge--refused">Non validé</span>
+                  </td>
+                  <td data-label="Attestation"><span style="font-size:.78rem;color:var(--text-soft)">Cotisation non à jour au 31 mars</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Date">10 mars 2026</td>
+                  <td data-label="Demande">Accès au grade Formateur Alpha (ALPHA CLASS)</td>
+                  <td data-label="Heures soumises">—</td>
+                  <td data-label="Statut">
+                    <span class="hist-grade-badge hist-grade-badge--approved">Approuvé</span>
+                  </td>
+                  <td data-label="Attestation"><a href="#" class="hist-dl" aria-label="Télécharger l'attestation Formateur Alpha">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Attestation PDF
+                    </a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div><!-- /.history-card -->
+        </div>
+
+      </div><!-- /.cert-main -->
+
+
+      <!-- ╔══════════════════════════════════════════════════════
+           SIDEBAR
+           ══════════════════════════════════════════════════════ -->
+      <aside class="cert-sidebar" aria-label="Informations complémentaires">
+
+        <!-- Carte : Mon grade actuel -->
+        <div class="sidebar-card fade-up">
+          <div class="sidebar-card__head sidebar-card__head--navy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+            <h3>Mon grade actuel</h3>
+          </div>
+          <div class="sidebar-card__body">
+
+            <div class="mygrade-display">
+              <div class="mygrade-icon" aria-hidden="true" id="mygradeIcon">🌱</div>
+              <div>
+                <div class="mygrade-label">Grade actuel</div>
+                <div class="mygrade-name" id="mygradeName">Formateur Alpha (Fα)</div>
+                <div class="mygrade-sub" id="mygradeSub">Depuis le 10 mars 2026</div>
+              </div>
+            </div>
+
+            <!-- Progression vers le grade suivant (générée par le script) -->
+            <div class="hours-bar-wrap" id="progressionTotale"></div>
+            <div id="jaugesCategories"></div>
+
+            <!-- Les 5 grades -->
+            <ul class="timeline-mini" aria-label="Parcours de grades" id="gradesMini"></ul>
+
+          </div>
+        </div><!-- /.sidebar-card -->
+
+
+        <!-- Carte : Éligibilité -->
+        <div class="sidebar-card fade-up">
+          <div class="sidebar-card__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)"
+                 stroke-width="2" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <h3>Conditions d'éligibilité</h3>
+          </div>
+          <div class="sidebar-card__body" role="list" aria-label="Conditions d'éligibilité au grade suivant" id="eligibilityList"></div>
+        </div><!-- /.sidebar-card -->
+
+
+        <!-- Carte : Documents requis -->
+        <div class="sidebar-card fade-up">
+          <div class="sidebar-card__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)"
+                 stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <h3>Documents requis</h3>
+          </div>
+          <div class="sidebar-card__body" role="list" aria-label="Documents à fournir pour la certification">
+            <div class="doc-item" role="listitem">
+              <span class="doc-item__icon" aria-hidden="true">📄</span>
+              <div class="doc-item__info">
+                <div class="doc-item__label">Rapports de formation</div>
+                <div class="doc-item__hint">Un par formation, avec liste de présence et visa DINF</div>
+              </div>
+              <span class="doc-item__status doc-item__status--req">Obligatoire</span>
+            </div>
+            <div class="doc-item" role="listitem">
+              <span class="doc-item__icon" aria-hidden="true">🎓</span>
+              <div class="doc-item__info">
+                <div class="doc-item__label">Certificat de formation du grade</div>
+                <div class="doc-item__hint">FACILITATOR, DESIGNER… selon le grade visé</div>
+              </div>
+              <span class="doc-item__status doc-item__status--req">Obligatoire</span>
+            </div>
+            <div class="doc-item" role="listitem">
+              <span class="doc-item__icon" aria-hidden="true">🏢</span>
+              <div class="doc-item__info">
+                <div class="doc-item__label">Attestations hors cadre JCI</div>
+                <div class="doc-item__hint">Une par structure (2 ou 3 cadres différents)</div>
+              </div>
+              <span class="doc-item__status doc-item__status--req">Obligatoire</span>
+            </div>
+            <div class="doc-item" role="listitem">
+              <span class="doc-item__icon" aria-hidden="true">✍️</span>
+              <div class="doc-item__info">
+                <div class="doc-item__label">Visa ou recommandation de l'encadreur</div>
+                <div class="doc-item__hint">FNα ou plus pour FLα ; FIJ ou FIS pour FNα</div>
+              </div>
+              <span class="doc-item__status doc-item__status--req">Selon grade</span>
+            </div>
+            <div class="doc-item" role="listitem">
+              <span class="doc-item__icon" aria-hidden="true">🧩</span>
+              <div class="doc-item__info">
+                <div class="doc-item__label">Module conçu</div>
+                <div class="doc-item__hint">Guide, manuel et diapositives (FIJ et FIS)</div>
+              </div>
+              <span class="doc-item__status doc-item__status--opt">Selon grade</span>
+            </div>
+          </div>
+        </div><!-- /.sidebar-card -->
+
+
+        <!-- Carte : Délais et procédure -->
+        <div class="sidebar-card fade-up">
+          <div class="sidebar-card__head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)"
+                 stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <h3>Délais &amp; Procédure</h3>
+          </div>
+          <div class="sidebar-card__body">
+            <div class="eligibility-item">
+              <div class="eligibility-icon" style="background:var(--cert-blue-bg);color:var(--cert-blue)" aria-hidden="true">1</div>
+              <div class="eligibility-item__text">
+                Rapport après chaque formation
+                <small>Avec liste de présence, visé par le DINF</small>
+              </div>
+            </div>
+            <div class="eligibility-item">
+              <div class="eligibility-icon" style="background:var(--cert-blue-bg);color:var(--cert-blue)" aria-hidden="true">2</div>
+              <div class="eligibility-item__text">
+                Transmission trimestrielle
+                <small>Compte d'heures envoyé au DINF à la fin de chaque trimestre</small>
+              </div>
+            </div>
+            <div class="eligibility-item">
+              <div class="eligibility-icon" style="background:var(--cert-blue-bg);color:var(--cert-blue)" aria-hidden="true">3</div>
+              <div class="eligibility-item__text">
+                Dépôt du dossier
+                <small>Quand toutes les conditions du grade sont remplies</small>
+              </div>
+            </div>
+            <div class="eligibility-item">
+              <div class="eligibility-icon" style="background:var(--cert-blue-bg);color:var(--cert-blue)" aria-hidden="true">4</div>
+              <div class="eligibility-item__text">
+                Examen par la commission
+                <small>5 membres, décision à la majorité, quorum de 3</small>
+              </div>
+            </div>
+            <div class="eligibility-item" style="border-bottom:none">
+              <div class="eligibility-icon" style="background:var(--cert-blue-bg);color:var(--cert-blue)" aria-hidden="true">5</div>
+              <div class="eligibility-item__text">
+                Attribution du grade
+                <small>Numéro de certification, ex : 001/FLα/27</small>
+              </div>
+            </div>
+            <div style="margin-top:.85rem;padding:.65rem .8rem;background:var(--cream);border-radius:8px;border:1px solid var(--border);font-size:.78rem;color:var(--text-soft)">
+              📩 Questions ? Écrivez à l'INF :
+              <a href="mailto:difjcitogo@gmail.com" style="color:var(--gold-dark)">difjcitogo@gmail.com</a>
+            </div>
+          </div>
+        </div><!-- /.sidebar-card -->
+
+      </aside><!-- /.cert-sidebar -->
+
+    </div><!-- /.cert-layout -->
+  </div><!-- /.container -->
+</div><!-- /.cert-body -->
+
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col footer__col--brand">
+          <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+            <div class="footer__logo-badge" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="20" fill="#C4922A"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
+                      font-family="Cormorant Garamond, Georgia, serif"
+                      font-size="11.5" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text>
+              </svg>
+            </div>
+            <div class="footer__logo-text">
+              <span class="footer__logo-name">JCI TOGO</span>
+              <span class="footer__logo-sub">Institut National de Formation</span>
+            </div>
+          </a>
+          <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+          <div class="footer__social" aria-label="Retrouvez-nous sur les réseaux sociaux">
+            <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="JCI Togo sur Facebook" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="JCI Togo sur Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="JCI Togo sur LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="index.html"         class="footer__link">Accueil</a></li>
+            <li><a href="formations.html"    class="footer__link">Formations</a></li>
+            <li><a href="ol.html"            class="footer__link">Organisation Locale</a></li>
+            <li><a href="certification.html" class="footer__link">Certification</a></li>
+            <li><a href="ressources.html"    class="footer__link">Ressources</a></li>
+            <li><a href="apropos.html"       class="footer__link">À propos</a></li>
+            <li><a href="partenaires.html"   class="footer__link">Partenaires</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">Organisation</h3>
+          <ul class="footer__links" role="list">
+            <li><a href="ol.html"                    class="footer__link">Organisations Locales</a></li>
+            <li><a href="apropos.html#cen"            class="footer__link">Comité Exécutif National</a></li>
+            <li><a href="profil.html"                 class="footer__link">Espace formateurs</a></li>
+            <li><a href="apropos.html#rejoindre"      class="footer__link">Devenir membre JCI</a></li>
+            <li><a href="apropos.html#inf"            class="footer__link">Devenir formateur INF</a></li>
+            <li><a href="admin.html"                  class="footer__link">Administration</a></li>
+            <li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__heading">Contact</h3>
+          <address class="footer__address">
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Lomé, Togo</span>
+            </div>
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a>
+            </div>
+            
+            <div class="footer__contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <a href="https://jcitogo.tg" class="footer__contact-link" target="_blank" rel="noopener noreferrer">www.jcitogo.tg ↗</a>
+            </div>
+          </address>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      <div class="footer__bottom-inner">
+        <p class="footer__copyright">
+          &copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.
+        </p>
+        <nav class="footer__legal" aria-label="Liens légaux">
+          <a href="#" class="footer__legal-link">Mentions légales</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="#" class="footer__legal-link">Confidentialité</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="#" class="footer__legal-link">Accessibilité</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════════════════ -->
+<script src="js/regles-grades.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. NAVBAR ─────────────────────────────────────────────── */
+  var navbar = document.getElementById('navbar');
+  var toggle = document.getElementById('navToggle');
+  var drawer = document.getElementById('navDrawer');
+
+  function onScroll() { navbar.classList.toggle('navbar--scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  function openDrawer() {
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('nav-open');
+    var firstLink = drawer.querySelector('.navbar__drawer-link');
+    if (firstLink) firstLink.focus();
+  }
+  function closeDrawer() {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('nav-open');
+  }
+  toggle.addEventListener('click', function () {
+    toggle.getAttribute('aria-expanded') === 'true' ? closeDrawer() : openDrawer();
+  });
+  drawer.querySelectorAll('.navbar__drawer-link, .navbar__drawer-cta').forEach(function (l) {
+    l.addEventListener('click', closeDrawer);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) { closeDrawer(); toggle.focus(); }
+  });
+
+  /* Page active */
+  var currentFile = (window.location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
+  document.querySelectorAll('[data-page]').forEach(function (el) {
+    if (el.dataset.page === currentFile) { el.classList.add('is-active'); el.setAttribute('aria-current', 'page'); }
+  });
+
+  /* ── 2. ANNÉE COPYRIGHT ────────────────────────────────────── */
+  var yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ── 3. GRADES — rendu depuis js/regles-grades.js ──────────── */
+  var R = window.JCI_REGLES;
+  /* État du formateur connecté (prototype : Formateur DÉMO).
+     En production, ces valeurs viendront de la base de données. */
+  var DEMO = {
+    grade    : 'alpha',
+    depuis   : '10 mars 2026',
+    heures   : { assistant: 12, principal: 3, horsJci: 2 },
+    cadres   : { horsJci: 1 },
+    /* statut de chaque exigence du grade suivant, dans l'ordre : ok / encours / non */
+    exigences: ['non', 'ok', 'encours'],
+    cotisationAJour: true
+  };
+  function fmt(n) { return String(n).replace('.', ','); }
+  function el(id) { return document.getElementById(id); }
+
+  if (R) {
+    var gi = R.index(DEMO.grade), g = R.grades[gi], next = R.suivant(DEMO.grade);
+    var total = 0, need = next ? next.heures : 0;
+    if (next) next.categories.forEach(function (c) {
+      var v = DEMO.heures[c.cle] || 0;
+      if (c.cle === 'principal' || !/^dont/.test(c.libelle)) total += Math.min(v, c.min);
+    });
+    var ratio = need ? Math.min(total / need, 1) : 1;
+
+    /* En-tête */
+    el('kpiGrade').textContent = R.libelle(g);
+    el('kpiHeures').textContent = next ? fmt(total) + ' h / ' + need + ' h' : '—';
+    el('kpiSuivant').textContent = next ? next.nom.replace('Formateur ', '') + ' (' + next.sigle + ')' : 'Grade le plus élevé';
+    el('reglesVersion').textContent = 'Programme, ' + R.version;
+
+    /* Parcours */
+    var track = el('roadmapTrack');
+    R.grades.forEach(function (x, i) {
+      var etat = i < gi ? 'done' : (i === gi ? 'current' : 'future');
+      var d = document.createElement('div');
+      d.className = 'roadmap-step roadmap-step--' + etat;
+      d.setAttribute('role', 'listitem');
+      d.setAttribute('aria-label', R.libelle(x) + (etat === 'current' ? ' — votre grade' : etat === 'done' ? ' — obtenu' : ''));
+      d.innerHTML = '<div class="roadmap-step__circle" aria-hidden="true">' +
+        (etat === 'current' ? '<span class="roadmap-step__current-badge">Votre grade</span>' : '') + x.icone +
+        (etat === 'done' ? '<span class="roadmap-step__check" aria-hidden="true">✓</span>' : '') + '</div>' +
+        '<div><div class="roadmap-step__grade">' + x.nom.replace('Formateur ', 'Formateur<br>') + ' <small>(' + x.sigle + ')</small></div>' +
+        '<span class="roadmap-step__hours">' + R.seuil(x) + '</span></div>';
+      track.appendChild(d);
+    });
+    var pct = ((gi + ratio) / (R.grades.length - 1)) * 100;
+    var fill = el('roadmapFill');
+    fill.style.width = '0%';
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      fill.style.transition = 'width 1.5s cubic-bezier(0.4,0,0.2,1)';
+      fill.style.width = pct.toFixed(1) + '%';
+    }); });
+
+    /* Tableau des conditions + plafonds */
+    var tb = el('conditionsBody');
+    R.grades.forEach(function (x) {
+      var h = x.heures ? '<strong>' + x.heures + ' h</strong> : ' + x.categories.map(function (c) {
+            return c.libelle.replace(/^dont /, '') + ' ≥ ' + c.min + ' h' +
+              (c.plafondParFormation ? ' (max ' + c.plafondParFormation + ' h/formation)' : '') +
+              (c.cadresMin ? ' — ' + c.cadresMin + ' cadres min.' : '') + (c.paysMin ? ' — ' + c.paysMin + ' pays min.' : '');
+          }).join(' ; ')
+        : x.categories.map(function (c) { return c.min + ' ' + c.unite; }).join(' ; ');
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td data-label="Grade"><strong>' + x.nom + '</strong><br><small>' + x.sigle + '</small></td>' +
+        '<td data-label="Formation">' + x.formation + '</td><td data-label="Heures">' + h + '</td>' +
+        '<td data-label="Autres exigences">' + x.exigences.join(' ; ') + '</td>';
+      tb.appendChild(tr);
+    });
+    R.plafonds.forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td data-label="Règle">' + p.regle + '</td><td data-label="Plafond"><strong>' + p.plafond + '</strong></td>';
+      el('plafondsBody').appendChild(tr);
+    });
+    el('autresRegles').innerHTML = [R.cotisation, R.inactivite, R.transmission, R.numero].join('<br>');
+
+    /* Formulaire */
+    var sel = el('gradeCible');
+    R.grades.forEach(function (x, i) {
+      if (i === 0) return;
+      var o = document.createElement('option');
+      o.value = x.cle; o.textContent = R.libelle(x) + ' — ' + R.seuil(x);
+      if (next && x.cle === next.cle) o.selected = true; else o.disabled = true;
+      sel.appendChild(o);
+    });
+
+    /* Carte « Mon grade actuel » */
+    el('mygradeName').textContent = R.libelle(g);
+    el('mygradeIcon').textContent = g.icone;
+    el('mygradeSub').textContent = 'Depuis le ' + DEMO.depuis;
+    if (next) {
+      el('progressionTotale').innerHTML =
+        '<div class="hours-bar-label"><strong>' + fmt(total) + ' h validées</strong><span>Objectif : ' + need + ' h</span></div>' +
+        '<div class="hours-bar-track" role="progressbar" aria-valuenow="' + total + '" aria-valuemin="0" aria-valuemax="' + need + '">' +
+        '<div class="hours-bar-fill" id="sidebarHoursBar" style="width:' + (ratio * 100).toFixed(1) + '%"></div></div>' +
+        '<div class="hours-bar-remaining">Vers le grade <strong>' + R.libelle(next) + '</strong></div>';
+      el('jaugesCategories').innerHTML = next.categories.map(function (c) {
+        var v = DEMO.heures[c.cle] || 0, p = Math.min(v / c.min, 1) * 100;
+        return '<div class="hours-bar-wrap" style="margin-top:.6rem"><div class="hours-bar-label" style="font-size:.75rem">' +
+          '<span>' + c.libelle + '</span><span><strong>' + fmt(v) + '</strong> / ' + c.min + ' h</span></div>' +
+          '<div class="hours-bar-track" style="height:6px"><div class="hours-bar-fill" style="width:' + p.toFixed(0) + '%"></div></div></div>';
+      }).join('');
+    }
+    var ul = el('gradesMini');
+    R.grades.forEach(function (x, i) {
+      var li = document.createElement('li');
+      var dot = i < gi ? '<span class="timeline-mini__dot timeline-mini__dot--done" aria-label="Obtenu">✓</span>'
+              : i === gi ? '<span class="timeline-mini__dot timeline-mini__dot--current" aria-label="Grade actuel">●</span>'
+              : '<span class="timeline-mini__dot timeline-mini__dot--future" aria-label="À venir">' + (i + 1) + '</span>';
+      var sub = i === gi ? 'Obtenu le ' + DEMO.depuis : (x.heures ? x.heures + ' h' : R.seuil(x)) + ' · ' + x.formation;
+      li.innerHTML = dot + '<div><div class="timeline-mini__label"' + (i === gi ? ' style="color:var(--gold-dark);font-weight:700"' : '') + '>' +
+        R.libelle(x) + '</div><div class="timeline-mini__hours">' + sub + '</div></div>';
+      ul.appendChild(li);
+    });
+
+    /* Éligibilité au grade suivant */
+    var items = [], manque = [];
+    if (next) {
+      next.categories.forEach(function (c) {
+        var v = DEMO.heures[c.cle] || 0, ok = v >= c.min;
+        var cad = c.cadresMin ? ((DEMO.cadres[c.cle] || 0) + ' / ' + c.cadresMin + ' cadres') : '';
+        if (!ok) manque.push(fmt(c.min - v) + ' h ' + c.libelle.charAt(0).toLowerCase() + c.libelle.slice(1));
+        items.push([ok ? 'ok' : 'warn', c.libelle + ' : ' + c.min + ' h', 'Vous avez ' + fmt(v) + ' h' + (cad ? ' · ' + cad : '')]);
+      });
+      next.exigences.forEach(function (x, i) {
+        var st = DEMO.exigences[i] || 'non';
+        if (st !== 'ok') manque.push(x.charAt(0).toLowerCase() + x.slice(1));
+        items.push([st === 'ok' ? 'ok' : st === 'encours' ? 'warn' : 'no', x, st === 'ok' ? 'Condition remplie' : st === 'encours' ? 'En cours' : 'Non remplie']);
+      });
+    }
+    items.push([DEMO.cotisationAJour ? 'ok' : 'no', 'Cotisations à jour avant le 31 mars', DEMO.cotisationAJour ? 'À jour' : 'Heures non validables']);
+    el('eligibilityList').innerHTML = items.map(function (it) {
+      var sym = { ok: '✓', warn: '!', no: '✕' }[it[0]];
+      return '<div class="eligibility-item" role="listitem"><div class="eligibility-icon eligibility-icon--' + it[0] + '" aria-hidden="true">' + sym +
+        '</div><div class="eligibility-item__text">' + it[1] + '<small>' + it[2] + '</small></div></div>';
+    }).join('');
+    el('postulationBanner').innerHTML = next
+      ? 'Vous êtes <strong>' + R.libelle(g) + '</strong> avec <strong>' + fmt(total) + ' h</strong> validées sur <strong>' + need +
+        ' h</strong>. Pour postuler au grade <strong>' + R.libelle(next) + '</strong>, il vous reste : ' + manque.join(' ; ') + '.'
+      : 'Vous avez atteint le grade le plus élevé.';
+  }
+
+  /* ── 4. SIDEBAR HOURS BAR ──────────────────────────────────── */
+  (function animateSidebarBar() {
+    var bar = document.getElementById('sidebarHoursBar');
+    if (!bar) return;
+    var targetW = bar.style.width;
+    bar.style.width = '0%';
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { bar.style.width = targetW; });
+          });
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    obs.observe(bar);
+  }());
+
+  /* ── 5. CHECKLIST HEURES DYNAMIQUES ───────────────────────── */
+  var hoursMap = {};
+  document.querySelectorAll('.formations-checklist input[data-heures]').forEach(function (cb) {
+    hoursMap[cb.value] = parseFloat(cb.getAttribute('data-heures')) || 0;
+  });
+  var checkboxes = document.querySelectorAll('.formations-checklist input[type="checkbox"]');
+  var selectedHoursEl = document.getElementById('selectedHours');
+
+  function updateSelectedHours() {
+    var total = 0;
+    checkboxes.forEach(function (cb) {
+      if (cb.checked) total += hoursMap[cb.value] || 0;
+    });
+    if (selectedHoursEl) {
+      selectedHoursEl.textContent = total.toLocaleString('fr-FR', { minimumFractionDigits: 0 }) + ' h';
+    }
+  }
+  checkboxes.forEach(function (cb) { cb.addEventListener('change', updateSelectedHours); });
+  updateSelectedHours();
+
+  /* ── 6. SCROLL FADE-UP ─────────────────────────────────────── */
+  var fadeEls = document.querySelectorAll('.fade-up');
+  if ('IntersectionObserver' in window) {
+    var fadeObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          fadeObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(function (el) { fadeObs.observe(el); });
+  } else {
+    fadeEls.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ── 7. UPLOAD ZONES — aperçu nom de fichier ───────────────── */
+  document.querySelectorAll('.upload-zone input[type="file"]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var zone = input.closest('.upload-zone');
+      if (!zone || !input.files || !input.files.length) return;
+      var name = input.files[0].name;
+      var labelEl = zone.querySelector('.upload-zone__label');
+      var hintEl  = zone.querySelector('.upload-zone__hint');
+      if (labelEl) labelEl.textContent = labelEl.textContent.replace(' ✓', '') + ' ✓';
+      if (hintEl)  hintEl.textContent  = name;
+      zone.classList.add('upload-zone--done');
+    });
+  });
+
+  /* ── 8. SOUMISSION FORMULAIRE (prototype) ──────────────────── */
+  var certForm = document.getElementById('certForm');
+  if (certForm) {
+    certForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('submitCertBtn');
+      if (btn) {
+        btn.textContent = '✓ Dossier soumis — En attente de validation';
+        btn.style.background = 'var(--cert-green)';
+        btn.disabled = true;
+        btn.setAttribute('aria-disabled', 'true');
+      }
+    });
+  }
+
+  /* ── 9. BOUTONS COMITÉ (prototype) ─────────────────────────── */
+  document.querySelectorAll('.comm-btn--approve').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('tr');
+      if (row) {
+        row.style.opacity = '.4';
+        row.style.transition = 'opacity .4s';
+        btn.textContent = '✓ Approuvé';
+        btn.disabled = true;
+      }
+    });
+  });
+  document.querySelectorAll('.comm-btn--refuse').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('tr');
+      if (row) {
+        row.style.opacity = '.4';
+        row.style.transition = 'opacity .4s';
+        btn.textContent = '✕ Refusé';
+        btn.disabled = true;
+      }
+    });
+  });
+
+}());
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
