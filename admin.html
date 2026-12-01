@@ -564,6 +564,16 @@
     #comptesBody select { font-size: .76rem; padding: .3rem 1.6rem .3rem .45rem; max-width: 150px; }
     #comptesBody td { vertical-align: middle; }
     #formBody select, #rapBody input { font-size: .76rem; padding: .3rem .45rem; }
+    .pub-form{border-bottom:1px solid #E5E7EB;background:#FAF7F2}
+    .pub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1rem}
+    .pub-grid label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--text-soft)}
+    .pub-grid input:not([type=checkbox]),.pub-grid select,.pub-grid textarea{font:inherit;font-weight:400;font-size:.85rem;padding:.5rem .6rem;border:1px solid #D1D5DB;border-radius:6px;background:#fff;color:#0B1F3A}
+    .pub-grid .pub-full{grid-column:1/-1}
+    .pub-grid .pub-check{flex-direction:row;align-items:center;gap:.5rem;font-weight:500;color:#0B1F3A}
+    .pub-grid .pub-check input{width:auto}
+    .pub-actions{display:flex;gap:.6rem;align-items:center;margin-top:1rem;font-size:.8rem;color:var(--adm-danger)}
+    #sec-publications .adm-card{margin-bottom:1.25rem}
+    @media(max-width:760px){.pub-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -692,6 +702,11 @@
       </button>
 
       <div class="adm-nav__section">Suivi</div>
+
+      <button class="adm-nav__item" onclick="showSection('publications')" data-sec="publications">
+        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Contenu du site
+      </button>
 
       <button class="adm-nav__item" onclick="showSection('contenu')" data-sec="contenu">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -981,6 +996,68 @@
         <div class="adm-table-wrap"><table class="adm-table" aria-label="Rapports d'animation">
           <thead><tr><th scope="col">Date</th><th scope="col">Formateur</th><th scope="col">Formation</th><th scope="col">Rôle · cadre</th><th scope="col">Heures</th><th scope="col">Visa</th></tr></thead>
           <tbody id="rapBody"><tr><td colspan="6">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ════ SECTION : CONTENU DU SITE ═══════════════ -->
+    <section class="adm-section" id="sec-publications" aria-labelledby="pub-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="pub-title">Contenu du site</h1>
+          <p class="adm-section-bar__sub">Actualités de la page d'accueil et bibliothèque de ressources</p>
+        </div></div>
+      </div>
+
+      <!-- Actualités -->
+      <div class="adm-card">
+        <div class="adm-card__head">
+          <span class="adm-card__title">Actualités</span>
+          <button class="adm-btn adm-btn--primary" type="button" data-nouveau="actu">+ Nouvelle actualité</button>
+        </div>
+        <form id="actuForm" class="adm-card__body--pad pub-form" hidden novalidate>
+          <input type="hidden" id="aId">
+          <div class="pub-grid">
+            <label class="pub-full">Titre *<input id="aTitre" maxlength="200"></label>
+            <label>Étiquette<input id="aEtiq" maxlength="40" placeholder="ex. Mandat 2027"></label>
+            <label>Date de publication<input id="aDate" type="date"></label>
+            <label>Lien « En savoir plus » (facultatif)<input id="aLien" maxlength="300" placeholder="formations.html ou https://…"></label>
+            <label class="pub-full">Résumé (affiché sur la carte) *<textarea id="aResume" rows="2" maxlength="400"></textarea></label>
+            <label class="pub-full">Texte complet<textarea id="aContenu" rows="6" maxlength="8000"></textarea></label>
+            <label class="pub-check"><input id="aPublie" type="checkbox" checked> Publiée sur le site</label>
+          </div>
+          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button><button class="adm-btn adm-btn--ghost" type="button" data-annuler="actu">Annuler</button><span id="aMsg" role="status"></span></div>
+        </form>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Actualités">
+          <thead><tr><th scope="col">Date</th><th scope="col">Titre</th><th scope="col">Étiquette</th><th scope="col">État</th><th scope="col"></th></tr></thead>
+          <tbody id="actuBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+        <p style="margin:0;padding:.6rem 1.25rem;font-size:.75rem;color:var(--text-soft)">Les 3 actualités publiées les plus récentes apparaissent sur la page d'accueil ; les autres restent lisibles par « Toutes les actualités ».</p>
+      </div>
+
+      <!-- Ressources -->
+      <div class="adm-card">
+        <div class="adm-card__head">
+          <span class="adm-card__title">Ressources</span>
+          <button class="adm-btn adm-btn--primary" type="button" data-nouveau="res">+ Nouvelle ressource</button>
+        </div>
+        <form id="resForm" class="adm-card__body--pad pub-form" hidden novalidate>
+          <input type="hidden" id="rsId">
+          <div class="pub-grid">
+            <label class="pub-full">Titre *<input id="rsTitre" maxlength="200"></label>
+            <label>Thématique *<input id="rsCat" maxlength="60" list="rsCats" placeholder="ex. Leadership"></label>
+            <label>Format<select id="rsFormat"><option value="">—</option><option value="pdf">PDF</option><option value="docx">Word</option><option value="pptx">PowerPoint</option><option value="xlsx">Excel</option><option value="video">Vidéo</option><option value="zip">ZIP</option><option value="lien">Lien</option></select></label>
+            <label class="pub-full">Lien du fichier * (Google Drive partagé, etc.)<input id="rsUrl" maxlength="500" placeholder="https://drive.google.com/…"></label>
+            <label class="pub-full">Description<textarea id="rsDesc" rows="3" maxlength="1000"></textarea></label>
+            <label class="pub-check"><input id="rsReserve" type="checkbox"> Réservée aux formateurs (connectés)</label>
+            <label class="pub-check"><input id="rsPublie" type="checkbox" checked> Publiée sur le site</label>
+          </div>
+          <datalist id="rsCats"><option value="Leadership"><option value="Communication"><option value="Management"><option value="Entrepreneuriat"><option value="Développement personnel"><option value="Formation des formateurs"><option value="Certification"><option value="Documents officiels"></datalist>
+          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button><button class="adm-btn adm-btn--ghost" type="button" data-annuler="res">Annuler</button><span id="rsMsg" role="status"></span></div>
+        </form>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Ressources">
+          <thead><tr><th scope="col">Titre</th><th scope="col">Thématique</th><th scope="col">Accès</th><th scope="col">État</th><th scope="col"></th></tr></thead>
+          <tbody id="resBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
         </table></div>
       </div>
     </section>
@@ -1661,6 +1738,91 @@
         if (r.error) { msg.textContent = r.error.message; return; }
         msg.style.color = '#166534'; msg.textContent = 'Fiche ajoutée. Rechargez la page pour la voir dans la liste.'; f.reset();
       });
+  });
+})();
+</script>
+<script>
+/* ── Contenu du site : actualités et ressources (niveau 4+) ───── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var actus = [], res = [], charge = false;
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function c() { return JCIAuth.client(); }
+  function etat(p) { return p ? '<span class="pill pill--green">Publiée</span>' : '<span class="pill pill--yellow">Brouillon</span>'; }
+  function boutons(type, id) {
+    return '<div class="adm-btn-grp"><button class="adm-btn adm-btn--ghost" type="button" data-modif="' + type + '" data-id="' + id + '">Modifier</button>' +
+      '<button class="adm-btn adm-btn--danger" type="button" data-suppr="' + type + '" data-id="' + id + '">Supprimer</button></div>';
+  }
+  function chargerActus() {
+    c().from('actualites').select('*').order('date_publication', { ascending: false }).order('id', { ascending: false }).then(function (r) {
+      if (r.error) { $('actuBody').innerHTML = '<tr><td colspan="5">Erreur : ' + esc(r.error.message) + '</td></tr>'; return; }
+      actus = r.data || [];
+      $('actuBody').innerHTML = actus.length ? actus.map(function (a) {
+        return '<tr><td style="white-space:nowrap">' + esc(a.date_publication) + '</td><td><strong>' + esc(a.titre) + '</strong><br><span style="font-size:.75rem;color:var(--text-soft)">' + esc(a.resume || '').slice(0, 120) + '</span></td>' +
+          '<td>' + esc(a.etiquette || '') + '</td><td>' + etat(a.publie) + '</td><td>' + boutons('actu', a.id) + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune actualité.</td></tr>';
+    });
+  }
+  function chargerRes() {
+    c().from('ressources').select('*').order('categorie').order('titre').then(function (r) {
+      if (r.error) { $('resBody').innerHTML = '<tr><td colspan="5">Erreur : ' + esc(r.error.message) + '</td></tr>'; return; }
+      res = r.data || [];
+      $('resBody').innerHTML = res.length ? res.map(function (x) {
+        return '<tr><td><strong>' + esc(x.titre) + '</strong>' + (x.fichier_url ? '<br><a href="' + esc(x.fichier_url) + '" target="_blank" rel="noopener" style="font-size:.75rem">ouvrir le lien</a>' : '') + '</td>' +
+          '<td>' + esc(x.categorie || '') + (x.format ? ' · ' + esc(x.format.toUpperCase()) : '') + '</td><td>' + (x.reserve_formateurs ? '🔒 Formateurs' : 'Public') + '</td><td>' + etat(x.publie) + '</td><td>' + boutons('res', x.id) + '</td></tr>';
+      }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune ressource. Cliquez sur « Nouvelle ressource » pour commencer la bibliothèque.</td></tr>';
+    });
+  }
+  function ouvrirActu(a) {
+    a = a || {}; $('actuForm').hidden = false; $('aMsg').textContent = '';
+    $('aId').value = a.id || ''; $('aTitre').value = a.titre || ''; $('aEtiq').value = a.etiquette || '';
+    $('aDate').value = a.date_publication || new Date().toISOString().slice(0, 10); $('aLien').value = a.lien || '';
+    $('aResume').value = a.resume || ''; $('aContenu').value = a.contenu || ''; $('aPublie').checked = a.id ? !!a.publie : true;
+    $('aTitre').focus();
+  }
+  function ouvrirRes(x) {
+    x = x || {}; $('resForm').hidden = false; $('rsMsg').textContent = '';
+    $('rsId').value = x.id || ''; $('rsTitre').value = x.titre || ''; $('rsCat').value = x.categorie || ''; $('rsFormat').value = x.format || '';
+    $('rsUrl').value = x.fichier_url || ''; $('rsDesc').value = x.description || ''; $('rsReserve').checked = !!x.reserve_formateurs; $('rsPublie').checked = x.id ? !!x.publie : true;
+    $('rsTitre').focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-nouveau],[data-annuler],[data-modif],[data-suppr]'); if (!t) return;
+    var type = t.getAttribute('data-nouveau') || t.getAttribute('data-annuler') || t.getAttribute('data-modif') || t.getAttribute('data-suppr');
+    var id = +t.getAttribute('data-id');
+    if (t.hasAttribute('data-nouveau')) { type === 'actu' ? ouvrirActu() : ouvrirRes(); }
+    else if (t.hasAttribute('data-annuler')) { $(type === 'actu' ? 'actuForm' : 'resForm').hidden = true; }
+    else if (t.hasAttribute('data-modif')) {
+      if (type === 'actu') ouvrirActu(actus.filter(function (a) { return a.id === id; })[0]);
+      else ouvrirRes(res.filter(function (x) { return x.id === id; })[0]);
+    } else {
+      if (!confirm('Supprimer définitivement cet élément ? Pour le retirer seulement du site, décochez plutôt « Publiée ».')) return;
+      c().from(type === 'actu' ? 'actualites' : 'ressources').delete().eq('id', id).then(function (r) {
+        if (r.error) { alert('Erreur : ' + r.error.message); return; }
+        type === 'actu' ? chargerActus() : chargerRes();
+      });
+    }
+  });
+  $('actuForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var row = { titre: $('aTitre').value.trim(), etiquette: $('aEtiq').value.trim() || null, date_publication: $('aDate').value || null,
+      lien: $('aLien').value.trim() || null, resume: $('aResume').value.trim(), contenu: $('aContenu').value.trim() || null, publie: $('aPublie').checked };
+    if (!row.titre || !row.resume) { $('aMsg').textContent = 'Le titre et le résumé sont obligatoires.'; return; }
+    var id = $('aId').value, q = id ? c().from('actualites').update(row).eq('id', +id) : c().from('actualites').insert(row);
+    q.then(function (r) { if (r.error) { $('aMsg').textContent = 'Erreur : ' + r.error.message; return; } $('actuForm').hidden = true; chargerActus(); });
+  });
+  $('resForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var row = { titre: $('rsTitre').value.trim(), categorie: $('rsCat').value.trim(), format: $('rsFormat').value || null, fichier_url: $('rsUrl').value.trim(),
+      description: $('rsDesc').value.trim() || null, reserve_formateurs: $('rsReserve').checked, publie: $('rsPublie').checked };
+    if (!row.titre || !row.categorie || !/^https?:\/\//.test(row.fichier_url)) { $('rsMsg').textContent = 'Titre, thématique et lien (commençant par https://) obligatoires.'; return; }
+    var id = $('rsId').value, q = id ? c().from('ressources').update(row).eq('id', +id) : c().from('ressources').insert(row);
+    q.then(function (r) { if (r.error) { $('rsMsg').textContent = 'Erreur : ' + r.error.message; return; } $('resForm').hidden = true; chargerRes(); });
+  });
+  document.addEventListener('jci:auth', function (e) {
+    if (charge || !e.detail || e.detail.role < 4) return;
+    charge = true; chargerActus(); chargerRes();
   });
 })();
 </script>

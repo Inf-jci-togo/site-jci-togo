@@ -1778,6 +1778,74 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/stats.js"></script>
+<script>
+/* ── Actualités : lues dans la base (les 3 dernières publiées) ── */
+(function () {
+  'use strict';
+  var grid = document.querySelector('.actualites__grid'); if (!grid) return;
+  var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var icones = Array.prototype.map.call(grid.querySelectorAll('.actu-card__img-icon'), function (x) { return x.innerHTML; });
+  var toutes = [];
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dfr(d) { if (!d) return ''; var p = d.split('-'); return (+p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
+
+  function carte(a, i) {
+    return '<article class="actu-card">' +
+      '<div class="actu-card__img" aria-hidden="true"><div class="actu-card__img-pattern"></div><div class="actu-card__img-icon">' + (icones[i % icones.length] || '') + '</div></div>' +
+      '<div class="actu-card__body"><div class="actu-card__meta">' + (a.etiquette ? '<span class="actu-card__tag">' + esc(a.etiquette) + '</span>' : '') +
+      '<time class="actu-card__date" datetime="' + esc(a.date_publication) + '">' + dfr(a.date_publication) + '</time></div>' +
+      '<h3 class="actu-card__title">' + esc(a.titre) + '</h3><p class="actu-card__excerpt">' + esc(a.resume || '') + '</p>' +
+      '<a href="#actualites" class="actu-card__link" data-actu="' + a.id + '">Lire l\'article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></article>';
+  }
+
+  /* Fenêtre de lecture */
+  var modal = document.createElement('div');
+  modal.id = 'actuModal'; modal.hidden = true;
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'actuModalTitre');
+  modal.style.cssText = 'position:fixed;inset:0;z-index:2000;background:rgba(11,31,58,.55);display:flex;align-items:center;justify-content:center;padding:1rem';
+  modal.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:85vh;overflow:auto;padding:1.75rem 1.75rem 1.5rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)">' +
+    '<button type="button" id="actuFermer" aria-label="Fermer" style="position:absolute;top:.8rem;right:.9rem;border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--navy)">×</button>' +
+    '<div id="actuModalCorps"></div></div>';
+  document.body.appendChild(modal);
+  function fermer() { modal.hidden = true; document.body.style.overflow = ''; }
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.id === 'actuFermer') fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) fermer(); });
+  function ouvrir(html) { document.getElementById('actuModalCorps').innerHTML = html; modal.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('actuFermer').focus(); }
+  function lire(a) {
+    ouvrir('<p style="margin:0 0 .4rem;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)">' + esc(a.etiquette || 'Actualité') + ' · ' + dfr(a.date_publication) + '</p>' +
+      '<h2 id="actuModalTitre" style="font-family:var(--font-serif);font-size:1.7rem;color:var(--navy);margin:0 0 1rem;line-height:1.2">' + esc(a.titre) + '</h2>' +
+      '<div style="font-size:.95rem;line-height:1.75;color:var(--text,#1f2937);white-space:pre-line">' + esc(a.contenu || a.resume || '') + '</div>' +
+      (a.lien ? '<p style="margin:1.25rem 0 0"><a href="' + esc(a.lien) + '" class="btn-primary" style="display:inline-flex">En savoir plus</a></p>' : ''));
+  }
+  function liste() {
+    ouvrir('<h2 id="actuModalTitre" style="font-family:var(--font-serif);font-size:1.6rem;color:var(--navy);margin:0 0 1rem">Toutes les actualités</h2>' +
+      toutes.map(function (a) {
+        return '<a href="#actualites" data-actu="' + a.id + '" style="display:block;padding:.85rem 0;border-top:1px solid rgba(11,31,58,.08);text-decoration:none;color:inherit">' +
+          '<span style="font-size:.72rem;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.06em">' + esc(a.etiquette || '') + ' · ' + dfr(a.date_publication) + '</span>' +
+          '<strong style="display:block;color:var(--navy);margin:.15rem 0">' + esc(a.titre) + '</strong><span style="font-size:.85rem;color:var(--text-soft)">' + esc(a.resume || '') + '</span></a>';
+      }).join(''));
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-actu],.section-header__link[aria-label="Voir toutes les actualités"]');
+    if (!t || !toutes.length) return;
+    e.preventDefault();
+    if (t.hasAttribute('data-actu')) { var a = toutes.filter(function (x) { return x.id === +t.getAttribute('data-actu'); })[0]; if (a) lire(a); }
+    else liste();
+  });
+
+  function charger() {
+    var c = window.JCIAuth && JCIAuth.client(); if (!c) return;
+    c.from('actualites').select('id, titre, resume, contenu, etiquette, date_publication, lien').eq('publie', true)
+      .order('date_publication', { ascending: false }).order('id', { ascending: false })
+      .then(function (r) {
+        if (r.error || !r.data || !r.data.length) return;   // on garde le contenu de la page
+        toutes = r.data;
+        grid.innerHTML = toutes.slice(0, 3).map(carte).join('');
+      });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', charger); else charger();
+})();
+</script>
 <script src="js/ui.js"></script>
 
 </body>
