@@ -559,7 +559,12 @@
       .adm-table th:nth-child(n+4),
       .adm-table td:nth-child(n+4) { display: none; }
     }
-  </style>
+  
+    /* Tableau des comptes : contrôles compacts */
+    #comptesBody select { font-size: .76rem; padding: .3rem 1.6rem .3rem .45rem; max-width: 150px; }
+    #comptesBody td { vertical-align: middle; }
+    #formBody select, #rapBody input { font-size: .76rem; padding: .3rem .45rem; }
+</style>
 </head>
 <body>
 
@@ -620,16 +625,16 @@
   <div class="container">
     <div class="adm-banner__inner">
       <div class="adm-banner__left">
-        <span class="adm-banner__badge">Admin · Niveau 1</span>
+        <span class="adm-banner__badge" id="admNiveauBadge">Administration</span>
         <span>Connecté en tant que</span>
-        <strong class="adm-banner__name" data-auth-display="nomComplet">Admin DÉMO</strong>
+        <strong class="adm-banner__name" data-auth-display="nomComplet">Administration</strong>
         <span class="adm-banner__sep">·</span>
-        <span>Directeur National INF</span>
+        <span data-auth-display="role">—</span>
       </div>
       <div class="adm-banner__right">
-        <button class="adm-banner__notif" aria-label="3 notifications en attente" title="Notifications">
+        <button class="adm-banner__notif" type="button" aria-label="Points à traiter" title="Points à traiter" onclick="showSection('dashboard')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="adm-banner__notif-dot" aria-hidden="true"></span>
+          <span class="adm-banner__notif-dot" id="admNotifDot" aria-hidden="true" hidden></span>
         </button>
         <a href="index.html" class="adm-banner__exit" aria-label="Quitter l'interface d'administration">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -650,11 +655,11 @@
     <!-- Profil admin -->
     <div class="adm-profile">
       <div class="adm-profile__avatar" aria-hidden="true" data-auth-display="avatar">AD</div>
-      <div class="adm-profile__name" data-auth-display="nomComplet">Admin DÉMO</div>
-      <div class="adm-profile__role" data-auth-display="role">Directeur National — INF</div>
+      <div class="adm-profile__name" data-auth-display="nomComplet">Administration</div>
+      <div class="adm-profile__role" data-auth-display="role">—</div>
       <span class="adm-profile__lvl">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        Niveau 1 — Accès complet
+        <span id="admNiveauTxt">—</span>
       </span>
     </div>
 
@@ -670,37 +675,37 @@
 
       <button class="adm-nav__item" onclick="showSection('users')" data-sec="users">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Utilisateurs
-        <span class="adm-nav__badge">149</span>
+        Utilisateurs &amp; accès
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
       <button class="adm-nav__item" onclick="showSection('formations')" data-sec="formations">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         Formations
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
       <button class="adm-nav__item" onclick="showSection('certifications')" data-sec="certifications">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
         Certifications
-        <span class="adm-nav__badge adm-nav__badge--warn">5</span>
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
-      <div class="adm-nav__section">Contenu &amp; Données</div>
+      <div class="adm-nav__section">Suivi</div>
 
       <button class="adm-nav__item" onclick="showSection('contenu')" data-sec="contenu">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        Gestion contenu
+        Messages reçus
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
       <button class="adm-nav__item" onclick="showSection('rapports')" data-sec="rapports">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         Rapports
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
-      <button class="adm-nav__item" onclick="showSection('journaux')" data-sec="journaux">
-        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        Journaux
-      </button>
+      
 
     </nav>
 
@@ -718,234 +723,39 @@
   <main class="admin-main" id="adminMain" role="main">
 
     <!-- ════ SECTION : TABLEAU DE BORD ════════════════ -->
-    <section class="adm-section is-active fade-up" id="sec-dashboard" aria-labelledby="dash-title">
-
+    <section class="adm-section is-active" id="sec-dashboard" aria-labelledby="dash-title">
       <div class="adm-section-bar">
         <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </div>
           <div>
             <h1 class="adm-section-bar__title" id="dash-title">Tableau de bord</h1>
-            <p class="adm-section-bar__sub">Vue d'ensemble — Mercredi 26 mai 2027</p>
+            <p class="adm-section-bar__sub" id="dashDate">Vue d'ensemble</p>
           </div>
         </div>
-        <button class="adm-btn adm-btn--ghost" onclick="alert('Export rapport — prototype')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Exporter
-        </button>
+        <button class="adm-btn adm-btn--ghost" type="button" onclick="ADM.toutRecharger()">Actualiser</button>
       </div>
 
-      <!-- Alertes -->
-      <div role="region" aria-label="Alertes en cours">
-        <div class="adm-alert adm-alert--warn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:.1rem"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span><strong>5 certifications</strong> en attente de validation — dont 2 déposées il y a plus de 7 jours.</span>
-        </div>
-        <div class="adm-alert adm-alert--info">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:.1rem"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span>La session <strong>«&nbsp;Leadership &amp; Communication&nbsp;»</strong> atteint 80% de sa capacité (28/35 inscrits).</span>
-        </div>
-      </div>
+      <div id="dashAlerts" role="region" aria-label="Points à traiter"></div>
 
-      <!-- KPIs -->
       <div class="kpi-grid" role="list" aria-label="Indicateurs clés">
-        <div class="kpi-card kpi-card--gold fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--up" aria-label="Tendance : +4 ce mois">↑ +4</span>
-          </div>
-          <div class="kpi-card__value">148</div>
-          <div class="kpi-card__label">Formateurs actifs</div>
-          <div class="kpi-card__sub">+4 depuis le mois dernier</div>
+        <div class="kpi-card kpi-card--gold" role="listitem"><div class="kpi-card__value" id="kFormateurs">—</div><div class="kpi-card__label">Formateurs actifs</div><div class="kpi-card__sub" id="kFormateursSub">&nbsp;</div></div>
+        <div class="kpi-card kpi-card--blue" role="listitem"><div class="kpi-card__value" id="kAvenir">—</div><div class="kpi-card__label">Formations à venir</div><div class="kpi-card__sub" id="kAvenirSub">&nbsp;</div></div>
+        <div class="kpi-card kpi-card--red" role="listitem"><div class="kpi-card__value" id="kDossiers">—</div><div class="kpi-card__label">Certifications en attente</div><div class="kpi-card__sub">Dossiers soumis</div></div>
+        <div class="kpi-card kpi-card--green" role="listitem"><div class="kpi-card__value" id="kHeures">—</div><div class="kpi-card__label">Heures visées <span id="kAnnee"></span></div><div class="kpi-card__sub" id="kHeuresSub">&nbsp;</div></div>
+        <div class="kpi-card kpi-card--purple" role="listitem"><div class="kpi-card__value" id="kComptes">—</div><div class="kpi-card__label">Comptes sur le site</div><div class="kpi-card__sub" id="kComptesSub">&nbsp;</div></div>
+        <div class="kpi-card kpi-card--teal" role="listitem"><div class="kpi-card__value" id="kMessages">—</div><div class="kpi-card__label">Messages non traités</div><div class="kpi-card__sub">Partenariat, rejoindre une OL</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;align-items:start">
+        <div class="adm-card">
+          <div class="adm-card__head"><span class="adm-card__title">Formateurs actifs par grade</span></div>
+          <div class="adm-card__body--pad" id="chartGrades"></div>
         </div>
-
-        <div class="kpi-card kpi-card--blue fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--up" aria-label="Tendance : +1 ce mois">↑ +1</span>
-          </div>
-          <div class="kpi-card__value">6</div>
-          <div class="kpi-card__label">Formations actives</div>
-          <div class="kpi-card__sub">1 nouvelle ce mois-ci</div>
+        <div class="adm-card">
+          <div class="adm-card__head"><span class="adm-card__title">Formations de l'année par OL</span></div>
+          <div class="adm-card__body--pad" id="chartOL"></div>
         </div>
-
-        <div class="kpi-card kpi-card--red fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--down" aria-label="5 en attente">↓ 5</span>
-          </div>
-          <div class="kpi-card__value">5</div>
-          <div class="kpi-card__label">Certifications en attente</div>
-          <div class="kpi-card__sub">2 déposées il y a &gt;7 jours</div>
-        </div>
-
-        <div class="kpi-card kpi-card--green fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--up" aria-label="+12 vs mois dernier">↑ +12</span>
-          </div>
-          <div class="kpi-card__value">38</div>
-          <div class="kpi-card__label">Sessions ce mois</div>
-          <div class="kpi-card__sub">Toutes les 10 OL confondues</div>
-        </div>
-
-        <div class="kpi-card kpi-card--purple fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--up" aria-label="+3 ce mois">↑ +3</span>
-          </div>
-          <div class="kpi-card__value">24</div>
-          <div class="kpi-card__label">Ressources disponibles</div>
-          <div class="kpi-card__sub">3 ajoutées ce mois</div>
-        </div>
-
-        <div class="kpi-card kpi-card--teal fade-up" role="listitem">
-          <div class="kpi-card__header">
-            <div class="kpi-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-            <span class="kpi-card__trend kpi-card__trend--flat" aria-label="Stable">→ =</span>
-          </div>
-          <div class="kpi-card__value">500+</div>
-          <div class="kpi-card__label">Membres JCI Togo</div>
-          <div class="kpi-card__sub">Réseau national stable</div>
-        </div>
-      </div><!-- /.kpi-grid -->
-
-      <!-- Grille 2 col : activité + actions rapides -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start">
-
-        <!-- Activité récente -->
-        <div class="adm-card fade-up">
-          <div class="adm-card__head">
-            <span class="adm-card__title">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              Activité récente
-            </span>
-            <button class="adm-btn adm-btn--ghost" style="font-size:.72rem;padding:.2rem .55rem" onclick="showSection('journaux')">Tout voir</button>
-          </div>
-          <ul class="activity-feed" role="list" aria-label="Activités récentes">
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#C4922A" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Formateur DÉMO</strong> a soumis une demande de certification <em>Formateur Local Alpha (FLα)</em>.</p>
-                <span class="activity-item__time">Aujourd'hui, 09h42</span>
-              </div>
-            </li>
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#16A34A" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Admin DÉMO</strong> a approuvé la certification de <strong>Formateur DÉMO B</strong>.</p>
-                <span class="activity-item__time">Aujourd'hui, 08h15</span>
-              </div>
-            </li>
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#7C3AED" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Contenu DÉMO</strong> a publié la ressource «&nbsp;Leadership Transformationnel&nbsp;».</p>
-                <span class="activity-item__time">Hier, 16h30</span>
-              </div>
-            </li>
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#3B82F6" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Nouveau DÉMO</strong> s'est inscrit à la formation <em>Gestion de Projet</em>.</p>
-                <span class="activity-item__time">Hier, 11h05</span>
-              </div>
-            </li>
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#DC2626" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Admin DÉMO</strong> a refusé la certification de <strong>Coordo DÉMO</strong> (dossier incomplet).</p>
-                <span class="activity-item__time">08/05/2027, 14h22</span>
-              </div>
-            </li>
-            <li class="activity-item" role="listitem">
-              <span class="activity-item__dot" style="background:#0891B2" aria-hidden="true"></span>
-              <div class="activity-item__body">
-                <p class="activity-item__text"><strong>Formateur DÉMO C</strong> a créé la formation <em>JCI International Standards</em> (brouillon).</p>
-                <span class="activity-item__time">07/05/2027, 10h00</span>
-              </div>
-            </li>
-          </ul>
-        </div><!-- /.activity -->
-
-        <!-- Actions rapides + graphique -->
-        <div style="display:flex;flex-direction:column;gap:1.25rem">
-
-          <!-- Actions rapides -->
-          <div class="adm-card fade-up">
-            <div class="adm-card__head">
-              <span class="adm-card__title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-                Actions rapides
-              </span>
-            </div>
-            <div class="adm-card__body--pad">
-              <div class="quick-actions">
-                <button class="quick-action" onclick="showSection('formations')">
-                  <span class="quick-action__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-                  Nouvelle formation
-                </button>
-                <button class="quick-action" onclick="showSection('certifications')">
-                  <span class="quick-action__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></span>
-                  Valider certif.
-                </button>
-                <button class="quick-action" onclick="showSection('contenu')">
-                  <span class="quick-action__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
-                  Modifier accueil
-                </button>
-                <button class="quick-action" onclick="showSection('rapports')">
-                  <span class="quick-action__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
-                  Exporter rapport
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Répartition par grade -->
-          <div class="adm-card fade-up">
-            <div class="adm-card__head">
-              <span class="adm-card__title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                Formateurs actifs par grade
-              </span>
-            </div>
-            <div class="adm-card__body--pad">
-              <div class="bar-chart" role="list" aria-label="Répartition des formateurs par grade">
-                <div class="bar-row" role="listitem">
-                  <span class="bar-row__label">Alpha (Fα)</span>
-                  <div class="bar-row__track"><div class="bar-row__fill" data-width="100" style="background:#1D4ED8;width:0%"></div></div>
-                  <span class="bar-row__val">85</span>
-                </div>
-                <div class="bar-row" role="listitem">
-                  <span class="bar-row__label">Local Alpha (FLα)</span>
-                  <div class="bar-row__track"><div class="bar-row__fill" data-width="34" style="background:var(--gold);width:0%"></div></div>
-                  <span class="bar-row__val">29</span>
-                </div>
-                <div class="bar-row" role="listitem">
-                  <span class="bar-row__label">National (FNα)</span>
-                  <div class="bar-row__track"><div class="bar-row__fill" data-width="21" style="background:#7C3AED;width:0%"></div></div>
-                  <span class="bar-row__val">18</span>
-                </div>
-                <div class="bar-row" role="listitem">
-                  <span class="bar-row__label">Int. Junior (FIJ)</span>
-                  <div class="bar-row__track"><div class="bar-row__fill" data-width="12" style="background:#EA580C;width:0%"></div></div>
-                  <span class="bar-row__val">10</span>
-                </div>
-                <div class="bar-row" role="listitem">
-                  <span class="bar-row__label">Int. Sénior (FIS)</span>
-                  <div class="bar-row__track"><div class="bar-row__fill" data-width="7" style="background:#C2410C;width:0%"></div></div>
-                  <span class="bar-row__val">6</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /col droite -->
-      </div><!-- /grille 2col -->
-
-    </section><!-- /#sec-dashboard -->
-
+      </div>
+    </section>
 
     <!-- ════ SECTION : UTILISATEURS ══════════════════ -->
     <section class="adm-section" id="sec-users" aria-labelledby="users-title">
@@ -958,10 +768,44 @@
             <p class="adm-section-bar__sub">149 formateurs dans la base INF</p>
           </div>
         </div>
-        <button class="adm-btn adm-btn--primary" onclick="alert('Ajouter un formateur — prototype')">
+        <button class="adm-btn adm-btn--primary" type="button" data-auth-min-role="5" onclick="var f=document.getElementById('ajoutForm');f.hidden=!f.hidden;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Ajouter un formateur
         </button>
+      </div>
+
+
+      <form class="adm-card" id="ajoutForm" hidden novalidate style="padding:1rem 1.25rem">
+        <h2 class="adm-card__title" style="margin:0 0 .75rem">Ajouter une fiche formateur</h2>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end">
+          <label style="font-size:.75rem">NIF<br><input class="adm-select" id="ajNif" inputmode="numeric" maxlength="12" style="width:120px"></label>
+          <label style="font-size:.75rem">Nom et prénoms<br><input class="adm-select" id="ajNom" maxlength="120" style="width:220px"></label>
+          <label style="font-size:.75rem">Grade<br><select class="adm-select" id="ajGrade"><option value="alpha">Alpha (Fα)</option><option value="local">Local Alpha (FLα)</option><option value="national">National Alpha (FNα)</option><option value="fij">Int. Junior (FIJ)</option><option value="fis">Int. Sénior (FIS)</option></select></label>
+          <label style="font-size:.75rem">OL<br><select class="adm-select" id="ajOl"><option value="">—</option><option value="1">JCI Lomé Flamboyant</option><option value="2">JCI Lomé Prestige</option><option value="3">JCI Lomé Cocotier</option><option value="4">JCI Lomé Azur</option><option value="5">JCI Universitaire Lomé</option><option value="6">JCI Baguida Impact</option><option value="7">JCI Agoè-Nyivé Pioneer</option><option value="8">JCI Sanguéra Excellence</option><option value="9">JCI Djagble Leader</option><option value="10">JCI Aného Solidarité</option><option value="11">JCI Tsévié Palme d&#39;Or</option><option value="12">JCI Kpalimé Tsitsatsè</option><option value="13">JCI Kara Elite</option></select></label>
+          <label style="font-size:.75rem">E-mail (facultatif)<br><input class="adm-select" id="ajEmail" type="email" style="width:220px"></label>
+          <button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button>
+        </div>
+        <p id="ajMsg" role="status" style="margin:.6rem 0 0;font-size:.8rem;color:#B91C1C"></p>
+        <p style="margin:.3rem 0 0;font-size:.74rem;color:var(--text-soft)">L'e-mail permet la liaison automatique quand le formateur crée son compte avec cette adresse. Il n'est jamais affiché sur le site.</p>
+      </form>
+      <!-- Comptes et niveaux d'accès (DINF) -->
+      <div class="adm-card" id="comptesCard" data-auth-min-role="5" hidden>
+        <div class="adm-card__head">
+          <h2 class="adm-card__title">Comptes et niveaux d'accès</h2>
+          <input class="adm-search__input" id="cRecherche" type="search" placeholder="Nom, e-mail, NIF…" aria-label="Rechercher un compte" style="min-width:200px">
+        </div>
+        <div class="adm-card__body">
+          <p style="margin:0;padding:.75rem 1.25rem;font-size:.78rem;color:var(--text-soft);line-height:1.6">
+            <strong>1</strong> Membre · <strong>2</strong> Formateur · <strong>3</strong> Coordinateur (président d'OL ou responsable de cercle, limité à son OL) ·
+            <strong>4</strong> Administrateur de contenu (messages, contenus) · <strong>5</strong> Administration nationale (tous les droits, décisions).
+          </p>
+          <div class="adm-table-wrap">
+            <table class="adm-table" aria-label="Comptes du site">
+              <thead><tr><th scope="col">Compte</th><th scope="col">Niveau</th><th scope="col">Fonction</th><th scope="col">OL</th><th scope="col">Commission</th><th scope="col">Statut</th><th scope="col"></th></tr></thead>
+              <tbody id="comptesBody"><tr><td colspan="7">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <!-- Demandes de liaison compte ↔ fiche formateur (DINF) -->
@@ -1041,414 +885,107 @@
 
     </section><!-- /#sec-users -->
 
-
     <!-- ════ SECTION : FORMATIONS ════════════════════ -->
     <section class="adm-section" id="sec-formations" aria-labelledby="form-title">
-
       <div class="adm-section-bar">
-        <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-          <div><h1 class="adm-section-bar__title" id="form-title">Formations</h1><p class="adm-section-bar__sub">6 formations · 4 actives · 1 brouillon · 1 archivée</p></div>
-        </div>
-        <button class="adm-btn adm-btn--primary" onclick="alert('Créer une formation — prototype')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nouvelle formation
-        </button>
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="form-title">Formations</h1>
+          <p class="adm-section-bar__sub">Positionnements des formateurs et statut des formations</p>
+        </div></div>
+        <a class="adm-btn adm-btn--ghost" href="formations.html" target="_blank" rel="noopener">Voir le catalogue public</a>
       </div>
 
-      <div class="adm-card">
-        <div class="adm-card__body">
-          <div class="adm-table-wrap">
-            <table class="adm-table" aria-label="Liste des formations">
-              <thead>
-                <tr>
-                  <th scope="col">Formation</th>
-                  <th scope="col">Durée</th>
-                  <th scope="col">Inscrits</th>
-                  <th scope="col">Statut</th>
-                  <th scope="col">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><div class="adm-table__name">Leadership &amp; Communication</div><div class="adm-table__sub">Thème : Leadership · Formateur : Admin DÉMO</div></td>
-                  <td>16 h</td>
-                  <td><strong>28</strong> / 35 <span style="font-size:.72rem;color:var(--text-soft)">(80%)</span></td>
-                  <td><span class="pill pill--green">En cours</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Voir inscrits — prototype')">Inscrits</button>
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Modifier — prototype')">Modifier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div class="adm-table__name">Techniques de Formation</div><div class="adm-table__sub">Thème : Pédagogie · Formateur : Contenu DÉMO</div></td>
-                  <td>12 h</td>
-                  <td><strong>35</strong> / 35 <span style="font-size:.72rem;color:var(--adm-danger)">(Complet)</span></td>
-                  <td><span class="pill pill--blue">Complet</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Voir inscrits — prototype')">Inscrits</button>
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Modifier — prototype')">Modifier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div class="adm-table__name">Gestion de Projet</div><div class="adm-table__sub">Thème : Management · Formateur : Coordo DÉMO</div></td>
-                  <td>8 h</td>
-                  <td><strong>19</strong> / 30</td>
-                  <td><span class="pill pill--green">En cours</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Voir inscrits — prototype')">Inscrits</button>
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Modifier — prototype')">Modifier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div class="adm-table__name">Entrepreneuriat Social</div><div class="adm-table__sub">Thème : Entrepreneuriat · Formateur : Formateur DÉMO E</div></td>
-                  <td>10 h</td>
-                  <td><strong>5</strong> / 25</td>
-                  <td><span class="pill pill--yellow">À venir</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Voir inscrits — prototype')">Inscrits</button>
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Modifier — prototype')">Modifier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div class="adm-table__name">JCI International Standards</div><div class="adm-table__sub">Thème : JCI · Formateur : Formateur DÉMO C</div></td>
-                  <td>6 h</td>
-                  <td><strong>0</strong> / 20</td>
-                  <td><span class="pill pill--gray">Brouillon</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--success" onclick="alert('Publier — prototype')">Publier</button>
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Modifier — prototype')">Modifier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div class="adm-table__name">Prise de Parole en Public</div><div class="adm-table__sub">Thème : Communication · Formateur : Formateur DÉMO D</div></td>
-                  <td>8 h</td>
-                  <td><strong>22</strong> / 25 <span style="font-size:.72rem;color:var(--text-soft)">(terminée)</span></td>
-                  <td><span class="pill pill--gray">Archivée</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--ghost" onclick="alert('Restaurer — prototype')">Restaurer</button>
-                    <button class="adm-btn adm-btn--danger" onclick="alert('Supprimer — prototype')">Supprimer</button>
-                  </div></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /#sec-formations -->
-
-
-    <!-- ════ SECTION : CERTIFICATIONS ════════════════ -->
-    <section class="adm-section" id="sec-certifications" aria-labelledby="cert-title">
-
-      <div class="adm-section-bar">
-        <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-          <div><h1 class="adm-section-bar__title" id="cert-title">Certifications</h1><p class="adm-section-bar__sub">Queue de validation — <strong style="color:var(--adm-danger)">5 en attente</strong></p></div>
-        </div>
-        <select class="adm-select" aria-label="Filtrer les certifications">
-          <option>Tous les statuts</option>
-          <option selected>En attente</option>
-          <option>En révision</option>
-          <option>Approuvée</option>
-          <option>Refusée</option>
-        </select>
-      </div>
-
-      <div class="adm-card">
-        <div class="adm-card__body">
-          <div class="adm-table-wrap">
-            <table class="adm-table" aria-label="Queue de certifications">
-              <thead>
-                <tr>
-                  <th scope="col">Formateur</th>
-                  <th scope="col">Grade demandé</th>
-                  <th scope="col">Heures</th>
-                  <th scope="col">Dépôt</th>
-                  <th scope="col">Statut</th>
-                  <th scope="col">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:#C4922A">FD</span><div><div class="adm-table__name">Formateur DÉMO</div><div class="adm-table__sub">JCI Lomé Flamboyant</div></div></div></td>
-                  <td>Fα <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="vertical-align:middle"><polyline points="9 18 15 12 9 6"/></svg> <strong>FLα</strong></td>
-                  <td>25 h <span style="font-size:.7rem;color:var(--adm-success)">(15 + 5 + 5 · FACILITATOR ✓)</span></td>
-                  <td>20/05/2027</td>
-                  <td><span class="pill pill--yellow">En attente</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--success" onclick="approveCert(this,'KA')">✓ Approuver</button>
-                    <button class="adm-btn adm-btn--danger"  onclick="refuseCert(this,'KA')">✗ Refuser</button>
-                    <button class="adm-btn adm-btn--ghost"   onclick="alert('Voir dossier — prototype')">Dossier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:#1D4ED8">ND</span><div><div class="adm-table__name">Nouveau DÉMO</div><div class="adm-table__sub">JCI Lomé Prestige</div></div></div></td>
-                  <td>Fα <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="vertical-align:middle"><polyline points="9 18 15 12 9 6"/></svg> <strong>FLα</strong></td>
-                  <td>23 h <span style="font-size:.7rem;color:var(--adm-warning, #D97706)">(hors JCI : 3 / 5 h)</span></td>
-                  <td>18/05/2027</td>
-                  <td><span class="pill pill--yellow">En attente</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--success" onclick="approveCert(this,'YK')">✓ Approuver</button>
-                    <button class="adm-btn adm-btn--danger"  onclick="refuseCert(this,'YK')">✗ Refuser</button>
-                    <button class="adm-btn adm-btn--ghost"   onclick="alert('Voir dossier — prototype')">Dossier</button>
-                  </div></td>
-                </tr>
-                <tr>
-                  <td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:#059669">FE</span><div><div class="adm-table__name">Formateur DÉMO D</div><div class="adm-table__sub">JCI Kpalimé Tsitsatsè</div></div></div></td>
-                  <td>FLα <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="vertical-align:middle"><polyline points="9 18 15 12 9 6"/></svg> <strong>FNα</strong></td>
-                  <td>30 h <span style="font-size:.7rem;color:var(--adm-success)">(10 autres OL · 10 hors JCI · DESIGNER ✓)</span></td>
-                  <td>15/05/2027</td>
-                  <td><span class="pill pill--blue">En révision</span></td>
-                  <td><div class="adm-btn-grp">
-                    <button class="adm-btn adm-btn--success" onclick="approveCert(this,'AG')">✓ Approuver</button>
-                    <button class="adm-btn adm-btn--danger"  onclick="refuseCert(this,'AG')">✗ Refuser</button>
-                    <button class="adm-btn adm-btn--ghost"   onclick="alert('Voir dossier — prototype')">Dossier</button>
-                  </div></td>
-                </tr>
-                <tr style="opacity:.6">
-                  <td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:#0891B2">FB</span><div><div class="adm-table__name">Formateur DÉMO B</div><div class="adm-table__sub">JCI Tsévié Palme d'Or</div></div></div></td>
-                  <td>Fα <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="vertical-align:middle"><polyline points="9 18 15 12 9 6"/></svg> FLα</td>
-                  <td>25 h</td>
-                  <td>12/05/2027</td>
-                  <td><span class="pill pill--green">Approuvée</span></td>
-                  <td><span style="font-size:.75rem;color:var(--text-soft)">Traitée le 26/05/2027</span></td>
-                </tr>
-                <tr style="opacity:.6">
-                  <td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:#6B7280">CO</span><div><div class="adm-table__name">Coordo DÉMO</div><div class="adm-table__sub">JCI Lomé Flamboyant</div></div></div></td>
-                  <td>FIJ <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="vertical-align:middle"><polyline points="9 18 15 12 9 6"/></svg> FIS</td>
-                  <td>40 h</td>
-                  <td>08/05/2027</td>
-                  <td><span class="pill pill--red">Refusée</span></td>
-                  <td><span style="font-size:.75rem;color:var(--adm-danger)">Quitus de l'AGN manquant</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /#sec-certifications -->
-
-
-    <!-- ════ SECTION : GESTION CONTENU ═══════════════ -->
-    <section class="adm-section" id="sec-contenu" aria-labelledby="contenu-title">
-
-      <div class="adm-section-bar">
-        <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
-          <div><h1 class="adm-section-bar__title" id="contenu-title">Gestion du contenu</h1><p class="adm-section-bar__sub">Modifier les textes et annonces affichés sur la plateforme</p></div>
-        </div>
-        <span class="pill pill--blue">Niveau 1 &amp; 2</span>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start">
-
-        <!-- Message d'accueil -->
-        <div class="adm-card fade-up">
-          <div class="adm-card__head"><span class="adm-card__title">Message d'accueil (Homepage)</span></div>
-          <div class="adm-card__body--pad">
-            <form class="content-form" onsubmit="saveContent(event,'accueil')">
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-titre">Titre principal</label>
-                <input class="content-form__input" id="cf-titre" type="text" value="Former des leaders engagés pour bâtir un Togo meilleur">
-              </div>
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-sous-titre">Sous-titre</label>
-                <input class="content-form__input" id="cf-sous-titre" type="text" value="L'Institut National de Formation de la JCI Togo certifie et accompagne les formateurs de demain.">
-              </div>
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-cta">Texte bouton CTA</label>
-                <input class="content-form__input" id="cf-cta" type="text" value="Découvrir les formations">
-              </div>
-              <button type="submit" class="adm-btn adm-btn--primary" id="btnSaveAccueil" style="width:100%;justify-content:center;margin-top:.25rem">Enregistrer</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Annonce / Événement à la une -->
-        <div class="adm-card fade-up">
-          <div class="adm-card__head"><span class="adm-card__title">Annonce / Événement à la une</span></div>
-          <div class="adm-card__body--pad">
-            <form class="content-form" onsubmit="saveContent(event,'annonce')">
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-ann-titre">Titre de l'annonce</label>
-                <input class="content-form__input" id="cf-ann-titre" type="text" value="Inscriptions ouvertes — Session Juin 2027">
-              </div>
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-ann-date">Date de l'événement</label>
-                <input class="content-form__input" id="cf-ann-date" type="date" value="2027-06-14">
-              </div>
-              <div class="content-form__group">
-                <label class="content-form__label" for="cf-ann-desc">Description courte</label>
-                <textarea class="content-form__textarea" id="cf-ann-desc">La prochaine session de formation INF se tiendra du 14 au 15 juin 2027 à Lomé. Inscriptions jusqu'au 7 juin.</textarea>
-              </div>
-              <div style="display:flex;align-items:center;gap:.5rem">
-                <input type="checkbox" id="cf-ann-active" checked>
-                <label for="cf-ann-active" style="font-size:.8rem;color:var(--text)">Afficher sur la page d'accueil</label>
-              </div>
-              <button type="submit" class="adm-btn adm-btn--primary" id="btnSaveAnnonce" style="width:100%;justify-content:center;margin-top:.25rem">Enregistrer</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Ressources en vedette -->
-        <div class="adm-card fade-up" style="grid-column:span 2">
-          <div class="adm-card__head">
-            <span class="adm-card__title">Ressources mises en avant</span>
-            <button class="adm-btn adm-btn--ghost" onclick="alert('Gérer les ressources — prototype')">Gérer les ressources</button>
-          </div>
-          <div class="adm-card__body--pad">
-            <div class="adm-alert adm-alert--info">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:.1rem"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span>Les 3 premières ressources de la page <strong>ressources.html</strong> sont automatiquement affichées sur l'accueil. Pour modifier leur ordre, rendez-vous dans <strong>Ressources</strong>.</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /#sec-contenu -->
-
-
-    <!-- ════ SECTION : RAPPORTS ═══════════════════════ -->
-    <section class="adm-section" id="sec-rapports" aria-labelledby="rap-title">
-
-      <div class="adm-section-bar">
-        <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <div><h1 class="adm-section-bar__title" id="rap-title">Rapports</h1><p class="adm-section-bar__sub">Statistiques et exports — Période : Janvier – Mai 2027</p></div>
-        </div>
-        <button class="adm-btn adm-btn--primary" onclick="alert('Export PDF — prototype')">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Exporter PDF
-        </button>
-      </div>
-
-      <!-- Stats inline -->
-      <div class="adm-card fade-up">
-        <div class="adm-card__body--pad">
-          <div class="inline-stats" role="list">
-            <div role="listitem"><div class="inline-stat__num">189</div><div class="inline-stat__lbl">Sessions totales (2027)</div></div>
-            <div role="listitem"><div class="inline-stat__num">12</div><div class="inline-stat__lbl">Certifications accordées</div></div>
-            <div role="listitem"><div class="inline-stat__num">3</div><div class="inline-stat__lbl">Certifications refusées</div></div>
-            <div role="listitem"><div class="inline-stat__num">148</div><div class="inline-stat__lbl">Formateurs actifs</div></div>
-            <div role="listitem"><div class="inline-stat__num">82 %</div><div class="inline-stat__lbl">Taux de présence moyen</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
-
-        <!-- Sessions par région -->
-        <div class="adm-card fade-up">
-          <div class="adm-card__head"><span class="adm-card__title">Formations 2026 par région</span></div>
-          <div class="adm-card__body--pad">
-            <div class="bar-chart" role="list" aria-label="Formations 2026 par région">
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Grand Lomé</span><div class="bar-row__track"><div class="bar-row__fill" data-width="100" style="background:#1D4ED8;width:0%"></div></div><span class="bar-row__val">218</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Maritime</span><div class="bar-row__track"><div class="bar-row__fill" data-width="13" style="background:#059669;width:0%"></div></div><span class="bar-row__val">28</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Plateaux</span><div class="bar-row__track"><div class="bar-row__fill" data-width="7" style="background:#D97706;width:0%"></div></div><span class="bar-row__val">16</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Kara</span><div class="bar-row__track"><div class="bar-row__fill" data-width="10" style="background:#DC2626;width:0%"></div></div><span class="bar-row__val">22</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">INF (national)</span><div class="bar-row__track"><div class="bar-row__fill" data-width="15" style="background:#C4922A;width:0%"></div></div><span class="bar-row__val">32</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Certifications par mois -->
-        <div class="adm-card fade-up">
-          <div class="adm-card__head"><span class="adm-card__title">Certifications par mois (2027)</span></div>
-          <div class="adm-card__body--pad">
-            <div class="bar-chart" role="list" aria-label="Certifications accordées par mois">
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Janvier</span><div class="bar-row__track"><div class="bar-row__fill" data-width="20" style="background:var(--gold);width:0%"></div></div><span class="bar-row__val">2</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Février</span><div class="bar-row__track"><div class="bar-row__fill" data-width="30" style="background:var(--gold);width:0%"></div></div><span class="bar-row__val">3</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Mars</span><div class="bar-row__track"><div class="bar-row__fill" data-width="10" style="background:var(--gold);width:0%"></div></div><span class="bar-row__val">1</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Avril</span><div class="bar-row__track"><div class="bar-row__fill" data-width="40" style="background:var(--gold);width:0%"></div></div><span class="bar-row__val">4</span></div>
-              <div class="bar-row" role="listitem"><span class="bar-row__label">Mai</span><div class="bar-row__track"><div class="bar-row__fill" data-width="20" style="background:var(--gold);width:0%"></div></div><span class="bar-row__val">2</span></div>
-            </div>
-          </div>
-          <div class="adm-card__head" style="border-top:1px solid var(--adm-border);border-bottom:none">
-            <button class="adm-btn adm-btn--ghost" style="width:100%;justify-content:center" onclick="alert('Export CSV — prototype')">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Exporter en CSV
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- /#sec-rapports -->
-
-
-    <!-- ════ SECTION : JOURNAUX ═══════════════════════ -->
-    <section class="adm-section" id="sec-journaux" aria-labelledby="log-title">
-
-      <div class="adm-section-bar">
-        <div class="adm-section-bar__left">
-          <div class="adm-section-bar__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-          <div><h1 class="adm-section-bar__title" id="log-title">Journaux d'activité</h1><p class="adm-section-bar__sub">Traçabilité complète des actions administratives</p></div>
-        </div>
-        <button class="adm-btn adm-btn--ghost" onclick="alert('Export log — prototype')">Exporter les logs</button>
+      <div class="adm-card" data-auth-min-role="5">
+        <div class="adm-card__head"><span class="adm-card__title">Positionnements à traiter <span class="adm-nav__badge adm-nav__badge--warn" id="posCount">0</span></span></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Positionnements proposés">
+          <thead><tr><th scope="col">Formation</th><th scope="col">Formateur</th><th scope="col">Rôle</th><th scope="col">Décision</th></tr></thead>
+          <tbody id="posBody"><tr><td colspan="4">Chargement…</td></tr></tbody>
+        </table></div>
       </div>
 
       <div class="adm-card">
         <div class="adm-card__head">
-          <div class="adm-toolbar">
-            <div class="adm-search">
-              <svg class="adm-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input class="adm-search__input" type="search" placeholder="Rechercher dans les logs…" aria-label="Rechercher dans les journaux">
-            </div>
-            <select class="adm-select" aria-label="Filtrer par type d'action">
-              <option>Toutes les actions</option>
-              <option>CERT_APPROVE</option>
-              <option>CERT_REFUSE</option>
-              <option>USER_CREATE</option>
-              <option>USER_SUSPEND</option>
-              <option>CONTENT_UPDATE</option>
+          <span class="adm-card__title">Programme</span>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <select class="adm-select" id="fFiltre" aria-label="Période">
+              <option value="avenir">À venir</option>
+              <option value="attente">Date passée, sans rapport</option>
+              <option value="tout">Toutes</option>
             </select>
+            <input class="adm-search__input" id="fRecherche" type="search" placeholder="Thème, code, OL…" aria-label="Rechercher une formation" style="min-width:180px">
           </div>
         </div>
-        <div class="adm-card__body">
-          <div class="adm-table-wrap">
-            <table class="adm-table log-table" aria-label="Journal d'activité">
-              <thead>
-                <tr>
-                  <th scope="col">Date/Heure</th>
-                  <th scope="col">Utilisateur</th>
-                  <th scope="col">Action</th>
-                  <th scope="col">Cible</th>
-                  <th scope="col">Statut</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td style="white-space:nowrap">26/05/2027 09:42</td><td>Admin DÉMO</td><td><code class="log-action">CERT_PENDING</code></td><td>Formateur DÉMO — FLα</td><td><span class="pill pill--yellow">Soumis</span></td></tr>
-                <tr><td style="white-space:nowrap">26/05/2027 08:15</td><td>Admin DÉMO</td><td><code class="log-action">CERT_APPROVE</code></td><td>Formateur DÉMO B — FLα</td><td><span class="pill pill--green">Succès</span></td></tr>
-                <tr><td style="white-space:nowrap">25/05/2027 16:30</td><td>Contenu DÉMO</td><td><code class="log-action">RESOURCE_CREATE</code></td><td>Leadership Transformationnel (PDF)</td><td><span class="pill pill--green">Succès</span></td></tr>
-                <tr><td style="white-space:nowrap">25/05/2027 11:05</td><td>Nouveau DÉMO</td><td><code class="log-action">FORMATION_ENROLL</code></td><td>Gestion de Projet — Session 3</td><td><span class="pill pill--green">Succès</span></td></tr>
-                <tr><td style="white-space:nowrap">08/05/2027 14:22</td><td>Admin DÉMO</td><td><code class="log-action">CERT_REFUSE</code></td><td>Coordo DÉMO — FIS</td><td><span class="pill pill--red">Refusé</span></td></tr>
-                <tr><td style="white-space:nowrap">07/05/2027 10:00</td><td>Formateur DÉMO C</td><td><code class="log-action">FORMATION_CREATE</code></td><td>JCI International Standards (brouillon)</td><td><span class="pill pill--gray">Brouillon</span></td></tr>
-                <tr><td style="white-space:nowrap">03/05/2027 09:15</td><td>Admin DÉMO</td><td><code class="log-action">USER_SUSPEND</code></td><td>Suspendu DÉMO — Inactivité &gt;90j</td><td><span class="pill pill--red">Suspendu</span></td></tr>
-                <tr><td style="white-space:nowrap">28/04/2027 15:40</td><td>Contenu DÉMO B</td><td><code class="log-action">CONTENT_UPDATE</code></td><td>Message d'accueil — homepage</td><td><span class="pill pill--green">Succès</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="adm-pager">
-            <span>Affichage de <strong>1–8</strong> sur <strong>214</strong> entrées</span>
-            <div class="adm-pager__btns">
-              <button class="adm-pager__btn" disabled>‹</button>
-              <button class="adm-pager__btn is-active" aria-current="page">1</button>
-              <button class="adm-pager__btn">2</button>
-              <button class="adm-pager__btn">3</button>
-              <span style="padding:.3rem .4rem;font-size:.75rem;color:var(--text-soft)">…</span>
-              <button class="adm-pager__btn">27</button>
-              <button class="adm-pager__btn">›</button>
-            </div>
-          </div>
-        </div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Formations">
+          <thead><tr><th scope="col">Date</th><th scope="col">Formation</th><th scope="col">OL</th><th scope="col">Formateurs</th><th scope="col">Statut</th></tr></thead>
+          <tbody id="formBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+        <p style="margin:0;padding:.75rem 1.25rem;font-size:.75rem;color:var(--text-soft)" id="formNote"></p>
       </div>
+    </section>
 
-    </section><!-- /#sec-journaux -->
+    <!-- ════ SECTION : CERTIFICATIONS ════════════════ -->
+    <section class="adm-section" id="sec-certifications" aria-labelledby="cert-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="cert-title">Certifications</h1>
+          <p class="adm-section-bar__sub">Dossiers déposés par les formateurs</p>
+        </div></div>
+        <a class="adm-btn adm-btn--ghost" href="certification.html">Ouvrir la file de la commission</a>
+      </div>
+      <div class="adm-card">
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Dossiers de certification">
+          <thead><tr><th scope="col">Déposé le</th><th scope="col">Formateur</th><th scope="col">Demande</th><th scope="col">Pièces</th><th scope="col">Votes</th><th scope="col">Statut / décision</th></tr></thead>
+          <tbody id="certBody"><tr><td colspan="6">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
 
-  </main>
+    <!-- ════ SECTION : MESSAGES ════════════════════ -->
+    <section class="adm-section" id="sec-contenu" aria-labelledby="msg-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="msg-title">Messages reçus</h1>
+          <p class="adm-section-bar__sub">Candidatures de partenariat et demandes pour rejoindre une OL</p>
+        </div></div>
+        <select class="adm-select" id="mFiltre" aria-label="Filtrer les messages">
+          <option value="nontraite">Non traités</option>
+          <option value="tout">Tous</option>
+        </select>
+      </div>
+      <div class="adm-card">
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Messages reçus">
+          <thead><tr><th scope="col">Reçu le</th><th scope="col">Type</th><th scope="col">Expéditeur</th><th scope="col">Message</th><th scope="col">Suivi</th></tr></thead>
+          <tbody id="msgBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ════ SECTION : RAPPORTS ════════════════════ -->
+    <section class="adm-section" id="sec-rapports" aria-labelledby="rap-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="rap-title">Rapports d'animation</h1>
+          <p class="adm-section-bar__sub">Visa du DINF et heures retenues</p>
+        </div></div>
+        <button class="adm-btn adm-btn--ghost" type="button" id="rapExport">Exporter (CSV)</button>
+      </div>
+      <div class="adm-card">
+        <div class="adm-card__head">
+          <span class="adm-card__title">Rapports</span>
+          <select class="adm-select" id="rFiltre" aria-label="Filtrer les rapports">
+            <option value="en_attente">En attente de visa</option>
+            <option value="vise">Visés</option>
+            <option value="refuse">Refusés</option>
+          </select>
+        </div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Rapports d'animation">
+          <thead><tr><th scope="col">Date</th><th scope="col">Formateur</th><th scope="col">Formation</th><th scope="col">Rôle · cadre</th><th scope="col">Heures</th><th scope="col">Visa</th></tr></thead>
+          <tbody id="rapBody"><tr><td colspan="6">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    </main>
 
 </div><!-- /.admin-page -->
 
@@ -1787,6 +1324,337 @@
   document.addEventListener('jci:auth', function (e) {
     if (loaded || !e.detail || e.detail.role < 4) return;
     loaded = true; charger();
+  });
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   ADMINISTRATION — données réelles (Supabase)
+   Niveau 4 : messages. Niveau 5 (DINF) : tout, dont les accès.
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  var today = new Date().toISOString().slice(0, 10);
+  var S = null, OLS = {}, NOMS = {}, charge = false;
+  var NIVEAUX = { 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'Admin national' };
+  var FONCTIONS = [['membre', 'Membre'], ['formateur', 'Formateur'], ['president_ol', 'Président(e) d\'OL'], ['responsable_cercle', 'Responsable de cercle'],
+    ['commission', 'Commission de certification'], ['admin_contenu', 'Administrateur de contenu'], ['sg_inf', 'SG de l\'INF'], ['admin_inf', 'Direction de l\'INF']];
+  var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
+  var STATUTS = { programmee: 'Programmée', positionnement: 'Positionnement ouvert', validee_inf: 'Validée par l\'INF', confirmee: 'Confirmée', realisee: 'Réalisée', annulee: 'Annulée' };
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dfr(d) { if (!d) return '—'; var p = String(d).slice(0, 10).split('-'); return (+p[2]) + ' ' + MOIS[+p[1] - 1] + ' ' + p[0]; }
+  function h(v) { return String(Math.round((Number(v) || 0) * 10) / 10).replace('.', ','); }
+  function c() { return JCIAuth.client(); }
+  function olNom(id) { var n = OLS[id]; return n ? (n === 'INF' ? 'INF' : 'JCI ' + n) : '—'; }
+  function err(r) { if (r && r.error) { alert('Erreur : ' + r.error.message); return true; } return false; }
+  function vide(tb, n, txt) { $(tb).innerHTML = '<tr><td colspan="' + n + '" style="padding:1rem;color:var(--text-soft)">' + txt + '</td></tr>'; }
+  function badge(sel, n) { var b = document.querySelector(sel); if (b) { b.textContent = n; b.hidden = !n; } }
+  function barres(el, data, total) {
+    var max = Math.max.apply(null, data.map(function (d) { return d[1]; }).concat([1]));
+    $(el).innerHTML = data.map(function (d) {
+      return '<div style="display:grid;grid-template-columns:140px 1fr 40px;gap:.6rem;align-items:center;margin:.35rem 0;font-size:.8rem">' +
+        '<span>' + esc(d[0]) + '</span><span style="background:var(--cream);border-radius:6px;height:10px;overflow:hidden"><span style="display:block;height:100%;width:' + (d[1] / max * 100).toFixed(0) + '%;background:var(--gold)"></span></span>' +
+        '<strong style="text-align:right">' + d[1] + '</strong></div>';
+    }).join('') || '<p style="margin:0;color:var(--text-soft)">Aucune donnée.</p>';
+  }
+
+  /* ── Tableau de bord ─────────────────────────────────────── */
+  function dashboard() {
+    var d = new Date();
+    $('dashDate').textContent = 'Vue d\'ensemble — ' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    c().rpc('statistiques_publiques').then(function (r) {
+      var st = r.data; if (!st) return;
+      $('kFormateurs').textContent = st.formateurs_actifs;
+      $('kFormateursSub').textContent = 'dans ' + st.ol_actives + ' OL';
+      $('kAvenir').textContent = st.a_venir;
+      $('kAvenirSub').textContent = st.formations_annee + ' au programme ' + st.annee;
+      $('kHeures').textContent = h(st.heures_visees_annee);
+      $('kAnnee').textContent = st.annee;
+      $('kHeuresSub').textContent = st.realisees_annee + ' formations réalisées';
+      var g = st.par_grade || {};
+      barres('chartGrades', [['Alpha (Fα)', g.alpha || 0], ['Local Alpha (FLα)', g.local || 0], ['National Alpha (FNα)', g.national || 0], ['Int. Junior (FIJ)', g.fij || 0], ['Int. Sénior (FIS)', g.fis || 0]]);
+      barres('chartOL', (st.par_ol || []).map(function (o) { return [o.slug === 'inf' ? 'INF' : (OLS[o.ol_id] || o.slug), o.formations_annee]; })
+        .sort(function (a, b) { return b[1] - a[1]; }));
+    });
+  }
+  function alertes(liste) {
+    var dot = $('admNotifDot'); if (dot) dot.hidden = !liste.some(function (x) { return x[1] > 0; });
+    $('dashAlerts').innerHTML = liste.filter(function (a) { return a[1] > 0; }).map(function (a) {
+      return '<div class="adm-alert adm-alert--' + a[3] + '" style="cursor:pointer" onclick="showSection(\'' + a[2] + '\')"><span><strong>' + a[1] + '</strong> ' + a[0] + ' — cliquer pour traiter.</span></div>';
+    }).join('');
+  }
+  var compteurs = {};
+  function compter(cle, n) {
+    compteurs[cle] = n;
+    alertes([
+      ['demande(s) de liaison au NIF', compteurs.liaisons || 0, 'users', 'warn'],
+      ['positionnement(s) de formateurs à traiter', compteurs.pos || 0, 'formations', 'warn'],
+      ['dossier(s) de certification en attente', compteurs.dossiers || 0, 'certifications', 'warn'],
+      ['rapport(s) en attente de visa', compteurs.rapports || 0, 'rapports', 'warn'],
+      ['message(s) non traité(s)', compteurs.messages || 0, 'contenu', 'info']
+    ]);
+  }
+
+  /* ── Comptes et accès ────────────────────────────────────── */
+  var comptes = [];
+  function selectOL(v) {
+    return '<select class="adm-select" data-f="ol" style="max-width:170px"><option value="">—</option>' +
+      Object.keys(OLS).map(function (id) { return '<option value="' + id + '"' + (String(v) === id ? ' selected' : '') + '>' + esc(olNom(id)) + '</option>'; }).join('') + '</select>';
+  }
+  function afficherComptes() {
+    var q = ($('cRecherche').value || '').toLowerCase().trim();
+    var l = comptes.filter(function (x) { return !q || ((x.nom_complet || '') + ' ' + x.email + ' ' + (x.formateur_nif || '')).toLowerCase().indexOf(q) !== -1; });
+    if (!l.length) { vide('comptesBody', 7, 'Aucun compte.'); return; }
+    $('comptesBody').innerHTML = l.map(function (x) {
+      var moi = x.user_id === S.userId;
+      return '<tr data-user="' + x.user_id + '">' +
+        '<td><strong>' + esc(x.nom_complet || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(x.email) + (x.formateur_nif ? ' · NIF ' + esc(x.formateur_nif) : '') +
+          (x.confirme ? '' : ' · <span style="color:#B45309">e-mail non confirmé</span>') + '<br>Dernière connexion : ' + (x.derniere_connexion ? dfr(x.derniere_connexion) : 'jamais') + '</span></td>' +
+        '<td><select class="adm-select" data-f="niveau"' + (moi ? ' disabled title="Vous ne pouvez pas modifier votre propre niveau"' : '') + '>' +
+          [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (x.niveau === n ? ' selected' : '') + '>' + n + ' · ' + NIVEAUX[n] + '</option>'; }).join('') + '</select></td>' +
+        '<td><select class="adm-select" data-f="fonction">' + FONCTIONS.map(function (f) { return '<option value="' + f[0] + '"' + (x.fonction === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') +
+          (x.fonction && !FONCTIONS.some(function (f) { return f[0] === x.fonction; }) ? '<option value="' + esc(x.fonction) + '" selected>' + esc(x.fonction) + '</option>' : '') + '</select></td>' +
+        '<td>' + selectOL(x.ol_id) + '</td>' +
+        '<td><select class="adm-select" data-f="commission"' + (x.formateur_nif ? '' : ' disabled title="Compte non relié à une fiche formateur"') + '>' +
+          '<option value="">—</option><option value="membre"' + (x.commission === 'membre' ? ' selected' : '') + '>Membre</option><option value="president"' + (x.commission === 'president' ? ' selected' : '') + '>Président</option></select></td>' +
+        '<td><label style="font-size:.78rem;white-space:nowrap"><input type="checkbox" data-f="suspendu"' + (x.suspendu ? ' checked' : '') + (moi ? ' disabled' : '') + '> Suspendu</label></td>' +
+        '<td><button class="adm-btn adm-btn--primary" type="button" data-save-compte style="padding:.3rem .7rem">Enregistrer</button></td></tr>';
+    }).join('');
+  }
+  function chargerComptes() {
+    c().rpc('liste_comptes').then(function (r) {
+      if (r.error) { vide('comptesBody', 7, 'Erreur : ' + esc(r.error.message)); return; }
+      comptes = r.data || [];
+      $('kComptes').textContent = comptes.length;
+      $('kComptesSub').textContent = comptes.filter(function (x) { return x.formateur_nif; }).length + ' relié(s) à une fiche formateur';
+      afficherComptes();
+    });
+  }
+
+  /* ── Formations et positionnements ───────────────────────── */
+  var formations = [], posParF = {};
+  function chargerFormations() {
+    Promise.all([
+      c().from('formations').select('id, code, titre, type, ol_id, date_prevue, lieu, statut'),
+      c().from('positionnements').select('id, formation_id, formateur_nif, role, statut'),
+      c().from('rapports').select('formation_id').not('formation_id', 'is', null)
+    ]).then(function (r) {
+      if (err(r[0])) return;
+      formations = r[0].data || [];
+      posParF = {}; (r[1].data || []).forEach(function (p) { (posParF[p.formation_id] = posParF[p.formation_id] || []).push(p); });
+      var avecRapport = {}; (r[2].data || []).forEach(function (x) { avecRapport[x.formation_id] = 1; });
+      formations.forEach(function (f) { f.rapport = !!avecRapport[f.id]; });
+      var prop = (r[1].data || []).filter(function (p) { return p.statut === 'propose'; });
+      compter('pos', prop.length); badge('#posCount', prop.length);
+      var fo = {}; formations.forEach(function (f) { fo[f.id] = f; });
+      $('posBody').innerHTML = prop.length ? prop.map(function (p) {
+        var f = fo[p.formation_id] || {};
+        return '<tr><td><strong>' + esc(f.titre || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + dfr(f.date_prevue) + ' · ' + esc(olNom(f.ol_id)) + '</span></td>' +
+          '<td>' + esc(NOMS[p.formateur_nif] || 'NIF ' + p.formateur_nif) + '</td><td>' + (p.role === 'principal' ? 'Principal' : 'Assistant') + '</td>' +
+          '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-pos="' + p.id + '" data-v="retenu">Retenir</button><button class="adm-btn adm-btn--danger" type="button" data-pos="' + p.id + '" data-v="refuse">Refuser</button></div></td></tr>';
+      }).join('') : '<tr><td colspan="4" style="padding:1rem;color:var(--text-soft)">Aucun positionnement en attente.</td></tr>';
+      afficherFormations();
+    });
+  }
+  function afficherFormations() {
+    var mode = $('fFiltre').value, q = ($('fRecherche').value || '').toLowerCase().trim();
+    var l = formations.filter(function (f) {
+      var fut = (f.date_prevue || '') >= today;
+      if (mode === 'avenir' && (!fut || f.statut === 'annulee')) return false;
+      if (mode === 'attente' && (fut || f.rapport || f.statut === 'realisee' || f.statut === 'annulee')) return false;
+      return !q || ((f.titre || '') + ' ' + (f.code || '') + ' ' + olNom(f.ol_id)).toLowerCase().indexOf(q) !== -1;
+    }).sort(function (a, b) { return mode === 'avenir' ? ((a.date_prevue || '') < (b.date_prevue || '') ? -1 : 1) : ((a.date_prevue || '') > (b.date_prevue || '') ? -1 : 1); });
+    var total = l.length; l = l.slice(0, 100);
+    $('formNote').textContent = total + ' formation(s)' + (total > 100 ? ' — 100 premières affichées, affinez la recherche.' : '.');
+    var dinf = S.role >= 5;
+    $('formBody').innerHTML = l.length ? l.map(function (f) {
+      var pos = posParF[f.id] || [];
+      var ret = pos.filter(function (p) { return p.statut === 'retenu'; }).map(function (p) { return esc(NOMS[p.formateur_nif] || p.formateur_nif) + ' (' + (p.role === 'principal' ? 'P' : 'A') + ')'; });
+      return '<tr><td style="white-space:nowrap">' + dfr(f.date_prevue) + '</td>' +
+        '<td><strong>' + esc(f.titre || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(f.code || '') + (f.lieu ? ' · ' + esc(f.lieu) : '') + '</span></td>' +
+        '<td>' + esc(olNom(f.ol_id)) + '</td>' +
+        '<td style="font-size:.78rem">' + (ret.join(', ') || '<span style="color:var(--text-soft)">aucun retenu</span>') + (f.rapport ? '<br><span class="pill pill--green">rapport reçu</span>' : '') + '</td>' +
+        '<td>' + (dinf ? '<select class="adm-select" data-statut="' + f.id + '">' + Object.keys(STATUTS).map(function (k) { return '<option value="' + k + '"' + (f.statut === k ? ' selected' : '') + '>' + STATUTS[k] + '</option>'; }).join('') + '</select>' : esc(STATUTS[f.statut] || f.statut)) + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune formation.</td></tr>';
+  }
+
+  /* ── Certifications ──────────────────────────────────────── */
+  function chargerCertifs() {
+    Promise.all([
+      c().from('dossiers_certification').select('id, formateur_nif, grade_actuel, grade_vise, statut, pieces, message, soumis_le, decision_le, commentaire_commission').order('soumis_le', { ascending: false }),
+      c().from('votes_commission').select('dossier_id, vote')
+    ]).then(function (r) {
+      if (err(r[0])) return;
+      var ds = r[0].data || [], v = {};
+      (r[1].data || []).forEach(function (x) { v[x.dossier_id] = v[x.dossier_id] || { pour: 0, contre: 0, abstention: 0 }; v[x.dossier_id][x.vote]++; });
+      var att = ds.filter(function (d) { return d.statut === 'soumis' || d.statut === 'en_examen'; });
+      $('kDossiers').textContent = att.length; compter('dossiers', att.length);
+      badge('.adm-nav__item[data-sec="certifications"] .adm-nav__badge', att.length);
+      var lib = { brouillon: 'Brouillon', soumis: 'Soumis', en_examen: 'En examen', approuve: 'Approuvé', refuse: 'Refusé' };
+      $('certBody').innerHTML = ds.length ? ds.map(function (d) {
+        var vv = v[d.id] || { pour: 0, contre: 0 }, enCours = d.statut === 'soumis' || d.statut === 'en_examen';
+        return '<tr><td>' + dfr(d.soumis_le) + '</td><td>' + esc(NOMS[d.formateur_nif] || d.formateur_nif) + '<br><span style="font-size:.74rem;color:var(--text-soft)">NIF ' + esc(d.formateur_nif) + '</span></td>' +
+          '<td>' + (GRADES[d.grade_actuel] || d.grade_actuel) + ' → ' + (GRADES[d.grade_vise] || d.grade_vise) + '</td>' +
+          '<td style="font-size:.76rem">' + (d.pieces && d.pieces.heures != null ? h(d.pieces.heures) + ' h · ' : '') + (d.pieces && d.pieces.liens ? (/^https?:\/\//.test(d.pieces.liens) ? '<a href="' + esc(d.pieces.liens) + '" target="_blank" rel="noopener">pièces</a>' : esc(d.pieces.liens)) : '—') + (d.message ? '<br><em>' + esc(d.message).slice(0, 100) + '</em>' : '') + '</td>' +
+          '<td>' + vv.pour + ' pour · ' + vv.contre + ' contre</td>' +
+          '<td>' + (enCours && S.role >= 5 ? '<div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-dossier="' + d.id + '" data-ok="1">Approuver</button><button class="adm-btn adm-btn--danger" type="button" data-dossier="' + d.id + '" data-ok="0">Refuser</button></div>'
+            : '<span class="pill pill--' + (d.statut === 'approuve' ? 'green' : d.statut === 'refuse' ? 'red' : 'yellow') + '">' + (lib[d.statut] || d.statut) + '</span>' + (d.commentaire_commission ? '<br><span style="font-size:.74rem">' + esc(d.commentaire_commission) + '</span>' : '')) + '</td></tr>';
+      }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">Aucun dossier déposé.</td></tr>';
+    });
+  }
+
+  /* ── Messages ────────────────────────────────────────────── */
+  var messages = [];
+  function chargerMessages() {
+    c().from('messages_contact').select('id, type, ol_id, nom, email, telephone, message, traite, created_at').order('created_at', { ascending: false }).then(function (r) {
+      if (r.error) { vide('msgBody', 5, 'Erreur : ' + esc(r.error.message)); return; }
+      messages = r.data || [];
+      var n = messages.filter(function (m) { return !m.traite; }).length;
+      $('kMessages').textContent = n; compter('messages', n);
+      badge('.adm-nav__item[data-sec="contenu"] .adm-nav__badge', n);
+      afficherMessages();
+    });
+  }
+  function afficherMessages() {
+    var l = messages.filter(function (m) { return $('mFiltre').value === 'tout' || !m.traite; });
+    var types = { partenaire: 'Partenariat', ol: 'Rejoindre une OL', general: 'Contact' };
+    $('msgBody').innerHTML = l.length ? l.map(function (m) {
+      return '<tr' + (m.traite ? ' style="opacity:.6"' : '') + '><td style="white-space:nowrap">' + dfr(m.created_at) + '</td><td>' + (types[m.type] || m.type) + (m.ol_id ? '<br><span style="font-size:.74rem">' + esc(olNom(m.ol_id)) + '</span>' : '') + '</td>' +
+        '<td><strong>' + esc(m.nom) + '</strong><br><a href="mailto:' + esc(m.email) + '" style="font-size:.76rem">' + esc(m.email) + '</a>' + (m.telephone ? '<br><span style="font-size:.76rem">' + esc(m.telephone) + '</span>' : '') + '</td>' +
+        '<td style="font-size:.8rem;white-space:pre-line;max-width:380px">' + esc(m.message) + '</td>' +
+        '<td><label style="font-size:.78rem;white-space:nowrap"><input type="checkbox" data-msg="' + m.id + '"' + (m.traite ? ' checked' : '') + '> Traité</label></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucun message' + ($('mFiltre').value === 'tout' ? '' : ' non traité') + '.</td></tr>';
+  }
+
+  /* ── Rapports ────────────────────────────────────────────── */
+  var rapports = [];
+  function chargerRapports() {
+    c().from('rapports').select('id, formateur_nif, theme, code_formation, role, cadre, cadre_nom, pays, date_formation, heure_debut, heure_fin, nb_participants, heures_retenues, visa, motif_refus, preuves')
+      .order('date_formation', { ascending: false }).then(function (r) {
+        if (err(r)) return;
+        rapports = r.data || [];
+        var n = rapports.filter(function (x) { return x.visa === 'en_attente'; }).length;
+        compter('rapports', n);
+        badge('.adm-nav__item[data-sec="rapports"] .adm-nav__badge', n);
+        afficherRapports();
+      });
+  }
+  function afficherRapports() {
+    var f = $('rFiltre').value, l = rapports.filter(function (x) { return x.visa === f; });
+    var cad = { ol_propre: 'propre OL', autre_ol: 'autre OL', hors_jci: 'hors JCI', etranger: 'étranger' };
+    $('rapBody').innerHTML = l.length ? l.slice(0, 200).map(function (x) {
+      var duree = x.heure_debut && x.heure_fin ? ' (' + x.heure_debut.slice(0, 5) + '–' + x.heure_fin.slice(0, 5) + ')' : '';
+      return '<tr><td style="white-space:nowrap">' + dfr(x.date_formation) + '</td><td>' + esc(NOMS[x.formateur_nif] || x.formateur_nif) + '</td>' +
+        '<td>' + esc(x.theme || x.code_formation || '—') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
+        '<td style="font-size:.78rem">' + (x.role === 'principal' ? 'Principal' : 'Assistant') + ' · ' + (cad[x.cadre] || x.cadre || '') + (x.cadre_nom ? ' (' + esc(x.cadre_nom) + ')' : '') + duree + '</td>' +
+        (x.visa === 'en_attente' && S.role >= 5
+          ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || '') + '" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues"></td>' +
+            '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-visa="' + x.id + '" data-ok="1">Viser</button><button class="adm-btn adm-btn--danger" type="button" data-visa="' + x.id + '" data-ok="0">Refuser</button></div></td>'
+          : '<td>' + h(x.heures_retenues) + ' h</td><td>' + (x.visa === 'vise' ? '<span class="pill pill--green">Visé</span>' : x.visa === 'refuse' ? '<span class="pill pill--red">Refusé</span>' + (x.motif_refus ? '<br><span style="font-size:.74rem">' + esc(x.motif_refus) + '</span>' : '') : '<span class="pill pill--yellow">En attente</span>') + '</td>') + '</tr>';
+    }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">Aucun rapport dans cette catégorie.</td></tr>';
+  }
+  $('rapExport').addEventListener('click', function () {
+    var lignes = [['date', 'nif', 'formateur', 'theme', 'code', 'role', 'cadre', 'heures_retenues', 'visa']].concat(rapports.map(function (x) {
+      return [x.date_formation, x.formateur_nif, NOMS[x.formateur_nif] || '', x.theme || '', x.code_formation || '', x.role, x.cadre, x.heures_retenues, x.visa];
+    }));
+    var csv = '﻿' + lignes.map(function (l) { return l.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'rapports_inf.csv'; a.click();
+  });
+
+  /* ── Actions ─────────────────────────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-save-compte],[data-pos],[data-dossier],[data-visa]');
+    if (!t) return;
+    if (t.hasAttribute('data-save-compte')) {
+      var tr = t.closest('tr'), g = function (f) { return tr.querySelector('[data-f="' + f + '"]'); };
+      var niv = +g('niveau').value, ol = g('ol').value ? +g('ol').value : null;
+      t.disabled = true;
+      c().rpc('modifier_acces', { p_user: tr.getAttribute('data-user'), p_niveau: niv, p_fonction: g('fonction').value, p_ol_id: ol,
+        p_commission: g('commission').value || null, p_suspendu: g('suspendu').checked }).then(function (r) {
+        t.disabled = false;
+        if (err(r)) return;
+        t.textContent = '✓ Enregistré'; setTimeout(function () { t.textContent = 'Enregistrer'; }, 1800);
+        chargerComptes();
+      });
+    } else if (t.hasAttribute('data-pos')) {
+      t.disabled = true;
+      c().from('positionnements').update({ statut: t.getAttribute('data-v') }).eq('id', +t.getAttribute('data-pos')).then(function (r) { if (!err(r)) chargerFormations(); });
+    } else if (t.hasAttribute('data-dossier')) {
+      var ok = t.getAttribute('data-ok') === '1';
+      var com = prompt(ok ? 'Approuver ce dossier ? Le grade du formateur sera mis à jour.\nCommentaire (facultatif) :' : 'Motif du refus (visible par le formateur) :', '');
+      if (com === null) return;
+      t.disabled = true;
+      c().rpc('decider_dossier', { p_id: +t.getAttribute('data-dossier'), p_approuve: ok, p_commentaire: com || null }).then(function (r) { if (!err(r)) { chargerCertifs(); chargerNoms(); } });
+    } else if (t.hasAttribute('data-visa')) {
+      var id = +t.getAttribute('data-visa'), oui = t.getAttribute('data-ok') === '1';
+      var maj = { visa: oui ? 'vise' : 'refuse', vise_par: S.userId, vise_le: new Date().toISOString() };
+      if (oui) {
+        var hv = parseFloat(document.querySelector('[data-h="' + id + '"]').value);
+        if (!(hv >= 0)) { alert('Indiquez les heures retenues.'); return; }
+        maj.heures_retenues = hv;
+      } else {
+        var motif = prompt('Motif du refus (visible par le formateur) :', ''); if (motif === null) return;
+        maj.motif_refus = motif || null;
+      }
+      t.disabled = true;
+      c().from('rapports').update(maj).eq('id', id).then(function (r) { if (!err(r)) chargerRapports(); });
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute('data-statut')) {
+      c().from('formations').update({ statut: t.value }).eq('id', +t.getAttribute('data-statut')).then(function (r) {
+        if (err(r)) return; formations.forEach(function (f) { if (f.id === +t.getAttribute('data-statut')) f.statut = t.value; });
+      });
+    } else if (t.hasAttribute && t.hasAttribute('data-msg')) {
+      c().from('messages_contact').update({ traite: t.checked }).eq('id', +t.getAttribute('data-msg')).then(function (r) { if (!err(r)) chargerMessages(); });
+    }
+  });
+  $('cRecherche').addEventListener('input', afficherComptes);
+  $('fFiltre').addEventListener('change', afficherFormations);
+  $('fRecherche').addEventListener('input', afficherFormations);
+  $('mFiltre').addEventListener('change', afficherMessages);
+  $('rFiltre').addEventListener('change', afficherRapports);
+
+  function chargerNoms() {
+    return c().from('formateurs').select('nif, nom_complet').then(function (r) { (r.data || []).forEach(function (f) { NOMS[f.nif] = f.nom_complet; }); });
+  }
+  window.ADM = {
+    toutRecharger: function () {
+      Promise.all([c().from('organisations_locales').select('id, nom').then(function (r) { OLS = {}; (r.data || []).forEach(function (o) { OLS[o.id] = o.nom; }); }), chargerNoms()]).then(function () {
+        dashboard(); chargerMessages();
+        if (S.role >= 5) { chargerComptes(); chargerFormations(); chargerCertifs(); chargerRapports(); }
+        else {
+          ['sec-formations', 'sec-certifications', 'sec-rapports'].forEach(function (id) { var n = document.querySelector('.adm-nav__item[data-sec="' + id.replace('sec-', '') + '"]'); if (n) n.hidden = true; });
+          $('kComptes').textContent = '—'; $('kDossiers').textContent = '—';
+        }
+      });
+    }
+  };
+  document.addEventListener('jci:auth', function (e) {
+    if (charge || !e.detail || e.detail.role < 4) return;
+    charge = true; S = e.detail;
+    $('admNiveauBadge').textContent = 'Niveau ' + S.role; $('admNiveauTxt').textContent = 'Niveau ' + S.role + ' — ' + (NIVEAUX[S.role] || '');
+    var lc = $('liaisonCount'); if (lc) new MutationObserver(function () { compter('liaisons', +lc.textContent || 0); }).observe(lc, { childList: true, characterData: true, subtree: true });
+    ADM.toutRecharger();
+  });
+})();
+
+/* Ajout d'une fiche formateur (DINF) */
+(function () {
+  var f = document.getElementById('ajoutForm'); if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); }, msg = document.getElementById('ajMsg');
+    msg.style.color = '#B91C1C'; msg.textContent = '';
+    JCIAuth.client().rpc('ajouter_formateur', { p_nif: v('ajNif'), p_nom: v('ajNom'), p_grade: v('ajGrade'), p_ol_id: v('ajOl') ? +v('ajOl') : null, p_email: v('ajEmail') || null })
+      .then(function (r) {
+        if (r.error) { msg.textContent = r.error.message; return; }
+        msg.style.color = '#166534'; msg.textContent = 'Fiche ajoutée. Rechargez la page pour la voir dans la liste.'; f.reset();
+      });
   });
 })();
 </script>
