@@ -1162,8 +1162,8 @@
         <!-- Petite carte secondaire (derrière) -->
         <div class="hero__card-mini">
           <p class="hero__card-mini-label">Formateurs actifs</p>
-          <p class="hero__card-mini-val">149</p>
-          <p class="hero__card-mini-sub">dans 13 OL</p>
+          <p class="hero__card-mini-val" data-stat="formateurs_actifs">148</p>
+          <p class="hero__card-mini-sub">dans <span data-stat="ol_actives">13</span> OL</p>
         </div>
 
         <!-- Carte principale : Mandat 2027 -->
@@ -1209,7 +1209,7 @@
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
               </svg>
-              149 formateurs
+              <span data-stat="formateurs_actifs">148</span> formateurs
             </div>
           </div>
 
@@ -1223,21 +1223,21 @@
       <div class="hero__stats-inner container">
 
         <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="13" data-suffix="">
+          <span class="hero__stat-number" data-counter="13" data-suffix="" data-stat-counter="ol_actives">
             0
           </span>
           <span class="hero__stat-label">Organisations Locales</span>
         </div>
 
         <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="316" data-suffix="">
+          <span class="hero__stat-number" data-counter="253" data-suffix="" data-stat-counter="formations_annee">
             0
           </span>
-          <span class="hero__stat-label">Formations en 2026</span>
+          <span class="hero__stat-label">Formations en <span data-stat="annee">2026</span></span>
         </div>
 
         <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="149" data-suffix="">
+          <span class="hero__stat-number" data-counter="148" data-suffix="" data-stat-counter="formateurs_actifs">
             0
           </span>
           <span class="hero__stat-label">Formateurs INF actifs</span>
@@ -1317,8 +1317,8 @@
             </p>
             <p>
               L'INF, sous la direction de Kokou Jean-Pierre AGONGLOVI, en est le
-              premier relais. Avec nos 149 formateurs actifs répartis dans les
-              13 Organisations Locales, nous voulons offrir à chaque membre un
+              premier relais. Avec nos <span data-stat="formateurs_actifs">148</span> formateurs actifs répartis dans les
+              <span data-stat="ol_actives">13</span> Organisations Locales, nous voulons offrir à chaque membre un
               parcours de formation exigeant, accessible et fidèle à ces valeurs.
             </p>
           </div>
@@ -1413,11 +1413,11 @@
               <time class="actu-card__date" datetime="2026-12">Décembre 2026</time>
             </div>
             <h3 class="actu-card__title">
-              316 formations programmées dans les Organisations Locales en 2026
+              253 formations programmées dans les Organisations Locales en 2026
             </h3>
             <p class="actu-card__excerpt">
               De Lomé à Kara, les 13 Organisations Locales et l'INF ont programmé
-              316 formations en 2026 : Connaissance du Mouvement JCI, Procédure
+              253 formations en 2026 : Connaissance du Mouvement JCI, Procédure
               parlementaire, Rédaction administrative, Travail en équipe…
             </p>
             <a href="#" class="actu-card__link" aria-label="Lire l'article sur le bilan des formations 2026">
@@ -1777,6 +1777,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/stats.js"></script>
 <script src="js/ui.js"></script>
 
 </body>

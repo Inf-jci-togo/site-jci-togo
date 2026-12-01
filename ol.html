@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Organisations Locales — JCI TOGO</title>
-  <meta name="description" content="Découvrez les 10 Organisations Locales de la JCI Togo réparties sur tout le territoire national, leurs présidents, projets et formateurs INF.">
+  <meta name="description" content="Découvrez les 13 Organisations Locales de la JCI Togo réparties sur tout le territoire national, leurs présidents, projets et formateurs INF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -352,9 +352,9 @@
       et leur activité de formation. Trouvez l'organisation la plus proche de chez vous.
     </p>
     <div class="ol-kpis" role="list">
-      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:var(--gold-light)"></span><strong>13</strong>&nbsp;OL actives</div>
-      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#4ADE80"></span><strong>316</strong>&nbsp;formations en 2026</div>
-      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#60A5FA"></span><strong>149</strong>&nbsp;formateurs INF</div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:var(--gold-light)"></span><strong data-stat="ol_actives">13</strong>&nbsp;OL actives</div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#4ADE80"></span><strong data-stat="formations_annee">253</strong>&nbsp;formations en <span data-stat="annee">2026</span></div>
+      <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#60A5FA"></span><strong data-stat="formateurs_actifs">148</strong>&nbsp;formateurs INF</div>
       <div class="ol-kpi" role="listitem"><span class="ol-kpi__dot" style="background:#C084FC"></span><strong>4</strong>&nbsp;régions couvertes</div>
     </div>
   </div>
@@ -844,10 +844,10 @@
           </div>
           <div class="scard__body">
             <div class="mini-stats" role="list">
-              <div class="mini-stat" role="listitem"><div class="mini-stat__num">13</div><div class="mini-stat__lbl">OL actives</div></div>
-              <div class="mini-stat" role="listitem"><div class="mini-stat__num">316</div><div class="mini-stat__lbl">Formations 2026</div></div>
-              <div class="mini-stat" role="listitem"><div class="mini-stat__num">149</div><div class="mini-stat__lbl">Formateurs INF</div></div>
-              <div class="mini-stat" role="listitem"><div class="mini-stat__num">32</div><div class="mini-stat__lbl">Formations INF 2026</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num" data-stat="ol_actives">13</div><div class="mini-stat__lbl">OL actives</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num" data-stat="formations_annee">253</div><div class="mini-stat__lbl">Formations <span data-stat="annee">2026</span></div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num" data-stat="formateurs_actifs">148</div><div class="mini-stat__lbl">Formateurs INF</div></div>
+              <div class="mini-stat" role="listitem"><div class="mini-stat__num" data-stat="heures_visees_annee">146</div><div class="mini-stat__lbl">Heures visées <span data-stat="annee">2026</span></div></div>
             </div>
           </div>
         </div>
@@ -973,19 +973,19 @@
               <label class="jf-label" for="joinOL">OL souhaitée <span>*</span></label>
               <select class="jf-select" id="joinOL" required>
                 <option value="">— Sélectionner une OL —</option>
-                <option>JCI Lomé Flamboyant</option>
-                <option>JCI Lomé Prestige</option>
-                <option>JCI Lomé Cocotier</option>
-                <option>JCI Lomé Azur</option>
-                <option>JCI Universitaire Lomé</option>
-                <option>JCI Baguida Impact</option>
-                <option>JCI Agoè-Nyivé Pioneer</option>
-                <option>JCI Sanguéra Excellence</option>
-                <option>JCI Djagble Leader</option>
-                <option>JCI Aného Solidarité</option>
-                <option>JCI Tsévié Palme d&#39;Or</option>
-                <option>JCI Kpalimé Tsitsatsè</option>
-                <option>JCI Kara Elite</option>
+                <option value="1">JCI Lomé Flamboyant</option>
+                <option value="2">JCI Lomé Prestige</option>
+                <option value="3">JCI Lomé Cocotier</option>
+                <option value="4">JCI Lomé Azur</option>
+                <option value="5">JCI Universitaire Lomé</option>
+                <option value="6">JCI Baguida Impact</option>
+                <option value="7">JCI Agoè-Nyivé Pioneer</option>
+                <option value="8">JCI Sanguéra Excellence</option>
+                <option value="9">JCI Djagble Leader</option>
+                <option value="10">JCI Aného Solidarité</option>
+                <option value="11">JCI Tsévié Palme d&#39;Or</option>
+                <option value="12">JCI Kpalimé Tsitsatsè</option>
+                <option value="13">JCI Kara Elite</option>
               </select>
             </div>
           </div>
@@ -1085,11 +1085,24 @@
     jf.addEventListener('submit', function(e) {
       e.preventDefault();
       var btn = document.getElementById('joinSubmitBtn');
-      if(btn) {
-        btn.textContent = '✓ Demande envoyée — L\'OL vous contactera sous 48h';
-        btn.style.background = '#16A34A';
-        btn.disabled = true;
+      var v = function(id){ var el=document.getElementById(id); return el ? el.value.trim() : ''; };
+      var prenom=v('joinPrenom'), nom=v('joinNom'), mail=v('joinEmail'), age=v('joinAge'), ville=v('joinVille'), ol=v('joinOL');
+      var note=document.getElementById('joinFormNote');
+      if(!note){ note=document.createElement('p'); note.id='joinFormNote'; note.setAttribute('role','status'); note.style.cssText='margin:.75rem 0 0;font-size:.85rem;line-height:1.5'; btn.parentNode.insertBefore(note, btn.nextSibling); }
+      var ageN=parseInt(age,10);
+      if(!prenom||!nom||!ville||!ol||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)||!(ageN>=18&&ageN<=40)){
+        note.style.color='#B91C1C'; note.textContent='Merci de remplir tous les champs (âge entre 18 et 40 ans, adresse e-mail valide).'; return;
       }
+      var c=window.JCIAuth&&JCIAuth.client();
+      if(!c){ note.style.color='#B91C1C'; note.textContent='Envoi impossible pour le moment (connexion Internet ?). Écrivez à difjcitogo@gmail.com.'; return; }
+      btn.disabled=true; var lib=btn.innerHTML; btn.textContent='Envoi…';
+      c.from('messages_contact').insert({ type:'ol', ol_id:parseInt(ol,10), nom:(prenom+' '+nom).slice(0,200), email:mail.slice(0,200),
+        message:('Souhaite rejoindre l\'OL. Âge : '+ageN+' ans. Ville : '+ville).slice(0,1000) })
+      .then(function(r){
+        if(r.error){ btn.disabled=false; btn.innerHTML=lib; note.style.color='#B91C1C'; note.textContent='L\'envoi a échoué. Réessayez, ou écrivez à difjcitogo@gmail.com.'; return; }
+        jf.reset(); btn.textContent='✓ Demande envoyée'; btn.style.background='#16A34A';
+        note.style.color='#166534'; note.textContent='Merci ! Votre demande a bien été transmise ; l\'Organisation Locale choisie vous recontactera.';
+      });
     });
   }
 
@@ -1109,12 +1122,13 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/stats.js"></script>
 <script src="js/ui.js"></script>
 <script>
 document.querySelectorAll('.olcard__btn[data-ol-name]').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var sel = document.getElementById('joinOL');
-    if (sel) sel.value = btn.getAttribute('data-ol-name');
+    if (sel) { var nm = btn.getAttribute('data-ol-name'); Array.prototype.forEach.call(sel.options, function (o) { if (o.text === nm) sel.value = o.value; }); }
   });
 });
 </script>
