@@ -2071,7 +2071,7 @@
           return '<option value="' + m.user_id + '"' + (m.est_president ? ' selected' : '') + '>' + esc(m.nom) + (m.nif ? ' — ' + (GRADES[m.grade] || '') + ' ' + m.nif : '') + '</option>';
         }).join('') : '<option value="">Aucun membre de cette OL n\'a encore de compte</option>';
         $('eolPresOk').disabled = !avecCompte.length;
-        $('eolPresNote').textContent = 'Seuls les membres qui ont créé leur compte sur le site peuvent être désignés. La carte publique de l\'OL affiche le nom, et pour un formateur son grade et son NIF.';
+        $('eolPresNote').textContent = 'Seuls les membres qui ont créé leur compte sur le site peuvent être désignés. La personne désignée devient automatiquement coordinateur (niveau 3) de l\'OL ; l\'ancien président redevient formateur ou membre. La carte publique affiche le nom, et pour un formateur son grade et son NIF.';
       } else {
         $('eolPresEdit').hidden = true;
         $('eolPresNote').textContent = 'Le président est désigné par l\'INF (niveaux 4 et 5).';
@@ -2093,7 +2093,7 @@
   $('eolPresOk').addEventListener('click', function () {
     var v = $('eolPresSel').value; if (!v) { $('eolPresMsg').textContent = 'Choisissez un membre.'; return; } designer(v);
   });
-  $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ?')) designer(null); });
+  $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ? Il perdra son accès de coordinateur (niveau 3).')) designer(null); });
   $('eolMbSearch').addEventListener('input', afficherMembres);
   $('eolForm').addEventListener('submit', function (e) {
     e.preventDefault();
