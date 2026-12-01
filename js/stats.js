@@ -42,6 +42,12 @@
         var av = card.querySelector('.olcard__president-avatar');
         if (n) n.textContent = o.president;
         if (av) av.textContent = o.president.trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+        if (n && o.president_nif) {
+          var GR = { alpha: 'Formateur Alpha (Fα)', local: 'Formateur Local Alpha (FLα)', national: 'Formateur National Alpha (FNα)', fij: 'Formateur International Junior (FIJ)', fis: 'Formateur International Sénior (FIS)' };
+          var d = card.querySelector('.olcard__president-grade');
+          if (!d) { d = document.createElement('div'); d.className = 'olcard__president-grade'; d.style.cssText = 'font-size:.72rem;color:var(--gold,#C4922A);font-weight:600;margin-top:.1rem'; n.parentNode.appendChild(d); }
+          d.textContent = (GR[o.president_grade] || 'Formateur') + ' · NIF ' + o.president_nif;
+        }
       }
     });
   }

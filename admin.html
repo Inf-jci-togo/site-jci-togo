@@ -587,6 +587,9 @@
     #sec-espaceol .adm-card__head .adm-btn-grp{display:flex;flex-wrap:nowrap;align-items:center;gap:.5rem}
     #eolPeriode{font:inherit;font-size:.8rem;padding:.45rem .6rem;border:1px solid #D1D5DB;border-radius:6px;width:auto}
     #sec-espaceol h3{font-family:inherit}
+    .eol-pres{font-size:.95rem;color:#0B1F3A}
+    #eolPresMsg{color:var(--adm-danger);font-size:.8rem}
+    #sec-espaceol .adm-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 </style>
 </head>
 <body>
@@ -1092,17 +1095,28 @@
         </label>
       </div>
 
-      <!-- Fiche de l'OL -->
+      <!-- Président et membres de l'OL -->
       <div class="adm-card">
-        <div class="adm-card__head"><span class="adm-card__title">Fiche de l'OL <span id="eolNom" style="color:var(--text-soft);font-weight:500"></span></span></div>
-        <form id="eolFiche" class="adm-card__body--pad pub-form" novalidate>
-          <div class="pub-grid">
-            <label>Président(e) 2027<input id="eolPres" maxlength="120" placeholder="Nom et prénom"></label>
-            <label>NIF du président (s'il est formateur)<input id="eolPresNif" maxlength="12" inputmode="numeric"></label>
-            <label>Localisation<input id="eolLoc" maxlength="120" placeholder="Ville, quartier"></label>
+        <div class="adm-card__head"><span class="adm-card__title">Président(e) de l'OL <span id="eolNom" style="color:var(--text-soft);font-weight:500"></span></span></div>
+        <div class="adm-card__body--pad">
+          <div id="eolPresActuel" class="eol-pres">—</div>
+          <div id="eolPresEdit" class="eol-propose" hidden style="margin-top:1rem">
+            <label>Désigner parmi les membres ayant un compte<select id="eolPresSel"></select></label>
+            <button class="adm-btn adm-btn--primary" type="button" id="eolPresOk">Désigner</button>
+            <button class="adm-btn adm-btn--ghost" type="button" id="eolPresRetirer">Retirer le président</button>
+            <span id="eolPresMsg" role="status"></span>
           </div>
-          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit">Enregistrer la fiche</button><span id="eolFicheMsg" role="status"></span></div>
-        </form>
+          <p id="eolPresNote" style="font-size:.75rem;color:var(--text-soft);margin:.75rem 0 0"></p>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Membres de l'OL <span id="eolMbCount" style="color:var(--text-soft);font-weight:500"></span></span>
+          <input id="eolMbSearch" type="search" placeholder="Rechercher…" aria-label="Rechercher un membre" style="font:inherit;font-size:.8rem;padding:.45rem .6rem;border:1px solid #D1D5DB;border-radius:6px"></div>
+        <div class="adm-table-wrap" style="max-height:420px;overflow:auto"><table class="adm-table" aria-label="Membres de l'OL">
+          <thead><tr><th scope="col">Nom</th><th scope="col">NIF</th><th scope="col">Grade</th><th scope="col">Compte sur le site</th></tr></thead>
+          <tbody id="eolMbBody"><tr><td colspan="4">Chargement…</td></tr></tbody>
+        </table></div>
       </div>
 
       <!-- Formations de l'OL -->
@@ -1937,8 +1951,8 @@
   function chargerOL() {
     var o = OLS.filter(function (x) { return x.id === olId(); })[0] || {};
     $('eolNom').textContent = '— ' + (o.nom || '');
-    $('eolPres').value = o.president_nom || ''; $('eolPresNif').value = o.president_nif || ''; $('eolLoc').value = o.localisation || '';
-    $('eolFicheMsg').textContent = ''; $('eolForm').hidden = true; $('eolPanneau').hidden = true;
+    $('eolPresMsg').textContent = ''; $('eolForm').hidden = true; $('eolPanneau').hidden = true;
+    chargerMembres();
     chargerFormations();
   }
   function chargerFormations() {
@@ -2026,18 +2040,61 @@
   $('efAnnuler').addEventListener('click', function () { $('eolForm').hidden = true; });
   $('eolPanFermer').addEventListener('click', function () { $('eolPanneau').hidden = true; });
 
-  $('eolFiche').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var nif = $('eolPresNif').value.trim();
-    if (nif && !/^\d{7}$/.test(nif)) { $('eolFicheMsg').textContent = 'Le NIF comporte 7 chiffres.'; return; }
-    c().rpc('modifier_ol', { p_ol: olId(), p_president_nom: $('eolPres').value, p_president_nif: nif, p_localisation: $('eolLoc').value }).then(function (r) {
-      if (r.error) { $('eolFicheMsg').textContent = erreur(r); return; }
-      var o = OLS.filter(function (x) { return x.id === olId(); })[0];
-      if (o) { o.president_nom = $('eolPres').value.trim() || null; o.president_nif = nif || null; o.localisation = $('eolLoc').value.trim() || null; }
-      $('eolFicheMsg').style.color = 'var(--adm-success)'; $('eolFicheMsg').textContent = '✓ Fiche enregistrée';
-      setTimeout(function () { $('eolFicheMsg').textContent = ''; $('eolFicheMsg').style.color = ''; }, 3000);
+  var MEMBRES = [];
+  var NIVX = { 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'DINF' };
+  function presHtml(m) {
+    if (!m) return '<span style="color:var(--text-soft)">Aucun président désigné — la carte publique affiche « À compléter ».</span>';
+    return '<strong>' + esc(m.nom) + '</strong>' + (m.nif ? ' · ' + (GRADES[m.grade] || 'Formateur') + ' · NIF ' + esc(m.nif) : ' · membre');
+  }
+  function afficherMembres() {
+    var q = ($('eolMbSearch').value || '').toLowerCase();
+    var l = MEMBRES.filter(function (m) { return !q || (m.nom || '').toLowerCase().indexOf(q) >= 0 || (m.nif || '').indexOf(q) >= 0; });
+    $('eolMbCount').textContent = '(' + MEMBRES.length + ' — ' + MEMBRES.filter(function (m) { return m.a_compte; }).length + ' avec compte)';
+    $('eolMbBody').innerHTML = l.length ? l.map(function (m) {
+      return '<tr><td>' + esc(m.nom) + (m.est_president ? ' <span class="pill pill--gold" style="background:#FBF3E4;color:#8A6418">Président(e)</span>' : '') + '</td>' +
+        '<td>' + esc(m.nif || '—') + '</td><td>' + (GRADES[m.grade] || (m.nif ? '—' : 'Membre')) + '</td>' +
+        '<td>' + (m.a_compte ? '<span class="pill pill--green">Oui</span> <span style="font-size:.72rem;color:var(--text-soft)">' + (NIVX[m.niveau] || '') + '</span>' : '<span style="color:var(--text-soft);font-size:.8rem">Pas encore</span>') + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="color:var(--text-soft)">Aucun membre.</td></tr>';
+  }
+  function chargerMembres() {
+    $('eolMbBody').innerHTML = '<tr><td colspan="4">Chargement…</td></tr>'; $('eolPresActuel').textContent = '…';
+    c().rpc('membres_ol', { p_ol: olId() }).then(function (r) {
+      if (r.error) { $('eolMbBody').innerHTML = '<tr><td colspan="4">' + esc(erreur(r)) + '</td></tr>'; return; }
+      MEMBRES = r.data || [];
+      var pres = MEMBRES.filter(function (m) { return m.est_president; })[0];
+      if (!pres) { var o = OLS.filter(function (x) { return x.id === olId(); })[0]; if (o && o.president_nom) pres = { nom: o.president_nom, nif: o.president_nif }; }
+      $('eolPresActuel').innerHTML = presHtml(pres);
+      var avecCompte = MEMBRES.filter(function (m) { return m.a_compte; });
+      if (S.role >= 4) {
+        $('eolPresEdit').hidden = false;
+        $('eolPresSel').innerHTML = avecCompte.length ? '<option value="">— Choisir un membre —</option>' + avecCompte.map(function (m) {
+          return '<option value="' + m.user_id + '"' + (m.est_president ? ' selected' : '') + '>' + esc(m.nom) + (m.nif ? ' — ' + (GRADES[m.grade] || '') + ' ' + m.nif : '') + '</option>';
+        }).join('') : '<option value="">Aucun membre de cette OL n\'a encore de compte</option>';
+        $('eolPresOk').disabled = !avecCompte.length;
+        $('eolPresNote').textContent = 'Seuls les membres qui ont créé leur compte sur le site peuvent être désignés. La carte publique de l\'OL affiche le nom, et pour un formateur son grade et son NIF.';
+      } else {
+        $('eolPresEdit').hidden = true;
+        $('eolPresNote').textContent = 'Le président est désigné par l\'INF (niveaux 4 et 5).';
+      }
+      afficherMembres();
     });
+  }
+  function designer(uid) {
+    $('eolPresMsg').style.color = ''; $('eolPresMsg').textContent = '';
+    c().rpc('designer_president', { p_ol: olId(), p_user: uid }).then(function (r) {
+      if (r.error) { $('eolPresMsg').textContent = erreur(r); return; }
+      var o = OLS.filter(function (x) { return x.id === olId(); })[0];
+      var m = MEMBRES.filter(function (x) { return x.user_id === uid; })[0];
+      if (o) { o.president_nom = m ? m.nom : null; o.president_nif = m ? m.nif : null; }
+      chargerMembres();
+      setTimeout(function () { $('eolPresMsg').style.color = 'var(--adm-success)'; $('eolPresMsg').textContent = uid ? '✓ Président désigné' : '✓ Président retiré'; }, 300);
+    });
+  }
+  $('eolPresOk').addEventListener('click', function () {
+    var v = $('eolPresSel').value; if (!v) { $('eolPresMsg').textContent = 'Choisissez un membre.'; return; } designer(v);
   });
+  $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ?')) designer(null); });
+  $('eolMbSearch').addEventListener('input', afficherMembres);
   $('eolForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var row = { titre: $('efTitre').value.trim(), type: $('efType').value, code: $('efCode').value.trim() || null, date_prevue: $('efDate').value || null,
@@ -2078,7 +2135,7 @@
       showSection('espaceol');
     }
     Promise.all([
-      c().from('organisations_locales').select('id, nom, president_nom, president_nif, localisation, est_inf').order('nom'),
+      c().from('organisations_locales').select('id, nom, president_nom, president_nif, est_inf').order('nom'),
       c().from('formateurs').select('nif, nom_complet, grade, actif').order('nom_complet')
     ]).then(function (rr) {
       OLS = rr[0].data || [];
