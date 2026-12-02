@@ -590,6 +590,16 @@
     .eol-pres{font-size:.95rem;color:#0B1F3A}
     #eolPresMsg{color:var(--adm-danger);font-size:.8rem}
     #sec-espaceol .adm-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .fm-overlay{position:fixed;inset:0;background:rgba(11,31,58,.55);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:4vh 1rem;overflow:auto}
+    .fm-overlay[hidden]{display:none!important}
+    .fm-box{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:1.5rem 1.75rem;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .fm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    .fm-head h2{margin:0;font-size:1.3rem;color:#0B1F3A}
+    .fm-close{border:0;background:none;font-size:1.6rem;line-height:1;cursor:pointer;color:#6B7280}
+    .fm-info{margin:1rem 0 0;padding:.75rem 1rem;background:#FAF7F2;border-radius:8px;font-size:.8rem;color:#374151;line-height:1.6}
+    .fm-actions{display:flex;gap:.6rem;align-items:center;margin-top:1.25rem;flex-wrap:wrap}
+    #fmMsg{font-size:.8rem;color:var(--adm-danger)}
+    .fm-actions .adm-btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1498,15 +1508,17 @@
           '<td>' + heures + '</td>' +
           '<td>' + (f.actif ? '<span class="pill pill--green">Actif</span>' : '<span class="pill pill--red">Inactif</span>') +
             (f.cotisation_a_jour ? '<span class="pill pill--green" style="margin-left:.25rem">TG à jour</span>' : '<span class="pill pill--yellow" style="margin-left:.25rem">TG non à jour</span>') + '</td>' +
-          '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--ghost" type="button" disabled title="Fiche détaillée : bientôt">Profil</button></div></td></tr>';
+          '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--ghost" type="button" data-fiche="' + esc(f.nif) + '"' + (ROLE5 ? '' : ' disabled title="Réservé à la Direction de l\'INF"') + '>Modifier</button></div></td></tr>';
       }).join('') || '<tr><td colspan="6" style="padding:1.25rem">Aucun formateur.</td></tr>';
       var n = document.getElementById('usersCount'); if (n) n.textContent = rows.length;
       var s = document.getElementById('userSearch'); if (s) s.dispatchEvent(new Event('input'));
     });
   }
+  var ROLE5 = false;
+  window.__rechargerFormateurs = function () { charger(); };
   document.addEventListener('jci:auth', function (e) {
     if (loaded || !e.detail || e.detail.role < 4) return;
-    loaded = true; charger();
+    loaded = true; ROLE5 = e.detail.role >= 5; charger();
   });
 })();
 </script>
@@ -1604,7 +1616,8 @@
         '<td><select class="adm-select" data-f="commission"' + (x.formateur_nif ? '' : ' disabled title="Compte non relié à une fiche formateur"') + '>' +
           '<option value="">—</option><option value="membre"' + (x.commission === 'membre' ? ' selected' : '') + '>Membre</option><option value="president"' + (x.commission === 'president' ? ' selected' : '') + '>Président</option></select></td>' +
         '<td><label style="font-size:.78rem;white-space:nowrap"><input type="checkbox" data-f="suspendu"' + (x.suspendu ? ' checked' : '') + (moi ? ' disabled' : '') + '> Suspendu</label></td>' +
-        '<td><button class="adm-btn adm-btn--primary" type="button" data-save-compte style="padding:.3rem .7rem">Enregistrer</button></td></tr>';
+        '<td><div class="adm-btn-grp" style="flex-wrap:nowrap"><button class="adm-btn adm-btn--primary" type="button" data-save-compte style="padding:.3rem .7rem">Enregistrer</button>' +
+          (moi ? '' : '<button class="adm-btn adm-btn--danger" type="button" data-del-compte style="padding:.3rem .7rem" title="Supprimer définitivement ce compte">Supprimer</button>') + '</div></td></tr>';
     }).join('');
   }
   function chargerComptes() {
@@ -1755,8 +1768,14 @@
 
   /* ── Actions ─────────────────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-save-compte],[data-pos],[data-dossier],[data-visa]');
+    var t = e.target.closest && e.target.closest('[data-save-compte],[data-del-compte],[data-pos],[data-dossier],[data-visa]');
     if (!t) return;
+    if (t.hasAttribute('data-del-compte')) {
+      var trd = t.closest('tr'), uid = trd.getAttribute('data-user');
+      var cpt = comptes.filter(function (x) { return x.user_id === uid; })[0] || {};
+      ADM.supprimerCompte(uid, (cpt.nom_complet || '') + ' (' + (cpt.email || '') + ')');
+      return;
+    }
     if (t.hasAttribute('data-save-compte')) {
       var tr = t.closest('tr'), g = function (f) { return tr.querySelector('[data-f="' + f + '"]'); };
       var niv = +g('niveau').value, ol = g('ol').value ? +g('ol').value : null;
@@ -1812,6 +1831,15 @@
     return c().from('formateurs').select('nif, nom_complet').then(function (r) { (r.data || []).forEach(function (f) { NOMS[f.nif] = f.nom_complet; }); });
   }
   window.ADM = {
+    rechargerComptes: function () { chargerComptes(); },
+    supprimerCompte: function (uid, libelle, apres) {
+      if (!confirm('Supprimer définitivement le compte de ' + libelle + ' ?\n\nLa personne ne pourra plus se connecter. Sa fiche formateur, ses rapports et son historique sont conservés ; elle pourra se réinscrire plus tard.\n\nCette action est irréversible.')) return;
+      c().rpc('supprimer_compte', { p_user: uid }).then(function (r) {
+        if (r.error) { alert(r.error.message); return; }
+        chargerComptes(); if (window.__rechargerFormateurs) window.__rechargerFormateurs();
+        if (apres) apres();
+      });
+    },
     toutRecharger: function () {
       Promise.all([c().from('organisations_locales').select('id, nom').then(function (r) { OLS = {}; (r.data || []).forEach(function (o) { OLS[o.id] = o.nom; }); }), chargerNoms()]).then(function () {
         dashboard(); chargerMessages();
@@ -2153,6 +2181,106 @@
       if (S.olId && liste.some(function (o) { return o.id === S.olId; })) $('eolOl').value = S.olId;
       chargerOL();
     });
+  });
+})();
+</script>
+<!-- ════ FENÊTRE : FICHE FORMATEUR (DINF) ═══════════════ -->
+<div id="ficheModal" class="fm-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="fmTitre">
+  <div class="fm-box">
+    <div class="fm-head"><h2 id="fmTitre">Fiche formateur</h2><button type="button" class="fm-close" data-fm-fermer aria-label="Fermer">×</button></div>
+    <form id="fmForm" novalidate>
+      <div class="pub-grid" style="grid-template-columns:repeat(2,1fr)">
+        <label>NIF<input id="fmNif" disabled></label>
+        <label>Nom et prénoms *<input id="fmNom" maxlength="120"></label>
+        <label>Organisation locale<select id="fmOl"></select></label>
+        <label>Grade *<select id="fmGrade"><option value="alpha">Formateur Alpha (Fα)</option><option value="local">Formateur Local Alpha (FLα)</option><option value="national">Formateur National Alpha (FNα)</option><option value="fij">Formateur International Junior (FIJ)</option><option value="fis">Formateur International Sénior (FIS)</option></select></label>
+        <label>Grade obtenu le<input id="fmDepuis" type="date"></label>
+        <label>N° de certification<input id="fmCert" maxlength="40"></label>
+        <label class="pub-full">E-mail (sert seulement à relier son compte, jamais affiché)<input id="fmEmail" type="email" maxlength="150"></label>
+        <label class="pub-check"><input id="fmActif" type="checkbox"> Actif</label>
+        <label class="pub-check"><input id="fmTg" type="checkbox"> Cotisation (TG) à jour</label>
+      </div>
+      <div id="fmInfo" class="fm-info"></div>
+      <div class="fm-actions">
+        <button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button>
+        <button class="adm-btn adm-btn--ghost" type="button" data-fm-fermer>Annuler</button>
+        <span id="fmMsg" role="status"></span>
+        <span style="flex:1"></span>
+        <button class="adm-btn adm-btn--danger" type="button" id="fmSupprCompte" hidden>Supprimer son compte</button>
+        <button class="adm-btn adm-btn--danger" type="button" id="fmSupprFiche" hidden>Supprimer la fiche</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+/* ── Fiche formateur : modification et suppression (DINF) ───── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var F = null, OLS = null;
+  function c() { return JCIAuth.client(); }
+  function dfr(d) { return new Date(d).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }); }
+  function fermer() { $('ficheModal').hidden = true; document.body.style.overflow = ''; }
+  function ouvrir(nif) {
+    $('fmMsg').textContent = ''; $('fmInfo').textContent = 'Chargement…';
+    $('ficheModal').hidden = false; document.body.style.overflow = 'hidden';
+    var pOls = OLS ? Promise.resolve() : c().from('organisations_locales').select('id, nom').order('nom').then(function (r) {
+      OLS = r.data || [];
+      $('fmOl').innerHTML = '<option value="">—</option>' + OLS.map(function (o) { return '<option value="' + o.id + '">' + o.nom + '</option>'; }).join('');
+    });
+    Promise.all([pOls, c().rpc('fiche_formateur', { p_nif: nif })]).then(function (rr) {
+      var r = rr[1];
+      if (r.error) { $('fmInfo').textContent = 'Erreur : ' + r.error.message; return; }
+      F = r.data;
+      $('fmTitre').textContent = F.nom_complet;
+      $('fmNif').value = F.nif; $('fmNom').value = F.nom_complet || ''; $('fmOl').value = F.ol_id || '';
+      if (F.ol_id && $('fmOl').value !== String(F.ol_id)) { $('fmOl').insertAdjacentHTML('beforeend', '<option value="' + F.ol_id + '">OL n° ' + F.ol_id + '</option>'); $('fmOl').value = F.ol_id; }
+      $('fmGrade').value = F.grade || 'alpha'; $('fmDepuis').value = F.grade_depuis || ''; $('fmCert').value = F.numero_certification || '';
+      $('fmEmail').value = F.email || ''; $('fmActif').checked = !!F.actif; $('fmTg').checked = !!F.cotisation_a_jour;
+      var hist = (+F.rapports) + (+F.positionnements) + (+F.dossiers);
+      var lignes = [];
+      lignes.push(F.compte ? 'Compte sur le site : <strong>' + F.compte.nom + '</strong> (niveau ' + F.compte.niveau + ')' : 'Pas encore de compte sur le site.');
+      lignes.push('Historique : ' + F.rapports + ' rapport(s), ' + F.positionnements + ' positionnement(s), ' + F.dossiers + ' dossier(s) de certification.');
+      if (F.derniere_modif) lignes.push('Dernière modification le ' + dfr(F.derniere_modif.quand) + ' par ' + F.derniere_modif.par + '.');
+      $('fmInfo').innerHTML = lignes.join('<br>');
+      $('fmSupprCompte').hidden = !F.compte;
+      $('fmSupprFiche').hidden = false;
+      $('fmSupprFiche').disabled = hist > 0 || !!F.compte;
+      $('fmSupprFiche').title = hist > 0 ? 'Fiche avec historique : passez-la plutôt en « Inactif »' : F.compte ? 'Supprimez d\'abord le compte relié' : 'Supprimer définitivement cette fiche';
+      $('fmNom').focus();
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-fiche],[data-fm-fermer]'); if (!t) return;
+    if (t.hasAttribute('data-fm-fermer')) fermer(); else ouvrir(t.getAttribute('data-fiche'));
+  });
+  $('ficheModal').addEventListener('click', function (e) { if (e.target === this) fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ficheModal').hidden) fermer(); });
+  $('fmForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nom = $('fmNom').value.trim(), mail = $('fmEmail').value.trim();
+    if (nom.length < 3) { $('fmMsg').textContent = 'Le nom est obligatoire.'; return; }
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { $('fmMsg').textContent = 'E-mail invalide.'; return; }
+    if ($('fmGrade').value !== F.grade && !confirm('Vous changez le grade de ce formateur hors procédure de certification. Confirmer ?')) return;
+    $('fmMsg').style.color = ''; $('fmMsg').textContent = 'Enregistrement…';
+    c().rpc('modifier_formateur', { p_nif: F.nif, p_nom: nom, p_ol_id: $('fmOl').value ? +$('fmOl').value : null, p_grade: $('fmGrade').value,
+      p_grade_depuis: $('fmDepuis').value || null, p_numero_certification: $('fmCert').value, p_actif: $('fmActif').checked, p_cotisation: $('fmTg').checked, p_email: mail }).then(function (r) {
+      if (r.error) { $('fmMsg').textContent = r.error.message; return; }
+      $('fmMsg').style.color = 'var(--adm-success)'; $('fmMsg').textContent = '✓ Fiche enregistrée';
+      if (window.__rechargerFormateurs) window.__rechargerFormateurs();
+      setTimeout(fermer, 900);
+    });
+  });
+  $('fmSupprFiche').addEventListener('click', function () {
+    if (!confirm('Supprimer définitivement la fiche de ' + F.nom_complet + ' (NIF ' + F.nif + ') ?\n\nCette action est irréversible.')) return;
+    c().rpc('supprimer_formateur', { p_nif: F.nif }).then(function (r) {
+      if (r.error) { $('fmMsg').textContent = r.error.message; return; }
+      fermer(); if (window.__rechargerFormateurs) window.__rechargerFormateurs();
+    });
+  });
+  $('fmSupprCompte').addEventListener('click', function () {
+    if (!F.compte || !window.ADM) return;
+    ADM.supprimerCompte(F.compte.user_id, F.compte.nom, function () { ouvrir(F.nif); });
   });
 })();
 </script>
