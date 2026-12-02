@@ -195,7 +195,7 @@
   function frError(err) {
     var m = (err && (err.message || err.error_description || err)) + '';
     if (/invalid login credentials/i.test(m)) return 'Adresse e-mail ou mot de passe incorrect.';
-    if (/email not confirmed/i.test(m)) return 'Adresse e-mail non confirmée : cliquez sur le lien reçu par e-mail.';
+    if (/email not confirmed/i.test(m)) return 'Adresse e-mail non confirmée : cliquez sur le lien reçu par e-mail, ou sur « Pas reçu l\'e-mail de confirmation ? » pour en recevoir un nouveau.';
     if (/already registered|already been registered|user already exists/i.test(m)) return 'Un compte existe déjà avec cette adresse. Connectez-vous ou réinitialisez le mot de passe.';
     if (/password should be at least|weak password/i.test(m)) return 'Mot de passe trop faible : au moins 8 caractères, avec lettres et chiffres.';
     if (/error sending|sending (confirmation|recovery|magic)/i.test(m)) return 'L\'e-mail n\'a pas pu être envoyé pour le moment. Réessayez un peu plus tard ; si le problème continue, écrivez à difjcitogo@gmail.com.';
@@ -319,6 +319,16 @@
         }
         return { ok: true, needsConfirmation: true };
       }).catch(function (e) { return { ok: false, error: frError(e) }; });
+    },
+
+    /** Renvoie l'e-mail de confirmation d'inscription. */
+    resendConfirmation: function (email) {
+      var client = sb();
+      if (!client) return Promise.resolve({ ok: false, error: 'Service indisponible.' });
+      var redirect = /^https?:/.test(location.protocol) ? location.href.split('#')[0].split('?')[0] : undefined;
+      return client.auth.resend({ type: 'signup', email: (email || '').trim().toLowerCase(), options: { emailRedirectTo: redirect } })
+        .then(function (r) { return r.error ? { ok: false, error: frError(r.error) } : { ok: true }; })
+        .catch(function (e) { return { ok: false, error: frError(e) }; });
     },
 
     /** Envoie le lien de réinitialisation du mot de passe. */

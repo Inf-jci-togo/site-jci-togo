@@ -237,7 +237,8 @@
             <input class="lf-input" id="loginPassword" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required aria-required="true">
             <button class="lf-toggle-pw" type="button" data-toggle-pw="loginPassword" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
-          <div class="lf-forgot"><button type="button" class="lf-link-btn" id="forgotBtn" style="font-weight:500;color:var(--text-soft);text-decoration:none;font-size:.76rem">Mot de passe oublié ?</button></div>
+          <div class="lf-forgot"><button type="button" class="lf-link-btn" id="forgotBtn" style="font-weight:500;color:var(--text-soft);text-decoration:none;font-size:.76rem">Mot de passe oublié ?</button>
+            <span style="color:var(--text-soft);font-size:.76rem" aria-hidden="true"> · </span><button type="button" class="lf-link-btn" id="resendBtn" style="font-weight:500;color:var(--text-soft);text-decoration:none;font-size:.76rem">Pas reçu l'e-mail de confirmation ?</button></div>
         </div>
 
         <button class="lf-submit" type="submit" id="loginBtn">
@@ -435,6 +436,19 @@
       });
     });
 
+    /* ── Renvoyer l'e-mail de confirmation ─────────────────── */
+    function renvoyer(email, prefix) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        show(prefix, 'err', 'Saisissez d\'abord votre adresse e-mail ci-dessus, puis cliquez à nouveau sur « Pas reçu l\'e-mail de confirmation ? ».');
+        return;
+      }
+      auth.resendConfirmation(email).then(function (r) {
+        if (!r.ok) { show(prefix, 'err', /seconds|rate|security purposes/i.test(r.error) ? 'Merci de patienter une minute avant de redemander un e-mail.' : r.error); return; }
+        show(prefix, 'ok', 'Si un compte non confirmé existe pour ' + email + ', un nouvel e-mail de confirmation vient d\'être envoyé. Regardez aussi dans « Spam » et « Promotions ». Toujours rien après 10 minutes ? Écrivez à difjcitogo@gmail.com.');
+      });
+    }
+    $('resendBtn').addEventListener('click', function () { renvoyer($('loginEmail').value.trim(), 'login'); });
+
     /* ── Inscription ──────────────────────────────────────── */
     $('suIsTrainer').addEventListener('change', function () {
       $('suNifGroup').hidden = !this.checked;
@@ -463,7 +477,7 @@
         if (r.needsConfirmation) {
           $('signupForm').reset(); $('suNifGroup').hidden = true;
           show('signup', 'ok', 'Compte créé. Un e-mail de confirmation a été envoyé à ' + email +
-            '. Cliquez sur le lien qu\'il contient, puis connectez-vous.' +
+            '. Cliquez sur le lien qu\'il contient, puis connectez-vous. Pas reçu ? Regardez dans « Spam » et « Promotions », puis utilisez « Pas reçu l\'e-mail de confirmation ? » sous le formulaire de connexion.' +
             (trainer ? ' Votre fiche formateur sera reliée automatiquement si cette adresse est celle enregistrée à l\'INF ; sinon la Direction de l\'INF validera votre demande.' : ''));
           return;
         }
