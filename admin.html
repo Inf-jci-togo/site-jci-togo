@@ -1105,6 +1105,17 @@
         </label>
       </div>
 
+      <!-- Demandes d'adhésion (président de l'OL niveau 3, DINF niveau 5) -->
+      <div class="adm-card" id="eolAdhCard" hidden>
+        <div class="adm-card__head"><span class="adm-card__title">Demandes d'adhésion <span id="eolAdhCount" class="adm-nav__badge" style="position:static;margin-left:.4rem"></span></span>
+          <span id="eolAdhTotal" style="font-size:.75rem;color:var(--text-soft)"></span></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Demandes d'adhésion">
+          <thead><tr><th scope="col">Demandeur</th><th scope="col">OL</th><th scope="col">Message</th><th scope="col">Reçue le</th><th scope="col">Décision</th></tr></thead>
+          <tbody id="eolAdhBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+        <p style="margin:0;padding:.6rem 1.25rem;font-size:.75rem;color:var(--text-soft)">Valider fait passer le compte de visiteur à <strong>membre</strong> de l'OL. Le DINF peut ensuite le relier à une fiche formateur.</p>
+      </div>
+
       <!-- Président et membres de l'OL -->
       <div class="adm-card">
         <div class="adm-card__head"><span class="adm-card__title">Président(e) de l'OL <span id="eolNom" style="color:var(--text-soft);font-weight:500"></span></span></div>
@@ -1533,8 +1544,8 @@
   var MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var today = new Date().toISOString().slice(0, 10);
   var S = null, OLS = {}, NOMS = {}, charge = false;
-  var NIVEAUX = { 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'Admin national' };
-  var FONCTIONS = [['membre', 'Membre'], ['formateur', 'Formateur'], ['president_ol', 'Président(e) d\'OL'], ['responsable_cercle', 'Responsable de cercle'],
+  var NIVEAUX = { 0: 'Visiteur', 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'Admin national' };
+  var FONCTIONS = [['visiteur', 'Visiteur'], ['membre', 'Membre'], ['formateur', 'Formateur'], ['president_ol', 'Président(e) d\'OL'], ['responsable_cercle', 'Responsable de cercle'],
     ['commission', 'Commission de certification'], ['admin_contenu', 'Administrateur de contenu'], ['sg_inf', 'SG de l\'INF'], ['admin_inf', 'Direction de l\'INF']];
   var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
   var STATUTS = { programmee: 'Programmée', positionnement: 'Positionnement ouvert', validee_inf: 'Validée par l\'INF', confirmee: 'Confirmée', realisee: 'Réalisée', annulee: 'Annulée' };
@@ -1609,7 +1620,7 @@
         '<td><strong>' + esc(x.nom_complet || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(x.email) + (x.formateur_nif ? ' · NIF ' + esc(x.formateur_nif) : '') +
           (x.confirme ? '' : ' · <span style="color:#B45309">e-mail non confirmé</span>') + '<br>Dernière connexion : ' + (x.derniere_connexion ? dfr(x.derniere_connexion) : 'jamais') + '</span></td>' +
         '<td><select class="adm-select" data-f="niveau"' + (moi ? ' disabled title="Vous ne pouvez pas modifier votre propre niveau"' : '') + '>' +
-          [1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (x.niveau === n ? ' selected' : '') + '>' + n + ' · ' + NIVEAUX[n] + '</option>'; }).join('') + '</select></td>' +
+          [0, 1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (x.niveau === n ? ' selected' : '') + '>' + n + ' · ' + NIVEAUX[n] + '</option>'; }).join('') + '</select></td>' +
         '<td><select class="adm-select" data-f="fonction">' + FONCTIONS.map(function (f) { return '<option value="' + f[0] + '"' + (x.fonction === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') +
           (x.fonction && !FONCTIONS.some(function (f) { return f[0] === x.fonction; }) ? '<option value="' + esc(x.fonction) + '" selected>' + esc(x.fonction) + '</option>' : '') + '</select></td>' +
         '<td>' + selectOL(x.ol_id) + '</td>' +
@@ -2062,7 +2073,48 @@
       });
     }
   });
+
+  /* ── Demandes d'adhésion ── */
+  var ADH = [];
+  function peutValider() { return S && (S.role >= 5 || S.role === 3); }
+  function chargerAdhesions() {
+    if (!peutValider()) { $('eolAdhCard').hidden = true; return; }
+    $('eolAdhCard').hidden = false;
+    c().rpc('liste_adhesions', { p_ol: null }).then(function (r) {
+      if (r.error) { $('eolAdhBody').innerHTML = '<tr><td colspan="5">' + esc(erreur(r)) + '</td></tr>'; return; }
+      ADH = r.data || [];
+      var nav = document.querySelector('.adm-nav__item[data-sec="espaceol"]');
+      var b = nav && nav.querySelector('.adm-nav__badge');
+      if (nav && !b) { b = document.createElement('span'); b.className = 'adm-nav__badge'; nav.appendChild(b); }
+      if (b) { b.textContent = ADH.length; b.hidden = !ADH.length; }
+      afficherAdhesions();
+    });
+  }
+  function afficherAdhesions() {
+    var ol = olId(), l = ADH.filter(function (d) { return S.role === 3 || d.ol_id === ol; });
+    $('eolAdhCount').textContent = l.length; $('eolAdhCount').hidden = !l.length;
+    var autres = ADH.length - l.length;
+    $('eolAdhTotal').textContent = S.role >= 5 && autres > 0 ? autres + ' autre(s) demande(s) dans d\'autres OL : ' + Array.from(new Set(ADH.filter(function (d) { return d.ol_id !== ol; }).map(function (d) { return d.ol; }))).join(', ') : '';
+    $('eolAdhBody').innerHTML = l.length ? l.map(function (d) {
+      return '<tr><td><strong>' + esc(d.nom) + '</strong></td><td>JCI ' + esc(d.ol) + '</td><td style="font-size:.8rem;max-width:280px">' + esc(d.message || '—') + '</td>' +
+        '<td style="white-space:nowrap">' + new Date(d.created_at).toLocaleDateString('fr-FR') + '</td>' +
+        '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-adh="' + d.id + '" data-ok="1">Valider</button>' +
+        '<button class="adm-btn adm-btn--danger" type="button" data-adh="' + d.id + '" data-ok="0">Refuser</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune demande en attente pour cette OL.</td></tr>';
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-adh]'); if (!t) return;
+    var ok = t.getAttribute('data-ok') === '1', motif = null;
+    if (ok) { if (!confirm('Valider cette adhésion ? Le compte deviendra membre de l\'OL.')) return; }
+    else { motif = prompt('Motif du refus (facultatif, visible par le demandeur) :', ''); if (motif === null) return; }
+    t.disabled = true;
+    c().rpc('traiter_adhesion', { p_id: +t.getAttribute('data-adh'), p_accepte: ok, p_motif: motif }).then(function (r) {
+      if (r.error) { alert(erreur(r)); t.disabled = false; return; }
+      chargerAdhesions(); chargerMembres();
+    });
+  });
   $('eolOl').addEventListener('change', chargerOL);
+  $('eolOl').addEventListener('change', function () { if (ADH.length) afficherAdhesions(); });
   $('eolPeriode').addEventListener('change', chargerFormations);
   $('eolNouvelle').addEventListener('click', function () { ouvrirForm(); });
   $('efAnnuler').addEventListener('click', function () { $('eolForm').hidden = true; });
@@ -2179,7 +2231,7 @@
       $('eolOl').innerHTML = liste.map(function (o) { return '<option value="' + o.id + '">' + esc(o.nom) + '</option>'; }).join('');
       $('eolOl').disabled = S.role < 4;
       if (S.olId && liste.some(function (o) { return o.id === S.olId; })) $('eolOl').value = S.olId;
-      chargerOL();
+      chargerOL(); chargerAdhesions();
     });
   });
 })();

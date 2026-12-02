@@ -139,7 +139,7 @@
 
     /* Pages nécessitant une authentification minimale */
     PROTECTED_PAGES: {
-      'profil.html'       : ROLES.MEMBRE,
+      'profil.html'       : ROLES.VISITEUR,
       'certification.html': ROLES.FORMATEUR,
       'admin.html'        : ROLES.COORDINATEUR
     }
@@ -213,7 +213,7 @@
       .eq('user_id', user.id).maybeSingle()
       .then(function (r) {
         if (r.error) throw r.error;
-        var p = r.data || { nom_complet: '', niveau: 1, fonction: 'membre', ol_id: null, formateur_nif: null, suspendu: false };
+        var p = r.data || { nom_complet: '', niveau: 0, fonction: 'visiteur', ol_id: null, formateur_nif: null, suspendu: false };
         var jobs = [
           p.ol_id ? client.from('organisations_locales').select('nom').eq('id', p.ol_id).maybeSingle() : Promise.resolve({ data: null }),
           p.formateur_nif ? client.from('formateurs').select('nom_complet, grade, grade_depuis').eq('nif', p.formateur_nif).maybeSingle() : Promise.resolve({ data: null }),
@@ -664,7 +664,7 @@
         'nom'       : session.nom,
         'nomComplet': (session.prenom + ' ' + session.nom).trim(),
         'email'     : session.email,
-        'grade'     : gradeInfo ? gradeInfo.label : (session.nif ? 'Grade à préciser' : 'Membre (sans grade)'),
+        'grade'     : gradeInfo ? gradeInfo.label : (session.nif ? 'Grade à préciser' : session.role === 0 ? 'Visiteur' : 'Membre (sans grade)'),
         'heures'    : String(session.heures || 0).replace('.', ',') + ' h',
         'ol'        : session.ol ? (session.ol === 'INF' ? 'Institut National de Formation' : 'JCI ' + session.ol) : 'Organisation locale à préciser',
         'role'      : global.JCIAuth.getRoleLabel(session.role),

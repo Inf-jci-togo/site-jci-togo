@@ -429,6 +429,26 @@
     </div>
   </section>
 
+  <!-- ═══ Devenir membre (comptes visiteurs) ═══ -->
+  <section class="container" id="adhesionBox" hidden aria-labelledby="adhTitle" style="margin-top:1.5rem">
+    <div style="background:var(--white,#fff);border:1px solid rgba(11,31,58,.12);border-left:4px solid var(--navy);border-radius:12px;padding:1.25rem 1.4rem">
+      <h2 id="adhTitle" style="font-family:var(--font-serif);font-size:1.25rem;color:var(--navy);margin:0 0 .35rem">Devenir membre</h2>
+      <p id="adhText" style="margin:0 0 .9rem;font-size:.88rem;color:var(--text-soft,#5b6472);line-height:1.55">Votre compte est un compte <strong>visiteur</strong> : vous pouvez parcourir le site et vous inscrire aux formations. Si vous êtes membre d'une Organisation Locale, demandez votre adhésion : le président de l'OL (ou la Direction de l'INF) la validera.</p>
+      <form id="adhForm" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end" novalidate>
+        <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--navy)">Mon Organisation Locale
+          <select id="adhOl" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit;min-width:230px"><option value="">— Choisir —</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--navy);flex:1 1 260px">Message au président (facultatif)
+          <input id="adhMsg" maxlength="500" placeholder="ex. Membre depuis 2024, commission formation" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit"></label>
+        <button type="submit" class="btn-primary" style="padding:.6rem 1.1rem;font-size:.85rem">Demander à devenir membre</button>
+      </form>
+      <div id="adhAttente" hidden style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+        <span id="adhAttenteTxt" style="font-size:.88rem;color:var(--navy)"></span>
+        <button type="button" id="adhAnnuler" class="btn-outline" style="padding:.45rem .9rem;font-size:.8rem">Annuler la demande</button>
+      </div>
+      <p id="adhErr" role="status" style="margin:.6rem 0 0;font-size:.82rem;color:#B91C1C"></p>
+    </div>
+  </section>
+
   <!-- ═══ Liaison du compte à la fiche formateur ═══ -->
   <section class="container" id="liaisonBox" hidden aria-labelledby="liaisonTitle" style="margin-top:1.5rem">
     <div style="background:var(--white,#fff);border:1px solid rgba(196,146,42,.35);border-left:4px solid var(--gold);border-radius:12px;padding:1.25rem 1.4rem;display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:flex-end;justify-content:space-between">
@@ -914,7 +934,7 @@ window.switchTab=function(targetId){
   function majInfos(s) {
     $('infoNif').textContent = s.nif || '—';
     $('infoNiveau').textContent = JCIAuth.getRoleLabel ? JCIAuth.getRoleLabel(s.role) : s.role;
-    $('editOlRow').hidden = !!s.nif || s.role >= 4;
+    $('editOlRow').hidden = !!s.nif || s.role >= 1;
   }
   $('editBtn').addEventListener('click', function (e) {
     e.preventDefault();
@@ -1049,5 +1069,49 @@ window.switchTab=function(targetId){
 })();
 </script>
 <script src="js/ui.js"></script>
+<script>
+/* ── Devenir membre : demande d'adhésion (visiteurs, niveau 0) ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var fait = false, OLS = {};
+  function dfr(d) { return new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function charger(s) {
+    var c = JCIAuth.client(); if (!c) return;
+    Promise.all([
+      c.from('organisations_locales').select('id, nom').eq('actif', true).eq('est_inf', false).order('nom'),
+      c.from('demandes_adhesion').select('id, ol_id, statut, motif, created_at').order('created_at', { ascending: false }).limit(1)
+    ]).then(function (rr) {
+      (rr[0].data || []).forEach(function (o) { OLS[o.id] = o.nom; });
+      $('adhOl').innerHTML = '<option value="">— Choisir —</option>' + (rr[0].data || []).map(function (o) { return '<option value="' + o.id + '">JCI ' + o.nom + '</option>'; }).join('');
+      if (s.olId && OLS[s.olId]) $('adhOl').value = s.olId;
+      var d = rr[1].data && rr[1].data[0];
+      var attente = d && d.statut === 'en_attente';
+      $('adhForm').hidden = attente; $('adhAttente').hidden = !attente; $('adhAttente').style.display = attente ? 'flex' : 'none';
+      if (attente) $('adhAttenteTxt').innerHTML = '⏳ Demande envoyée le ' + dfr(d.created_at) + ' à <strong>JCI ' + (OLS[d.ol_id] || 'votre OL') + '</strong> — en attente de validation.';
+      else if (d && d.statut === 'refusee') $('adhErr').textContent = 'Votre demande précédente a été refusée' + (d.motif ? ' : ' + d.motif : '') + '. Vous pouvez en envoyer une nouvelle.';
+    });
+  }
+  function maj(s) {
+    var visiteur = s && s.role === 0 && !s.nif;
+    $('adhesionBox').hidden = !visiteur;
+    if (visiteur && !fait) { fait = true; charger(s); }
+  }
+  $('adhForm').addEventListener('submit', function (e) {
+    e.preventDefault(); $('adhErr').textContent = '';
+    var ol = +$('adhOl').value; if (!ol) { $('adhErr').textContent = 'Choisissez votre Organisation Locale.'; return; }
+    JCIAuth.client().rpc('demander_adhesion', { p_ol: ol, p_message: $('adhMsg').value }).then(function (r) {
+      if (r.error) { $('adhErr').textContent = r.error.message; return; }
+      fait = false; JCIAuth.refresh && JCIAuth.refresh(); charger(JCIAuth.getSession() || {});
+    });
+  });
+  $('adhAnnuler').addEventListener('click', function () {
+    if (!confirm('Annuler votre demande d\'adhésion ?')) return;
+    JCIAuth.client().rpc('annuler_adhesion').then(function () { $('adhErr').textContent = ''; charger(JCIAuth.getSession() || {}); });
+  });
+  document.addEventListener('jci:auth', function (e) { maj(e.detail); });
+  if (window.JCIAuth) maj(JCIAuth.getSession());
+})();
+</script>
 </body>
 </html>
