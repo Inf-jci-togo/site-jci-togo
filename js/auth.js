@@ -209,7 +209,7 @@
   function buildSession(user) {
     var client = sb();
     return client.from('profils')
-      .select('nom_complet, niveau, fonction, ol_id, formateur_nif, suspendu, membre_commission')
+      .select('nom_complet, niveau, fonction, ol_id, formateur_nif, suspendu, membre_commission, genre, profession, photo_url')
       .eq('user_id', user.id).maybeSingle()
       .then(function (r) {
         if (r.error) throw r.error;
@@ -242,6 +242,9 @@
             ol       : ol ? ol.nom : '',
             olId     : p.ol_id,
             avatar   : initials(n.prenom, n.nom),
+            genre    : p.genre || null,
+            profession: p.profession || '',
+            photoUrl : p.photo_url || null,
             suspendu : !!p.suspendu,
             loginAt  : Date.now()
           };
@@ -678,12 +681,21 @@
         'heures'    : String(session.heures || 0).replace('.', ',') + ' h',
         'ol'        : session.ol ? (session.ol === 'INF' ? 'Institut National de Formation' : 'JCI ' + session.ol) : 'Organisation locale à préciser',
         'role'      : global.JCIAuth.getRoleLabel(session.role),
-        'avatar'    : session.avatar
+        'avatar'    : session.avatar,
+        'genre'     : session.genre === 'femme' ? 'Femme' : session.genre === 'homme' ? 'Homme' : 'À préciser',
+        'profession': session.profession || 'À préciser'
       };
 
       document.querySelectorAll('[data-auth-display]').forEach(function (el) {
         var key = el.getAttribute('data-auth-display');
-        if (displayMap[key] !== undefined) {
+        if (key === 'avatar' && session.photoUrl) {
+          el.textContent = '';
+          var img = document.createElement('img');
+          img.src = session.photoUrl; img.alt = '';
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';
+          img.onerror = function () { el.textContent = session.avatar; };
+          el.appendChild(img);
+        } else if (displayMap[key] !== undefined) {
           el.textContent = displayMap[key];
         }
       });

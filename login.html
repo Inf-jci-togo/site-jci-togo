@@ -261,6 +261,20 @@
           </div>
         </div>
 
+        <div class="lf-row">
+          <div class="lf-group">
+            <label class="lf-label" for="suGenre">Genre</label>
+            <select class="lf-input lf-select" id="suGenre" name="genre" required aria-required="true" style="padding-left:.9rem">
+              <option value="">— Choisir —</option><option value="femme">Femme</option><option value="homme">Homme</option>
+            </select>
+          </div>
+          <div class="lf-group">
+            <label class="lf-label" for="suProfession">Profession / domaine d'activité</label>
+            <input class="lf-input" id="suProfession" type="text" name="profession" list="suProfListe" placeholder="ex. Comptable, Étudiant(e)…" maxlength="120" required aria-required="true" style="padding-left:.9rem">
+            <datalist id="suProfListe"><option value="Étudiant(e)"><option value="Entrepreneur(e)"><option value="Enseignant(e)"><option value="Juriste"><option value="Comptable / Finance"><option value="Ingénieur(e)"><option value="Informatique / Numérique"><option value="Santé"><option value="Communication / Marketing"><option value="Fonction publique"><option value="Commerce"><option value="Agriculture"><option value="ONG / Développement"><option value="Sans emploi"></datalist>
+          </div>
+        </div>
+
         <div class="lf-group">
           <label class="lf-label" for="suEmail">Adresse e-mail</label>
           <div class="lf-input-wrap"><svg class="lf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -462,12 +476,14 @@
       var trainer = $('suIsTrainer').checked;
       var nif = $('suNif').value.trim();
       if (nom.length < 3) { show('signup', 'err', 'Indiquez votre nom et vos prénoms.'); $('suNom').focus(); return; }
+      if (!$('suGenre').value) { show('signup', 'err', 'Indiquez votre genre.'); $('suGenre').focus(); return; }
+      if ($('suProfession').value.trim().length < 2) { show('signup', 'err', 'Indiquez votre profession ou domaine d\'activité.'); $('suProfession').focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show('signup', 'err', 'Adresse e-mail invalide.'); $('suEmail').focus(); return; }
       if (pass.length < 8 || !/[A-Za-z]/.test(pass) || !/\d/.test(pass)) {
         show('signup', 'err', 'Mot de passe trop faible : au moins 8 caractères, avec des lettres et des chiffres.'); $('suPassword').focus(); return;
       }
       if (trainer && !/^\d{4,12}$/.test(nif)) { show('signup', 'err', 'Le NIF ne contient que des chiffres (ex. 2026XXX).'); $('suNif').focus(); return; }
-      var meta = { nom_complet: nom };
+      var meta = { nom_complet: nom, genre: $('suGenre').value, profession: $('suProfession').value.trim().replace(/\s+/g, ' ') };
       if ($('suOl').value) meta.ol_id = $('suOl').value;
       if (trainer) meta.nif = nif;
       busy($('signupBtn'), true); show('signup');

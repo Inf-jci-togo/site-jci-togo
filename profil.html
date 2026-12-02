@@ -294,6 +294,8 @@
   .rap-grid .rap-check { flex-direction:row; justify-content:flex-start; align-items:center; gap:.5rem; font-weight:500; align-self:end; padding-bottom:.6rem; }
   .rap-grid .rq { color:#B91C1C; }
   .rap-grid .rap-check input { width:auto; flex:0 0 auto; margin:0; accent-color:var(--gold); }
+  .photo-bloc { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; padding-bottom:1.25rem; border-bottom:1px solid rgba(11,31,58,.08); }
+  .photo-bloc__apercu { width:84px; height:84px; flex-shrink:0; border-radius:50%; background:var(--navy-mid); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--gold-light); overflow:hidden; }
 </style>
 </head>
 <body>
@@ -635,9 +637,28 @@
                 <a href="#" class="info-card__edit" id="editBtn">Modifier</a>
               </div>
               <div class="info-card__body">
+                <div class="photo-bloc">
+                  <div class="photo-bloc__apercu" data-auth-display="avatar" aria-hidden="true">·</div>
+                  <div>
+                    <div class="info-field__label" style="margin-bottom:.4rem">Photo de profil</div>
+                    <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+                      <label class="btn-outline" for="photoInput" style="padding:.5rem 1rem;font-size:.82rem;cursor:pointer">Choisir une photo</label>
+                      <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                      <button type="button" class="btn-outline" id="photoRetirer" hidden style="padding:.5rem 1rem;font-size:.82rem">Retirer</button>
+                      <span id="photoMsg" role="status" style="font-size:.8rem"></span>
+                    </div>
+                    <p style="margin:.4rem 0 0;font-size:.74rem;color:var(--text-soft)">JPG, PNG ou WebP. La photo est recadrée en carré et réduite automatiquement. Elle s'affiche sur votre profil.</p>
+                  </div>
+                </div>
                 <form id="editForm" hidden style="margin-bottom:1.25rem;padding:1rem;border:1px solid rgba(196,146,42,.35);border-radius:10px;background:var(--cream)" novalidate>
                   <label for="editNom" class="info-field__label">Nom et prénoms</label>
                   <input id="editNom" maxlength="120" autocomplete="name" style="display:block;width:100%;margin:.3rem 0 .8rem;padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit">
+                  <div style="display:grid;grid-template-columns:1fr 2fr;gap:.75rem">
+                    <div><label for="editGenre" class="info-field__label">Genre</label>
+                      <select id="editGenre" style="display:block;width:100%;margin:.3rem 0 .8rem;padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit"><option value="">— À préciser —</option><option value="femme">Femme</option><option value="homme">Homme</option></select></div>
+                    <div><label for="editProfession" class="info-field__label">Profession / domaine d'activité</label>
+                      <input id="editProfession" maxlength="120" style="display:block;width:100%;margin:.3rem 0 .8rem;padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit"></div>
+                  </div>
                   <div id="editOlRow">
                     <label for="editOl" class="info-field__label">Organisation locale</label>
                     <select id="editOl" style="display:block;width:100%;margin:.3rem 0 .8rem;padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit">
@@ -667,6 +688,8 @@
                 <div class="info-grid">
                   <div class="info-field"><label class="info-field__label">Prénoms</label><span class="info-field__value" data-auth-display="prenom">—</span></div>
                   <div class="info-field"><label class="info-field__label">Nom</label><span class="info-field__value" data-auth-display="nom">—</span></div>
+                  <div class="info-field"><label class="info-field__label">Genre</label><span class="info-field__value" data-auth-display="genre">—</span></div>
+                  <div class="info-field"><label class="info-field__label">Profession / domaine</label><span class="info-field__value" data-auth-display="profession">—</span></div>
                   <div class="info-field"><label class="info-field__label">E-mail</label><span class="info-field__value" data-auth-display="email">—</span></div>
                   <div class="info-field"><label class="info-field__label">Organisation locale</label><span class="info-field__value" data-auth-display="ol">—</span></div>
                   <div class="info-field"><label class="info-field__label">NIF</label><span class="info-field__value" id="infoNif">—</span></div>
@@ -940,6 +963,7 @@ window.switchTab=function(targetId){
     e.preventDefault();
     var s = JCIAuth.getSession(); if (!s) return;
     $('editNom').value = (s.prenom ? s.nom + ' ' + s.prenom : s.nom).trim();
+    $('editGenre').value = s.genre || ''; $('editProfession').value = s.profession || '';
     if (s.olId && !s.nif) $('editOl').value = s.olId;
     $('editForm').hidden = false; $('editNom').focus();
   });
@@ -949,7 +973,7 @@ window.switchTab=function(targetId){
     var nom = $('editNom').value.trim(), ol = $('editOl').value, btn = $('editSave');
     if (nom.length < 3) { $('editMsg').textContent = 'Indiquez votre nom et vos prénoms.'; return; }
     btn.disabled = true;
-    JCIAuth.client().rpc('modifier_mon_profil', { p_nom: nom, p_ol_id: ol ? +ol : null }).then(function (r) {
+    JCIAuth.client().rpc('modifier_mon_profil', { p_nom: nom, p_ol_id: ol ? +ol : null, p_genre: $('editGenre').value || null, p_profession: $('editProfession').value.trim() || null }).then(function (r) {
       btn.disabled = false;
       if (r.error) { $('editMsg').textContent = 'Erreur : ' + r.error.message; return; }
       $('editForm').hidden = true; $('editMsg').textContent = '';
@@ -1111,6 +1135,61 @@ window.switchTab=function(targetId){
   });
   document.addEventListener('jci:auth', function (e) { maj(e.detail); });
   if (window.JCIAuth) maj(JCIAuth.getSession());
+})();
+</script>
+<script>
+/* ── Photo de profil ─────────────────────────────────────────── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function msg(t, ok) { $('photoMsg').textContent = t; $('photoMsg').style.color = ok ? 'var(--success,#15803D)' : '#B91C1C'; }
+  function majBouton(s) { $('photoRetirer').hidden = !(s && s.photoUrl); }
+  /* Recadre en carré et réduit à 400 px (JPEG) */
+  function preparer(file) {
+    return new Promise(function (ok, ko) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var c = Math.min(img.naturalWidth, img.naturalHeight), t = Math.min(400, c);
+        var cv = document.createElement('canvas'); cv.width = cv.height = t;
+        cv.getContext('2d').drawImage(img, (img.naturalWidth - c) / 2, (img.naturalHeight - c) / 2, c, c, 0, 0, t, t);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function (b) { b ? ok(b) : ko(new Error('Conversion impossible')); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); ko(new Error('Image illisible')); };
+      img.src = url;
+    });
+  }
+  function rafraichir() { return JCIAuth.refresh().then(function () { JCIAuth.populateUserInfo(); majBouton(JCIAuth.getSession()); }); }
+  $('photoInput').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { msg('Format non accepté : JPG, PNG ou WebP.'); return; }
+    if (f.size > 15 * 1024 * 1024) { msg('Image trop lourde (15 Mo maximum).'); return; }
+    var s = JCIAuth.getSession(); if (!s) return;
+    msg('Envoi en cours…', true);
+    var c = JCIAuth.client(), chemin = s.userId + '/photo.jpg';
+    preparer(f).then(function (blob) {
+      return c.storage.from('avatars').upload(chemin, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '3600' });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      var url = c.storage.from('avatars').getPublicUrl(chemin).data.publicUrl + '?v=' + Date.now();
+      return c.rpc('definir_ma_photo', { p_url: url });
+    }).then(function (r) {
+      if (r && r.error) throw r.error;
+      msg('✓ Photo enregistrée', true); return rafraichir();
+    }).catch(function (e) { msg('Erreur : ' + (e.message || e)); });
+  });
+  $('photoRetirer').addEventListener('click', function () {
+    var s = JCIAuth.getSession(); if (!s || !confirm('Retirer votre photo de profil ?')) return;
+    var c = JCIAuth.client();
+    c.rpc('definir_ma_photo', { p_url: null }).then(function (r) {
+      if (r.error) throw r.error;
+      return c.storage.from('avatars').remove([s.userId + '/photo.jpg']);
+    }).then(function () { msg('Photo retirée', true); return rafraichir(); })
+      .catch(function (e) { msg('Erreur : ' + (e.message || e)); });
+  });
+  document.addEventListener('jci:auth', function (e) { majBouton(e.detail); });
+  if (window.JCIAuth) majBouton(JCIAuth.getSession());
 })();
 </script>
 </body>
