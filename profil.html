@@ -296,6 +296,10 @@
   .rap-grid .rap-check input { width:auto; flex:0 0 auto; margin:0; accent-color:var(--gold); }
   .photo-bloc { display:flex; gap:1.25rem; align-items:center; margin-bottom:1.5rem; padding-bottom:1.25rem; border-bottom:1px solid rgba(11,31,58,.08); }
   .photo-bloc__apercu { width:84px; height:84px; flex-shrink:0; border-radius:50%; background:var(--navy-mid); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--gold-light); overflow:hidden; }
+  .assist-ligne { display:flex; gap:.6rem; align-items:center; margin:.35rem 0; font-size:.85rem; }
+  .assist-ligne .assist-nom { flex:1; text-align:left; }
+  .assist-ligne small { color:var(--text-soft); font-size:.74rem; }
+  .assist-ligne input { width:80px !important; flex:0 0 80px; padding:.4rem .5rem; }
 </style>
 </head>
 <body>
@@ -618,6 +622,12 @@
                     <label id="rPaysWrap" hidden><span>Pays <span class="rq">*</span></span><input id="rPays" maxlength="60"></label>
                     <label>Nombre de participants<input id="rNb" type="number" min="0" max="2000"></label>
                     <label class="rap-check"><input id="rEnLigne" type="checkbox"> Formation en ligne</label>
+                    <div class="rap-full" id="rAssistBox" hidden style="background:#FAF7F2;border:1px solid rgba(196,146,42,.35);border-radius:10px;padding:.9rem 1rem">
+                      <div style="font-weight:600;color:var(--navy);font-size:.88rem">Heures accordées aux assistants</div>
+                      <p style="margin:.25rem 0 .6rem;font-size:.78rem;color:var(--text-soft)">Indiquez les heures que vous accordez à chaque assistant (par demi-heure). Elles sont déduites de la durée programmée de la formation (<strong id="rDureeProg">—</strong>) ; le reste revient au(x) formateur(s) principal(aux).</p>
+                      <div id="rAssistListe"></div>
+                      <div style="font-size:.78rem;margin-top:.4rem" id="rAssistTotal"></div>
+                    </div>
                     <label class="rap-full">Preuves (lien vers la liste de présence, photos…)
                       <input id="rPreuves" maxlength="500" placeholder="https://drive.google.com/…">
                     </label>
@@ -1026,11 +1036,38 @@ window.switchTab=function(targetId){
   }
   $('rCadre').addEventListener('change', cadreUI);
 
+  var ASSIST = [];
+  function totalAssist() {
+    var t = 0; document.querySelectorAll('[data-ah]').forEach(function (i) { t += parseFloat(i.value) || 0; }); return t;
+  }
+  function majTotal() {
+    var f = formations[$('rFormation').value], t = totalAssist(), d = f && f.duree_heures;
+    $('rAssistTotal').innerHTML = 'Total accordé : <strong>' + String(t).replace('.', ',') + ' h</strong>' + (d ? ' — reste aux principaux : <strong>' + String(Math.max(d - t, 0)).replace('.', ',') + ' h</strong>' : '') +
+      (d && t > d ? ' <span style="color:#B91C1C">(dépasse la durée programmée)</span>' : '');
+  }
+  function assistantsUI() {
+    var f = formations[$('rFormation').value], box = $('rAssistBox');
+    ASSIST = []; box.hidden = true;
+    if (!f || $('rRole').value !== 'principal') return;
+    $('rDureeProg').textContent = f.duree_heures ? String(f.duree_heures).replace('.', ',') + ' h' : 'non renseignée';
+    JCIAuth.client().rpc('assistants_formation', { p_formation: f.id }).then(function (r) {
+      ASSIST = r.data || []; if (!ASSIST.length) return;
+      $('rAssistListe').innerHTML = ASSIST.map(function (a) {
+        return '<div class="assist-ligne"><span class="assist-nom">' + a.nom + ' <small>NIF ' + a.nif + '</small></span>' +
+          '<input type="number" min="0" step="0.5" max="24" data-ah="' + a.nif + '" value="' + (a.heures != null ? a.heures : '') + '" placeholder="0" aria-label="Heures accordées à ' + a.nom + '"><span>h</span></div>';
+      }).join('');
+      box.hidden = false; majTotal();
+    });
+  }
+  document.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-ah')) majTotal(); });
+  $('rRole').addEventListener('change', assistantsUI);
+
   $('rFormation').addEventListener('change', function () {
     var f = formations[this.value]; if (!f) return;
     $('rCode').value = f.code || ''; $('rTheme').value = f.titre || '';
     if (f.date_prevue && f.date_prevue <= today) $('rDate').value = f.date_prevue;
     if (f.role) $('rRole').value = f.role;
+    assistantsUI();
     if (f.ol_id) {
       $('rOl').value = f.ol_id;
       $('rCadre').value = fiche && fiche.ol_id === f.ol_id ? 'ol_propre' : 'autre_ol';
@@ -1056,7 +1093,7 @@ window.switchTab=function(targetId){
       var dejaRapport = {}; (r[3].data || []).forEach(function (x) { if (x.formation_id) dejaRapport[x.formation_id] = 1; });
       var pos = (r[2].data || []).filter(function (p) { return p.statut !== 'refuse' && !dejaRapport[p.formation_id]; });
       if (!pos.length) return;
-      c.from('formations').select('id, code, titre, date_prevue, ol_id').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
+      c.from('formations').select('id, code, titre, date_prevue, ol_id, duree_heures').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
         var roles = {}; pos.forEach(function (p) { roles[p.formation_id] = p.role; });
         var l = (rf.data || []).filter(function (f) { return !f.date_prevue || f.date_prevue <= today; })
           .sort(function (a, b) { return (b.date_prevue || '') < (a.date_prevue || '') ? -1 : 1; });
@@ -1094,8 +1131,21 @@ window.switchTab=function(targetId){
       nb_participants: v('rNb') ? +v('rNb') : null,
       preuves: v('rPreuves') || null, observations: v('rObs') || null
     };
+    var attrib = null;
+    if (!$('rAssistBox').hidden && ASSIST.length) {
+      attrib = []; var manque = false;
+      document.querySelectorAll('[data-ah]').forEach(function (i) { if (i.value === '') manque = true; attrib.push({ nif: i.getAttribute('data-ah'), heures: parseFloat(i.value) || 0 }); });
+      if (manque) { msg.textContent = 'Indiquez les heures accordées à chaque assistant (0 si aucune).'; return; }
+      var fo = formations[row.formation_id];
+      if (fo && fo.duree_heures && totalAssist() > fo.duree_heures) { msg.textContent = 'Le total accordé aux assistants dépasse la durée programmée.'; return; }
+    }
     var btn = $('rEnvoyer'); btn.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = 'var(--text-soft)';
-    JCIAuth.client().from('rapports').insert(row).then(function (r) {
+    var avant = attrib ? JCIAuth.client().rpc('attribuer_heures_assistants', { p_formation: row.formation_id, p_attributions: attrib }) : Promise.resolve({});
+    avant.then(function (ra) {
+      if (ra && ra.error) { btn.disabled = false; msg.style.color = '#B91C1C'; msg.textContent = 'Heures des assistants : ' + ra.error.message; return { error: null, stop: true }; }
+      return JCIAuth.client().from('rapports').insert(row);
+    }).then(function (r) {
+      if (r && r.stop) return;
       btn.disabled = false;
       if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = 'Envoi impossible : ' + r.error.message; return; }
       msg.style.color = '#166534'; msg.textContent = '✓ Rapport transmis à la Direction de l\'INF.';
@@ -1106,7 +1156,7 @@ window.switchTab=function(targetId){
           : '✓ Rapport transmis à la Direction de l\'INF, en attente de visa' + (d.calcul ? ' (' + d.calcul + ')' : '') + '.';
       });
       if (row.formation_id) { delete formations[row.formation_id]; $('rFormation').querySelector('option[value="' + row.formation_id + '"]').remove(); }
-      form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI();
+      form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI(); $('rAssistBox').hidden = true;
       if (window.__rechargerProfil) window.__rechargerProfil();
     });
   });

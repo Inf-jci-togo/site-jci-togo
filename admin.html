@@ -1204,7 +1204,7 @@
             <label>Code (facultatif)<input id="efCode" maxlength="20" placeholder="ex. FM045"></label>
             <label>Date prévue *<input id="efDate" type="date"></label>
             <label>Heure<input id="efHeure" type="time"></label>
-            <label>Durée (heures)<input id="efDuree" type="number" min="0.5" max="40" step="0.5"></label>
+            <label>Durée (heures) *<input id="efDuree" type="number" min="0.5" max="40" step="0.5"></label>
             <label>Capacité (participants)<input id="efCap" type="number" min="1" max="1000"></label>
             <label class="pub-full">Lieu<input id="efLieu" maxlength="200"></label>
             <label class="pub-check"><input id="efLigne" type="checkbox"> En ligne</label>
@@ -2349,7 +2349,7 @@
     var row = { titre: $('efTitre').value.trim(), type: $('efType').value, code: $('efCode').value.trim() || null, date_prevue: $('efDate').value || null,
       heure_prevue: $('efHeure').value || null, duree_heures: $('efDuree').value ? +$('efDuree').value : null, capacite: $('efCap').value ? +$('efCap').value : null,
       lieu: $('efLieu').value.trim() || null, en_ligne: $('efLigne').checked };
-    if (!row.titre || !row.date_prevue) { $('efMsg').textContent = 'Le titre et la date sont obligatoires.'; return; }
+    if (!row.titre || !row.date_prevue || !row.duree_heures) { $('efMsg').textContent = 'Le titre, la date et la durée sont obligatoires (la durée sert au calcul des heures des formateurs).'; return; }
     var id = $('efId').value, q;
     if (id) q = c().from('formations').update(row).eq('id', +id);
     else { row.ol_id = olId(); row.statut = 'programmee'; q = c().from('formations').insert(row); }
