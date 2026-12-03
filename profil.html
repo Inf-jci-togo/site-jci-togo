@@ -402,6 +402,8 @@
         </div>
 
         <div class="profil-identity__actions">
+          <button type="button" class="btn-outline" id="raccCotis" hidden onclick="switchTab('tab-cotis');document.getElementById('tab-cotis').scrollIntoView({behavior:'smooth'})" style="padding:0.65rem 1.1rem;font-size:0.85rem;">Cotisations</button>
+          <a href="certification.html#commission" class="btn-outline" id="raccComm" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;">File de la commission</a>
           <a href="admin.html" class="btn-primary" data-auth-min-role="3" hidden style="padding:0.65rem 1.25rem;font-size:0.85rem;background:var(--gold,#C4922A);border-color:var(--gold,#C4922A);">
             Administration
           </a>
@@ -1096,7 +1098,13 @@ window.switchTab=function(targetId){
     JCIAuth.client().from('rapports').insert(row).then(function (r) {
       btn.disabled = false;
       if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = 'Envoi impossible : ' + r.error.message; return; }
-      msg.style.color = '#166534'; msg.textContent = '✓ Rapport transmis à la Direction de l\'INF. Il apparaît dans « Mes formations » en attente de visa.';
+      msg.style.color = '#166534'; msg.textContent = '✓ Rapport transmis à la Direction de l\'INF.';
+      JCIAuth.client().from('rapports').select('visa, heures_retenues, calcul').eq('formateur_nif', row.formateur_nif).order('created_at', { ascending: false }).limit(1).then(function (q) {
+        var d = q.data && q.data[0]; if (!d) return;
+        msg.textContent = d.visa === 'vise'
+          ? '✓ Rapport visé automatiquement : ' + String(d.heures_retenues).replace('.', ',') + ' h retenue(s) (' + (d.calcul || '') + '). La Direction de l\'INF peut encore le corriger.'
+          : '✓ Rapport transmis à la Direction de l\'INF, en attente de visa' + (d.calcul ? ' (' + d.calcul + ')' : '') + '.';
+      });
       if (row.formation_id) { delete formations[row.formation_id]; $('rFormation').querySelector('option[value="' + row.formation_id + '"]').remove(); }
       form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI();
       if (window.__rechargerProfil) window.__rechargerProfil();
@@ -1253,7 +1261,8 @@ window.switchTab=function(targetId){
   $('cotRech').addEventListener('input', afficher);
   function maj(s) {
     var ok = !!(s && (s.droitCotisation || s.role >= 5));
-    $('btn-cotis').hidden = !ok;
+    $('btn-cotis').hidden = !ok; $('raccCotis').hidden = !ok;
+    $('raccComm').hidden = !(s && (s.commission || s.role >= 5));
     if (ok && !fait) { fait = true; charger(); }
   }
   document.addEventListener('jci:auth', function (e) { maj(e.detail); });

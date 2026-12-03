@@ -746,6 +746,16 @@
         Admins
       </button>
 
+      <button class="adm-nav__item" onclick="showSection('cotisations')" data-sec="cotisations" hidden>
+        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Cotisations
+      </button>
+
+      <a class="adm-nav__item" href="certification.html#commission" id="navCommission" hidden style="text-decoration:none">
+        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Commission (votes)
+      </a>
+
       <div class="adm-nav__section">Suivi</div>
 
       <button class="adm-nav__item" onclick="showSection('publications')" data-sec="publications">
@@ -1274,6 +1284,24 @@
         </table></div>
       </div>
       <p id="admMsg" role="status" style="font-size:.82rem;color:var(--adm-danger);margin:.5rem 0"></p>
+    </section>
+
+    <!-- ════ SECTION : COTISATIONS (TG de l'INF, DINF) ═══════════════ -->
+    <section class="adm-section" id="sec-cotisations" aria-labelledby="cot-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="cot-title">Cotisations des formateurs</h1>
+          <p class="adm-section-bar__sub">Cochez les formateurs à jour de leur cotisation — <strong id="acotResume">…</strong></p>
+        </div></div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <select class="adm-select" id="acotFiltre" style="width:auto"><option value="tous">Tous</option><option value="ajour">À jour</option><option value="non">Non à jour</option></select>
+          <input class="adm-select" id="acotRech" type="search" placeholder="Nom ou NIF…" style="width:220px">
+        </div>
+      </div>
+      <div class="adm-card"><div class="adm-table-wrap" style="max-height:640px;overflow:auto"><table class="adm-table" aria-label="Cotisations">
+        <thead><tr><th scope="col" style="width:70px">À jour</th><th scope="col">Formateur</th><th scope="col">NIF</th><th scope="col">Grade</th><th scope="col"></th></tr></thead>
+        <tbody id="acotBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+      </table></div></div>
     </section>
 
     </main>
@@ -1839,7 +1867,7 @@
   /* ── Rapports ────────────────────────────────────────────── */
   var rapports = [];
   function chargerRapports() {
-    c().from('rapports').select('id, formateur_nif, theme, code_formation, role, cadre, cadre_nom, pays, date_formation, heure_debut, heure_fin, nb_participants, heures_retenues, visa, motif_refus, preuves')
+    c().from('rapports').select('id, formateur_nif, theme, code_formation, role, cadre, cadre_nom, pays, date_formation, heure_debut, heure_fin, nb_participants, heures_retenues, visa, motif_refus, preuves, visa_auto, calcul')
       .order('date_formation', { ascending: false }).then(function (r) {
         if (err(r)) return;
         rapports = r.data || [];
@@ -1864,10 +1892,20 @@
         '<td>' + esc(x.theme || x.code_formation || '—') + (x.preuves ? '<br>' + (/^https?:\/\//.test(x.preuves) ? '<a href="' + esc(x.preuves) + '" target="_blank" rel="noopener" style="font-size:.74rem">preuves</a>' : '<span style="font-size:.74rem">' + esc(x.preuves) + '</span>') : '') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
         '<td style="font-size:.78rem">' + (x.role === 'principal' ? 'Principal' : 'Assistant') + ' · ' + (cad[x.cadre] || x.cadre || '') + (x.cadre_nom ? ' (' + esc(x.cadre_nom) + ')' : '') + duree + '</td>' +
         (x.visa === 'en_attente' && S.role >= 5
-          ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || duree_h(x)) + '" title="Durée déclarée ; appliquez les plafonds du programme" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues"></td>' +
+          ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || duree_h(x)) + '" title="Heures proposées selon les règles ; ajustez si besoin" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues">' +
+            '<div data-sugg="' + x.id + '" style="font-size:.7rem;color:var(--text-soft);max-width:220px;margin-top:.2rem">' + esc(x.calcul || '') + '</div></td>' +
             '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-visa="' + x.id + '" data-ok="1">Viser</button><button class="adm-btn adm-btn--danger" type="button" data-visa="' + x.id + '" data-ok="0">Refuser</button></div></td>'
-          : '<td>' + h(x.heures_retenues) + ' h</td><td>' + (x.visa === 'vise' ? '<span class="pill pill--green">Visé</span>' : x.visa === 'refuse' ? '<span class="pill pill--red">Refusé</span>' + (x.motif_refus ? '<br><span style="font-size:.74rem">' + esc(x.motif_refus) + '</span>' : '') : '<span class="pill pill--yellow">En attente</span>') + '</td>') + '</tr>';
+          : '<td>' + h(x.heures_retenues) + ' h' + (x.calcul && x.visa === 'vise' ? '<div style="font-size:.7rem;color:var(--text-soft);max-width:220px">' + esc(x.calcul) + '</div>' : '') + '</td><td>' + (x.visa === 'vise' ? '<span class="pill pill--green">' + (x.visa_auto ? 'Visé automatiquement' : 'Visé') + '</span>' +
+              (S.role >= 5 ? '<div class="adm-btn-grp" style="margin-top:.35rem"><button class="adm-btn adm-btn--ghost" type="button" data-corriger="' + x.id + '" style="padding:.2rem .55rem;font-size:.72rem">Corriger</button><button class="adm-btn adm-btn--danger" type="button" data-annuler-visa="' + x.id + '" style="padding:.2rem .55rem;font-size:.72rem">Annuler le visa</button></div>' : '') : x.visa === 'refuse' ? '<span class="pill pill--red">Refusé</span>' + (x.motif_refus ? '<br><span style="font-size:.74rem">' + esc(x.motif_refus) + '</span>' : '') : '<span class="pill pill--yellow">En attente</span>') + '</td>') + '</tr>';
     }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">Aucun rapport dans cette catégorie.</td></tr>';
+    if (f === 'en_attente' && S.role >= 5) l.slice(0, 60).forEach(function (x) {
+      c().rpc('suggestion_heures', { p_id: x.id }).then(function (r) {
+        if (r.error || !r.data) return;
+        var inp = document.querySelector('[data-h="' + x.id + '"]'), d = document.querySelector('[data-sugg="' + x.id + '"]');
+        if (inp && r.data.heures != null && !x.heures_retenues) inp.value = r.data.heures;
+        if (d) d.textContent = (r.data.heures != null ? 'Proposé : ' + String(r.data.heures).replace('.', ',') + ' h — ' : '') + r.data.explication;
+      });
+    });
   }
   $('rapExport').addEventListener('click', function () {
     var lignes = [['date', 'nif', 'formateur', 'theme', 'code', 'role', 'cadre', 'heures_retenues', 'visa']].concat(rapports.map(function (x) {
@@ -1879,7 +1917,7 @@
 
   /* ── Actions ─────────────────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-save-compte],[data-del-compte],[data-edit-compte],[data-pos],[data-dossier],[data-visa]');
+    var t = e.target.closest && e.target.closest('[data-save-compte],[data-del-compte],[data-edit-compte],[data-pos],[data-dossier],[data-visa],[data-corriger],[data-annuler-visa]');
     if (!t) return;
     if (t.hasAttribute('data-edit-compte')) {
       var tre = t.closest('tr'), cx = comptes.filter(function (x) { return x.user_id === tre.getAttribute('data-user'); })[0];
@@ -1912,9 +1950,18 @@
       if (com === null) return;
       t.disabled = true;
       c().rpc('decider_dossier', { p_id: +t.getAttribute('data-dossier'), p_approuve: ok, p_commentaire: com || null }).then(function (r) { if (!err(r)) { chargerCertifs(); chargerNoms(); } });
+    } else if (t.hasAttribute('data-corriger')) {
+      var rc = rapports.filter(function (x) { return x.id === +t.getAttribute('data-corriger'); })[0];
+      var nv = prompt('Heures retenues pour ce rapport (actuellement ' + h(rc.heures_retenues) + ' h) :', rc.heures_retenues);
+      if (nv === null) return; nv = parseFloat(String(nv).replace(',', '.'));
+      if (!(nv >= 0 && nv <= 12)) { alert('Nombre d\'heures invalide.'); return; }
+      c().from('rapports').update({ heures_retenues: nv, visa_auto: false, vise_par: S.userId, vise_le: new Date().toISOString(), calcul: 'Corrigé par la Direction de l\'INF' }).eq('id', rc.id).then(function (r) { if (!err(r)) chargerRapports(); });
+    } else if (t.hasAttribute('data-annuler-visa')) {
+      if (!confirm('Annuler ce visa ? Le rapport repassera « en attente ».')) return;
+      c().from('rapports').update({ visa: 'en_attente', heures_retenues: null, visa_auto: false, vise_par: null, vise_le: null }).eq('id', +t.getAttribute('data-annuler-visa')).then(function (r) { if (!err(r)) chargerRapports(); });
     } else if (t.hasAttribute('data-visa')) {
       var id = +t.getAttribute('data-visa'), oui = t.getAttribute('data-ok') === '1';
-      var maj = { visa: oui ? 'vise' : 'refuse', vise_par: S.userId, vise_le: new Date().toISOString() };
+      var maj = { visa: oui ? 'vise' : 'refuse', vise_par: S.userId, vise_le: new Date().toISOString(), visa_auto: false };
       if (oui) {
         var hv = parseFloat(document.querySelector('[data-h="' + id + '"]').value);
         if (!(hv >= 0)) { alert('Indiquez les heures retenues.'); return; }
@@ -2805,6 +2852,52 @@
     charge = true; S = e.detail; toutCharger();
   });
   window.__rechargerAdmins = function () { if (S) toutCharger(); };
+})();
+</script>
+<script>
+/* ── Cotisations (TG de l'INF ou DINF) + lien vers la file de la commission ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var L = [], fait = false;
+  var GR = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function resume() { $('acotResume').textContent = L.filter(function (f) { return f.cotisation_a_jour; }).length + ' à jour sur ' + L.length; }
+  function afficher() {
+    var q = ($('acotRech').value || '').toLowerCase().trim(), fl = $('acotFiltre').value;
+    var l = L.filter(function (f) { return (fl === 'tous' || (fl === 'ajour') === !!f.cotisation_a_jour) && (!q || (f.nom_complet + ' ' + f.nif).toLowerCase().indexOf(q) >= 0); });
+    resume();
+    $('acotBody').innerHTML = l.length ? l.map(function (f) {
+      return '<tr><td><input type="checkbox" data-acot="' + esc(f.nif) + '"' + (f.cotisation_a_jour ? ' checked' : '') + ' style="width:18px;height:18px" aria-label="Cotisation à jour"></td>' +
+        '<td><strong>' + esc(f.nom_complet) + '</strong></td><td>' + esc(f.nif) + '</td><td>' + (GR[f.grade] || '—') + '</td><td data-acot-msg="' + esc(f.nif) + '" style="font-size:.75rem"></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="color:var(--text-soft)">Aucun formateur.</td></tr>';
+  }
+  function charger() {
+    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour').eq('actif', true).order('nom_complet').then(function (r) { L = r.data || []; afficher(); });
+  }
+  document.addEventListener('change', function (e) {
+    var cb = e.target; if (!cb.hasAttribute || !cb.hasAttribute('data-acot')) return;
+    var nif = cb.getAttribute('data-acot'), m = document.querySelector('[data-acot-msg="' + nif + '"]');
+    cb.disabled = true; m.textContent = '…';
+    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: cb.checked }).then(function (r) {
+      cb.disabled = false;
+      if (r.error) { cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
+      L.forEach(function (f) { if (f.nif === nif) f.cotisation_a_jour = cb.checked; });
+      m.style.color = '#15803D'; m.textContent = '✓ enregistré'; resume();
+      setTimeout(function () { m.textContent = ''; }, 2000);
+    });
+  });
+  $('acotRech').addEventListener('input', afficher);
+  $('acotFiltre').addEventListener('change', afficher);
+  document.addEventListener('jci:auth', function (e) {
+    var s = e.detail; if (!s) return;
+    var cot = !!(s.droitCotisation || s.role >= 5), com = !!(s.commission || s.role >= 5);
+    setTimeout(function () {   /* après le masquage propre au niveau 3 */
+      document.querySelector('.adm-nav__item[data-sec="cotisations"]').hidden = !cot;
+      $('navCommission').hidden = !com;
+    }, 0);
+    if (cot && !fait) { fait = true; charger(); }
+  });
 })();
 </script>
 </body>

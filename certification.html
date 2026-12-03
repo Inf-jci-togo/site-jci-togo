@@ -1096,7 +1096,7 @@
       </div>
 
         <!-- ══ FILE DE VALIDATION (Comité — visible niveau 4+) ══ -->
-        <div class="committee-section" hidden aria-labelledby="committee-title">
+        <div class="committee-section" id="commission" hidden aria-labelledby="committee-title">
           <div class="committee-section__header">
             <h2 class="committee-section__title" id="committee-title">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1801,6 +1801,7 @@
     if (!sec) return;
     sec.hidden = !(s.commission || s.role >= 5);
     if (sec.hidden) return;
+    if (location.hash === '#commission') setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
     c.from('dossiers_certification').select('id, formateur_nif, grade_actuel, grade_vise, statut, message, pieces, soumis_le')
       .in('statut', ['soumis', 'en_examen']).order('soumis_le').then(function (r) {
         var ds = r.data || [];
