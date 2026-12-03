@@ -209,7 +209,7 @@
   function buildSession(user) {
     var client = sb();
     return client.from('profils')
-      .select('nom_complet, niveau, fonction, ol_id, formateur_nif, suspendu, membre_commission, genre, profession, photo_url')
+      .select('nom_complet, niveau, fonction, ol_id, formateur_nif, suspendu, membre_commission, genre, profession, photo_url, droit_cotisation')
       .eq('user_id', user.id).maybeSingle()
       .then(function (r) {
         if (r.error) throw r.error;
@@ -245,6 +245,7 @@
             genre    : p.genre || null,
             profession: p.profession || '',
             photoUrl : p.photo_url || null,
+            droitCotisation: !!p.droit_cotisation,
             suspendu : !!p.suspendu,
             loginAt  : Date.now()
           };

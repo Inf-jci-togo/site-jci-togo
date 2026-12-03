@@ -41,7 +41,15 @@
         var n = card.querySelector('.olcard__president-name');
         var av = card.querySelector('.olcard__president-avatar');
         if (n) n.textContent = o.president;
-        if (av) av.textContent = o.president.trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+        if (av) {
+          av.textContent = o.president.trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+          if (o.president_photo) {
+            var im = document.createElement('img'); im.src = o.president_photo; im.alt = '';
+            im.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';
+            im.onerror = function () { im.remove(); };
+            av.textContent = ''; av.style.overflow = 'hidden'; av.style.padding = '0'; av.appendChild(im);
+          }
+        }
         if (n && o.president_nif) {
           var GR = { alpha: 'Formateur Alpha (Fα)', local: 'Formateur Local Alpha (FLα)', national: 'Formateur National Alpha (FNα)', fij: 'Formateur International Junior (FIJ)', fis: 'Formateur International Sénior (FIS)' };
           var d = card.querySelector('.olcard__president-grade');

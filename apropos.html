@@ -465,9 +465,10 @@
 
     <!-- Équipe de direction INF -->
     <div class="fade-up">
-      <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Équipe de direction INF 2027</h3>
+      <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Bureau de l'INF — mandat <span data-mandat>2027</span></h3>
       <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 .25rem">Mandat 2027 du Président National Hodabalo AKATITO — sous la supervision du Comité Exécutif National.</p>
-      <div class="team-grid" role="list" aria-label="Équipe de direction de l'Institut National de Formation">
+      <div id="orgInf" hidden style="margin-top:1rem"></div>
+      <div class="team-grid" id="orgInfStatique" role="list" aria-label="Équipe de direction de l'Institut National de Formation">
         <div class="team-card" role="listitem">
           <div class="team-card__avatar" aria-hidden="true">AK</div>
           <div class="team-card__name">Kokou Jean-Pierre AGONGLOVI</div>
@@ -509,14 +510,15 @@
 <section id="cen" class="ap-section ap-section--alt" aria-labelledby="cen-title">
   <div class="container fade-up">
     <span class="sec-label">Gouvernance</span>
-    <h2 class="sec-h2" id="cen-title">Comité Exécutif National</h2>
+    <h2 class="sec-h2" id="cen-title">Comité Directeur National</h2>
     <div class="sec-divider" aria-hidden="true"></div>
     <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;max-width:680px;margin:0 0 2rem">
-      Le Comité Exécutif National (CEN) est l'organe de gouvernance de la JCI Togo pour l'année civile.
+      Le Comité Directeur National (CDN) est l'organe de gouvernance de la JCI Togo pour l'année civile.
       Il est élu chaque année lors du Congrès National et supervise l'ensemble des activités,
       projets et partenariats de l'organisation.
     </p>
-    <div class="cen-grid" role="list" aria-label="Membres du Comité Exécutif National 2027">
+    <div id="orgCdn" hidden></div>
+    <div class="cen-grid" id="orgCdnStatique" role="list" aria-label="Membres du Comité Directeur National 2027">
       <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AH</div><div><div class="cen-role__title">Président National 2027</div><div class="cen-role__name">Hodabalo AKATITO · JCI Lomé Prestige</div></div></div>
       <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Vice-Président</div><div class="cen-role__name">À compléter</div></div></div>
       <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Secrétaire Général</div><div class="cen-role__name">À compléter</div></div></div>
@@ -526,6 +528,21 @@
       <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Communication</div><div class="cen-role__name">À compléter</div></div></div>
       <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Partenariats</div><div class="cen-role__name">À compléter</div></div></div>
     </div>
+  </div>
+</section>
+
+
+<!-- ═══ COMMISSION NATIONALE DE CERTIFICATION ═══════════════ -->
+<section id="commission" class="ap-section" aria-labelledby="commission-title">
+  <div class="container fade-up">
+    <span class="sec-label">Certification</span>
+    <h2 class="sec-h2" id="commission-title">Commission Nationale de Certification</h2>
+    <div class="sec-divider" aria-hidden="true"></div>
+    <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;max-width:680px;margin:0 0 2rem">
+      La Commission examine les dossiers de progression des formateurs et rend ses avis avant la décision de la Direction de l'INF.
+      Mandat <span data-mandat>2027</span>.
+    </p>
+    <div id="orgCommission"><p class="org-vide">Composition à venir.</p></div>
   </div>
 </section>
 
@@ -740,6 +757,29 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/organes.js"></script>
+<script>
+/* Composition publique des organes (Bureau INF, CDN, Commission) */
+(function () {
+  function go() {
+    var c = window.JCIAuth && JCIAuth.client && JCIAuth.client(); if (!c) return;
+    JCIOrganes.injecterCss();
+    c.rpc('mandats_liste').then(function (r) {
+      var m = (r.data || []).filter(function (x) { return x.courant; })[0];
+      if (m) document.querySelectorAll('[data-mandat]').forEach(function (el) { el.textContent = m.annee; });
+    });
+    [['inf', 'orgInf', 'orgInfStatique'], ['cdn', 'orgCdn', 'orgCdnStatique'], ['commission', 'orgCommission', null]].forEach(function (t) {
+      c.rpc('composition_organe', { p_organe: t[0] }).then(function (r) {
+        var rows = r.data || [];
+        if (!rows.length) return;            /* rien de composé : on garde l'affichage actuel */
+        var el = document.getElementById(t[1]); el.innerHTML = JCIOrganes.rendrePublic(t[0], rows); el.hidden = false;
+        if (t[2]) document.getElementById(t[2]).hidden = true;
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 <script src="js/ui.js"></script>
 </body>
 </html>

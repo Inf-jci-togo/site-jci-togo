@@ -426,6 +426,7 @@
         <button class="profil-tab is-active" role="tab" aria-selected="true"  id="btn-apercu"    aria-controls="tab-apercu"    onclick="switchTab('tab-apercu')">Vue d'ensemble</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-formations" aria-controls="tab-formations" onclick="switchTab('tab-formations')">Mes formations <span class="profil-tab__count" id="tabCount">0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-rapport" aria-controls="tab-rapport" onclick="switchTab('tab-rapport')" hidden>Envoyer un rapport <span class="profil-tab__count" id="rapportCount" hidden>0</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-cotis" aria-controls="tab-cotis" onclick="switchTab('tab-cotis')" hidden>Cotisations</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
       </nav>
     </div>
@@ -630,6 +631,20 @@
           </div>
 
           <!-- ONGLET : INFORMATIONS -->
+          <div class="tab-panel" id="tab-cotis" role="tabpanel" aria-labelledby="btn-cotis">
+            <div class="info-card">
+              <div class="info-card__header"><h2 class="info-card__title">Cotisations des formateurs</h2>
+                <input id="cotRech" type="search" placeholder="Nom ou NIF…" aria-label="Rechercher un formateur" style="padding:.45rem .7rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit;font-size:.85rem"></div>
+              <div class="info-card__body">
+                <p style="margin:0 0 .75rem;font-size:.8rem;color:var(--text-soft)">En tant que Trésorier(ère) Général(e) de l'INF, cochez les formateurs à jour de leur cotisation. Chaque changement est enregistré immédiatement. <strong id="cotResume"></strong></p>
+                <div style="display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap" id="cotFiltres">
+                  <button type="button" class="history-filter-btn is-active" data-cf="tous">Tous</button><button type="button" class="history-filter-btn" data-cf="ajour">À jour</button><button type="button" class="history-filter-btn" data-cf="non">Non à jour</button>
+                </div>
+                <div id="cotListe" style="max-height:520px;overflow:auto"></div>
+              </div>
+            </div>
+          </div>
+
           <div class="tab-panel" id="tab-infos" role="tabpanel" aria-labelledby="btn-infos">
             <div class="info-card">
               <div class="info-card__header">
@@ -1190,6 +1205,59 @@ window.switchTab=function(targetId){
   });
   document.addEventListener('jci:auth', function (e) { majBouton(e.detail); });
   if (window.JCIAuth) majBouton(JCIAuth.getSession());
+})();
+</script>
+<script>
+/* ── Cotisations (Trésorier Général de l'INF : droit_cotisation) ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var L = [], filtre = 'tous', fait = false;
+  var GR = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function afficher() {
+    var q = ($('cotRech').value || '').toLowerCase().trim();
+    var l = L.filter(function (f) { return (filtre === 'tous' || (filtre === 'ajour') === !!f.cotisation_a_jour) && (!q || (f.nom_complet + ' ' + f.nif).toLowerCase().indexOf(q) >= 0); });
+    $('cotResume').textContent = L.filter(function (f) { return f.cotisation_a_jour; }).length + ' à jour sur ' + L.length + '.';
+    $('cotListe').innerHTML = l.length ? l.map(function (f) {
+      return '<label style="display:flex;gap:.75rem;align-items:center;padding:.55rem .25rem;border-bottom:1px solid rgba(11,31,58,.06);cursor:pointer">' +
+        '<input type="checkbox" data-cot="' + esc(f.nif) + '"' + (f.cotisation_a_jour ? ' checked' : '') + ' style="width:auto;transform:scale(1.2)">' +
+        '<span style="flex:1"><strong>' + esc(f.nom_complet) + '</strong> <span style="font-size:.75rem;color:var(--text-soft)">NIF ' + esc(f.nif) + ' · ' + (GR[f.grade] || '') + '</span></span>' +
+        '<span data-cot-msg="' + esc(f.nif) + '" style="font-size:.75rem"></span></label>';
+    }).join('') : '<p style="color:var(--text-soft)">Aucun formateur.</p>';
+  }
+  function charger() {
+    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour').eq('actif', true).order('nom_complet').then(function (r) {
+      L = r.data || []; afficher();
+    });
+  }
+  document.addEventListener('change', function (e) {
+    var cb = e.target; if (!cb.hasAttribute || !cb.hasAttribute('data-cot')) return;
+    var nif = cb.getAttribute('data-cot'), m = document.querySelector('[data-cot-msg="' + nif + '"]');
+    cb.disabled = true; m.textContent = '…';
+    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: cb.checked }).then(function (r) {
+      cb.disabled = false;
+      if (r.error) { cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
+      L.forEach(function (f) { if (f.nif === nif) f.cotisation_a_jour = cb.checked; });
+      m.style.color = '#15803D'; m.textContent = '✓ enregistré';
+      $('cotResume').textContent = L.filter(function (f) { return f.cotisation_a_jour; }).length + ' à jour sur ' + L.length + '.';
+      setTimeout(function () { m.textContent = ''; }, 2000);
+    });
+  });
+  $('cotFiltres').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cf]'); if (!b) return;
+    filtre = b.getAttribute('data-cf');
+    this.querySelectorAll('[data-cf]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+    afficher();
+  });
+  $('cotRech').addEventListener('input', afficher);
+  function maj(s) {
+    var ok = !!(s && (s.droitCotisation || s.role >= 5));
+    $('btn-cotis').hidden = !ok;
+    if (ok && !fait) { fait = true; charger(); }
+  }
+  document.addEventListener('jci:auth', function (e) { maj(e.detail); });
+  if (window.JCIAuth) maj(JCIAuth.getSession());
 })();
 </script>
 </body>

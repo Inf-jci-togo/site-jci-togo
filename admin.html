@@ -600,6 +600,16 @@
     .fm-actions{display:flex;gap:.6rem;align-items:center;margin-top:1.25rem;flex-wrap:wrap}
     #fmMsg{font-size:.8rem;color:var(--adm-danger)}
     .fm-actions .adm-btn:disabled{opacity:.45;cursor:not-allowed}
+    .cpt-av{width:36px;height:36px;border-radius:50%;background:#0B1F3A;color:#E8C77A;display:inline-flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;overflow:hidden}
+    .cpt-av img{width:100%;height:100%;object-fit:cover}
+    .org-ajouts{display:flex;gap:.5rem;flex-wrap:wrap;padding:.75rem 1.25rem;border-top:1px solid #F3F4F6}
+    .org-ajouts:empty{display:none}
+    .org-tit{display:flex;gap:.6rem;align-items:center}
+    .org-chip{display:inline-block;background:#FBF3E4;color:#8A6418;border-radius:20px;padding:.1rem .55rem;font-size:.72rem;font-weight:600;margin:.15rem .25rem 0 0}
+    .org-dom-pris{opacity:.45}
+    .adm-note-bas{margin:0;padding:.6rem 1.25rem;font-size:.75rem;color:var(--text-soft)}
+    #sec-admins .adm-card{margin-bottom:1.25rem}
+    #sec-admins .adm-card__head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -723,13 +733,17 @@
 
       <button class="adm-nav__item" onclick="showSection('espaceol')" data-sec="espaceol">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Espace OL
+        Espace OL et Organe
       </button>
 
       <button class="adm-nav__item" onclick="showSection('certifications')" data-sec="certifications">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
         Certifications
         <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
+      </button>
+      <button class="adm-nav__item" onclick="showSection('admins')" data-sec="admins">
+        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        Admins
       </button>
 
       <div class="adm-nav__section">Suivi</div>
@@ -822,33 +836,28 @@
 
 
       <form class="adm-card" id="ajoutForm" hidden novalidate style="padding:1rem 1.25rem">
-        <h2 class="adm-card__title" style="margin:0 0 .75rem">Ajouter une fiche formateur</h2>
+        <h2 class="adm-card__title" style="margin:0 0 .35rem">Ajouter un formateur</h2>
+        <p style="margin:0 0 .75rem;font-size:.78rem;color:var(--text-soft)">Choisissez un compte <strong>membre</strong>. La fiche est créée au grade Alpha avec un NIF automatique, et reliée au compte.</p>
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end">
-          <label style="font-size:.75rem">NIF<br><input class="adm-select" id="ajNif" inputmode="numeric" maxlength="12" style="width:120px"></label>
-          <label style="font-size:.75rem">Nom et prénoms<br><input class="adm-select" id="ajNom" maxlength="120" style="width:220px"></label>
-          <label style="font-size:.75rem">Grade<br><select class="adm-select" id="ajGrade"><option value="alpha">Alpha (Fα)</option><option value="local">Local Alpha (FLα)</option><option value="national">National Alpha (FNα)</option><option value="fij">Int. Junior (FIJ)</option><option value="fis">Int. Sénior (FIS)</option></select></label>
-          <label style="font-size:.75rem">OL<br><select class="adm-select" id="ajOl"><option value="">—</option><option value="1">JCI Lomé Flamboyant</option><option value="2">JCI Lomé Prestige</option><option value="3">JCI Lomé Cocotier</option><option value="4">JCI Lomé Azur</option><option value="5">JCI Universitaire Lomé</option><option value="6">JCI Baguida Impact</option><option value="7">JCI Agoè-Nyivé Pioneer</option><option value="8">JCI Sanguéra Excellence</option><option value="9">JCI Djagble Leader</option><option value="10">JCI Aného Solidarité</option><option value="11">JCI Tsévié Palme d&#39;Or</option><option value="12">JCI Kpalimé Tsitsatsè</option><option value="13">JCI Kara Elite</option></select></label>
-          <label style="font-size:.75rem">E-mail (facultatif)<br><input class="adm-select" id="ajEmail" type="email" style="width:220px"></label>
-          <button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button>
+          <label style="font-size:.75rem">Compte membre<br><select class="adm-select" id="ajCompte" style="min-width:300px"><option value="">Chargement…</option></select></label>
+          <div style="font-size:.75rem">NIF attribué<br><strong id="ajNifAuto" style="display:inline-block;padding:.45rem .7rem;background:#FAF7F2;border-radius:6px;font-size:.9rem;color:#0B1F3A">—</strong></div>
+          <div style="font-size:.75rem">Grade<br><strong style="display:inline-block;padding:.45rem .7rem;font-size:.9rem;color:#0B1F3A">Alpha (Fα)</strong></div>
+          <button class="adm-btn adm-btn--primary" type="submit">Créer la fiche formateur</button>
         </div>
         <p id="ajMsg" role="status" style="margin:.6rem 0 0;font-size:.8rem;color:#B91C1C"></p>
-        <p style="margin:.3rem 0 0;font-size:.74rem;color:var(--text-soft)">L'e-mail permet la liaison automatique quand le formateur crée son compte avec cette adresse. Il n'est jamais affiché sur le site.</p>
       </form>
       <!-- Comptes et niveaux d'accès (DINF) -->
       <div class="adm-card" id="comptesCard" data-auth-min-role="5" hidden>
         <div class="adm-card__head">
-          <h2 class="adm-card__title">Comptes et niveaux d'accès</h2>
+          <h2 class="adm-card__title">Comptes</h2>
           <input class="adm-search__input" id="cRecherche" type="search" placeholder="Nom, e-mail, NIF…" aria-label="Rechercher un compte" style="min-width:200px">
         </div>
         <div class="adm-card__body">
-          <p style="margin:0;padding:.75rem 1.25rem;font-size:.78rem;color:var(--text-soft);line-height:1.6">
-            <strong>1</strong> Membre · <strong>2</strong> Formateur · <strong>3</strong> Coordinateur (président d'OL ou responsable de cercle, limité à son OL) ·
-            <strong>4</strong> Administrateur de contenu (messages, contenus) · <strong>5</strong> Administration nationale (tous les droits, décisions).
-          </p>
+          <p style="margin:0;padding:.75rem 1.25rem;font-size:.78rem;color:var(--text-soft);line-height:1.6">Modifiez ici les informations d'un compte, son OL et son statut (invité ou membre). Les niveaux d'accès des responsables s'attribuent dans l'onglet <a href="#" onclick="showSection('admins');return false">Admins</a>.</p>
           <div class="adm-table-wrap">
             <table class="adm-table" aria-label="Comptes du site">
-              <thead><tr><th scope="col">Compte</th><th scope="col">Niveau</th><th scope="col">Fonction</th><th scope="col">OL</th><th scope="col">Commission</th><th scope="col">Statut</th><th scope="col"></th></tr></thead>
-              <tbody id="comptesBody"><tr><td colspan="7">Chargement…</td></tr></tbody>
+              <thead><tr><th scope="col">Compte</th><th scope="col">OL</th><th scope="col">Statut</th><th scope="col">Accès</th><th scope="col"></th></tr></thead>
+              <tbody id="comptesBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -1097,14 +1106,42 @@
     <section class="adm-section" id="sec-espaceol" aria-labelledby="eol-title">
       <div class="adm-section-bar">
         <div class="adm-section-bar__left"><div>
-          <h1 class="adm-section-bar__title" id="eol-title">Espace OL</h1>
-          <p class="adm-section-bar__sub">Programmer les formations de l'OL et proposer les formateurs — l'INF retient et valide</p>
+          <h1 class="adm-section-bar__title" id="eol-title">Espace OL et Organe</h1>
+          <p class="adm-section-bar__sub">OL : comité directeur, membres, adhésions et formations — Organes nationaux : composition par mandat</p>
         </div></div>
-        <label class="eol-olsel">Organisation locale
-          <select id="eolOl" aria-label="Organisation locale"></select>
+        <label class="eol-olsel">OL ou organe
+          <select id="eolOl" aria-label="Organisation locale ou organe"></select>
         </label>
       </div>
 
+      <!-- Composition de l'organe (CDL, Bureau INF, CDN, Commission) -->
+      <div class="adm-card" id="orgCard">
+        <div class="adm-card__head">
+          <span class="adm-card__title" id="orgTitre">Comité Directeur Local</span>
+          <div class="adm-btn-grp" style="display:flex;align-items:center;gap:.5rem">
+            <label style="font-size:.75rem;color:var(--text-soft)">Mandat <select id="orgMandat" class="adm-select" style="width:auto"></select></label>
+            <button class="adm-btn adm-btn--ghost" type="button" id="orgNouveauMandat" hidden>+ Nouveau mandat</button>
+          </div>
+        </div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Composition de l'organe">
+          <thead><tr><th scope="col" style="width:32%">Poste</th><th scope="col">Titulaire</th><th scope="col" style="width:210px"></th></tr></thead>
+          <tbody id="orgBody"><tr><td colspan="3">Chargement…</td></tr></tbody>
+        </table></div>
+        <div id="orgAjouts" class="org-ajouts"></div>
+        <form id="orgForm" class="adm-card__body--pad pub-form" hidden novalidate>
+          <input type="hidden" id="ofPoste"><input type="hidden" id="ofId">
+          <div class="pub-grid">
+            <label class="pub-full" id="ofCandWrap"><span id="ofCandLbl">Membre</span>
+              <input id="ofCand" list="ofCandListe" placeholder="Tapez un nom…" autocomplete="off"><datalist id="ofCandListe"></datalist></label>
+            <label id="ofIntWrap" class="pub-full"><span id="ofIntLbl">Intitulé</span><input id="ofIntitule" maxlength="60" placeholder="ex. Protocole"></label>
+            <div id="ofDomWrap" class="pub-full"><div class="info-lbl" id="ofDomLbl" style="font-size:.78rem;font-weight:600;color:var(--text-soft);margin-bottom:.4rem">Domaines</div><div id="ofDomaines" style="display:flex;gap:1rem;flex-wrap:wrap"></div></div>
+          </div>
+          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit" id="ofOk">Enregistrer</button><button class="adm-btn adm-btn--ghost" type="button" id="ofAnnuler">Annuler</button><span id="ofMsg" role="status"></span></div>
+        </form>
+        <p id="orgNote" style="margin:0;padding:.6rem 1.25rem;font-size:.75rem;color:var(--text-soft)"></p>
+      </div>
+
+      <div id="eolCartesOL">
       <!-- Demandes d'adhésion (président de l'OL niveau 3, DINF niveau 5) -->
       <div class="adm-card" id="eolAdhCard" hidden>
         <div class="adm-card__head"><span class="adm-card__title">Demandes d'adhésion <span id="eolAdhCount" class="adm-nav__badge" style="position:static;margin-left:.4rem"></span></span>
@@ -1187,6 +1224,56 @@
           <ul id="eiListe" style="margin:0;padding-left:1.2rem;font-size:.85rem;columns:2"></ul>
         </div>
       </div>
+      </div><!-- /#eolCartesOL -->
+    </section>
+
+    <!-- ════ SECTION : ADMINS (niveaux d'accès par fonction) ═══════════════ -->
+    <section class="adm-section" id="sec-admins" aria-labelledby="adm-admins-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="adm-admins-title">Admins</h1>
+          <p class="adm-section-bar__sub">Niveaux d'accès des responsables des OL et des organes — mandat <span id="admMandat">—</span></p>
+        </div></div>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Organisations locales — PL et coordinateurs (niveau 3, limités à leur OL)</span></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Accès des OL">
+          <thead><tr><th scope="col">OL</th><th scope="col">Président(e) (PL)</th><th scope="col">Coordinateurs</th><th scope="col" style="width:280px"></th></tr></thead>
+          <tbody id="admOlBody"><tr><td colspan="4">Chargement…</td></tr></tbody>
+        </table></div>
+        <p class="adm-note-bas">Le PL reçoit le niveau 3 automatiquement à sa désignation (Espace OL et Organe). Les coordinateurs sont nommés ici par les niveaux 4 et 5.</p>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Institut National de Formation, CDN et Commission</span></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Accès des organes">
+          <thead><tr><th scope="col">Fonction</th><th scope="col">Accès donné</th><th scope="col">Titulaire du poste</th><th scope="col">Accès actuel</th><th scope="col" style="width:200px"></th></tr></thead>
+          <tbody id="admOrgBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+        <p class="adm-note-bas">Les titulaires viennent de la composition des organes (Espace OL et Organe). Seul le niveau 5 accorde ou retire ces accès.</p>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Administrateurs de contenu (niveau 4)</span>
+          <div class="adm-btn-grp" data-auth-min-role="5" hidden style="display:flex;gap:.4rem;align-items:center">
+            <input id="admContenuCand" list="admContenuListe" class="adm-select" placeholder="Choisir un membre…" style="min-width:240px"><datalist id="admContenuListe"></datalist>
+            <button class="adm-btn adm-btn--primary" type="button" id="admContenuAjout">Ajouter</button>
+          </div></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Administrateurs de contenu">
+          <tbody id="admContenuBody"><tr><td>Chargement…</td></tr></tbody>
+        </table></div>
+        <p class="adm-note-bas">Ils gèrent les actualités, les ressources et les messages reçus.</p>
+      </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Tous les comptes ayant un accès particulier</span></div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Accès actifs">
+          <thead><tr><th scope="col">Compte</th><th scope="col">OL</th><th scope="col">Accès</th><th scope="col"></th></tr></thead>
+          <tbody id="admTousBody"><tr><td colspan="4">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+      <p id="admMsg" role="status" style="font-size:.82rem;color:var(--adm-danger);margin:.5rem 0"></p>
     </section>
 
     </main>
@@ -1406,6 +1493,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/organes.js"></script>
 <script src="js/ui.js"></script>
 <script>
 /* ── Demandes de liaison au NIF (niveau 5 — DINF) ──────────────── */
@@ -1545,6 +1633,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var S = null, OLS = {}, NOMS = {}, charge = false;
   var NIVEAUX = { 0: 'Visiteur', 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'Admin national' };
+  var FONC_LIB = { president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice) d\'OL', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'Secrétaire Général(e) de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF', responsable_cercle: 'Responsable de cercle' };
   var FONCTIONS = [['visiteur', 'Visiteur'], ['membre', 'Membre'], ['formateur', 'Formateur'], ['president_ol', 'Président(e) d\'OL'], ['responsable_cercle', 'Responsable de cercle'],
     ['commission', 'Commission de certification'], ['admin_contenu', 'Administrateur de contenu'], ['sg_inf', 'SG de l\'INF'], ['admin_inf', 'Direction de l\'INF']];
   var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
@@ -1610,26 +1699,37 @@
     return '<select class="adm-select" data-f="ol" style="max-width:170px"><option value="">—</option>' +
       Object.keys(OLS).map(function (id) { return '<option value="' + id + '"' + (String(v) === id ? ' selected' : '') + '>' + esc(olNom(id)) + '</option>'; }).join('') + '</select>';
   }
+  function statutCompte(x) {
+    if (x.suspendu) return '<span class="pill pill--red">Suspendu</span>';
+    if (x.niveau === 0) return '<span class="pill pill--yellow">Invité</span>';
+    if (x.formateur_nif) return '<span class="pill pill--green">Formateur</span>';
+    return '<span class="pill pill--blue">Membre</span>';
+  }
+  function accesCompte(x) {
+    var t = [];
+    if (x.niveau >= 3) t.push('Niveau ' + x.niveau + ' · ' + (FONC_LIB[x.fonction] || NIVEAUX[x.niveau]));
+    if (x.droit_cotisation) t.push('Cotisations');
+    if (x.commission) t.push('Commission (' + (x.commission === 'president' ? 'président' : 'membre') + ')');
+    return t.length ? '<span style="font-size:.78rem">' + t.map(esc).join('<br>') + '</span>' : '<span style="color:var(--text-soft);font-size:.78rem">—</span>';
+  }
+  function vignette(x) {
+    var ini = (x.nom_complet || '?').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+    return '<span class="cpt-av">' + (x.photo_url ? '<img src="' + esc(x.photo_url) + '" alt="">' : esc(ini)) + '</span>';
+  }
   function afficherComptes() {
     var q = ($('cRecherche').value || '').toLowerCase().trim();
-    var l = comptes.filter(function (x) { return !q || ((x.nom_complet || '') + ' ' + x.email + ' ' + (x.formateur_nif || '')).toLowerCase().indexOf(q) !== -1; });
-    if (!l.length) { vide('comptesBody', 7, 'Aucun compte.'); return; }
+    var l = comptes.filter(function (x) { return !q || ((x.nom_complet || '') + ' ' + x.email + ' ' + (x.formateur_nif || '') + ' ' + (x.profession || '')).toLowerCase().indexOf(q) !== -1; });
+    if (!l.length) { vide('comptesBody', 5, 'Aucun compte.'); return; }
     $('comptesBody').innerHTML = l.map(function (x) {
       var moi = x.user_id === S.userId;
       return '<tr data-user="' + x.user_id + '">' +
-        '<td><strong>' + esc(x.nom_complet || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(x.email) + (x.formateur_nif ? ' · NIF ' + esc(x.formateur_nif) : '') +
-          (x.confirme ? '' : ' · <span style="color:#B45309">e-mail non confirmé</span>') + '<br>Dernière connexion : ' + (x.derniere_connexion ? dfr(x.derniere_connexion) : 'jamais') + '</span></td>' +
-        '<td><select class="adm-select" data-f="niveau"' + (moi ? ' disabled title="Vous ne pouvez pas modifier votre propre niveau"' : '') + '>' +
-          [0, 1, 2, 3, 4, 5].map(function (n) { return '<option value="' + n + '"' + (x.niveau === n ? ' selected' : '') + '>' + n + ' · ' + NIVEAUX[n] + '</option>'; }).join('') + '</select></td>' +
-        '<td><select class="adm-select" data-f="fonction">' + FONCTIONS.map(function (f) { return '<option value="' + f[0] + '"' + (x.fonction === f[0] ? ' selected' : '') + '>' + f[1] + '</option>'; }).join('') +
-          (x.fonction && !FONCTIONS.some(function (f) { return f[0] === x.fonction; }) ? '<option value="' + esc(x.fonction) + '" selected>' + esc(x.fonction) + '</option>' : '') + '</select></td>' +
-        '<td>' + selectOL(x.ol_id) + '</td>' +
-        '<td><select class="adm-select" data-f="commission"' + (x.formateur_nif ? '' : ' disabled title="Compte non relié à une fiche formateur"') + '>' +
-          '<option value="">—</option><option value="membre"' + (x.commission === 'membre' ? ' selected' : '') + '>Membre</option><option value="president"' + (x.commission === 'president' ? ' selected' : '') + '>Président</option></select></td>' +
-        '<td><label style="font-size:.78rem;white-space:nowrap"><input type="checkbox" data-f="suspendu"' + (x.suspendu ? ' checked' : '') + (moi ? ' disabled' : '') + '> Suspendu</label></td>' +
-        '<td><div class="adm-btn-grp" style="flex-wrap:nowrap"><button class="adm-btn adm-btn--primary" type="button" data-save-compte style="padding:.3rem .7rem">Enregistrer</button>' +
+        '<td><div style="display:flex;gap:.6rem;align-items:center">' + vignette(x) + '<div><strong>' + esc(x.nom_complet || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(x.email || '') + (x.formateur_nif ? ' · NIF ' + esc(x.formateur_nif) : '') +
+          (x.profession ? ' · ' + esc(x.profession) : '') + (x.confirme ? '' : ' · <span style="color:#B45309">e-mail non confirmé</span>') + '<br>Dernière connexion : ' + (x.derniere_connexion ? dfr(x.derniere_connexion) : 'jamais') + '</span></div></div></td>' +
+        '<td>' + esc(x.ol_id ? olNom(x.ol_id) : '—') + '</td><td>' + statutCompte(x) + '</td><td>' + accesCompte(x) + '</td>' +
+        '<td><div class="adm-btn-grp" style="flex-wrap:nowrap"><button class="adm-btn adm-btn--ghost" type="button" data-edit-compte style="padding:.3rem .7rem">Modifier</button>' +
           (moi ? '' : '<button class="adm-btn adm-btn--danger" type="button" data-del-compte style="padding:.3rem .7rem" title="Supprimer définitivement ce compte">Supprimer</button>') + '</div></td></tr>';
     }).join('');
+    if (window.__majAjoutFormateur) window.__majAjoutFormateur(comptes);
   }
   function chargerComptes() {
     c().rpc('liste_comptes').then(function (r) {
@@ -1779,8 +1879,13 @@
 
   /* ── Actions ─────────────────────────────────────────────── */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-save-compte],[data-del-compte],[data-pos],[data-dossier],[data-visa]');
+    var t = e.target.closest && e.target.closest('[data-save-compte],[data-del-compte],[data-edit-compte],[data-pos],[data-dossier],[data-visa]');
     if (!t) return;
+    if (t.hasAttribute('data-edit-compte')) {
+      var tre = t.closest('tr'), cx = comptes.filter(function (x) { return x.user_id === tre.getAttribute('data-user'); })[0];
+      if (cx && window.__ouvrirCompte) window.__ouvrirCompte(cx, OLS);
+      return;
+    }
     if (t.hasAttribute('data-del-compte')) {
       var trd = t.closest('tr'), uid = trd.getAttribute('data-user');
       var cpt = comptes.filter(function (x) { return x.user_id === uid; })[0] || {};
@@ -1843,6 +1948,7 @@
   }
   window.ADM = {
     rechargerComptes: function () { chargerComptes(); },
+    comptes: function () { return comptes; },
     supprimerCompte: function (uid, libelle, apres) {
       if (!confirm('Supprimer définitivement le compte de ' + libelle + ' ?\n\nLa personne ne pourra plus se connecter. Sa fiche formateur, ses rapports et son historique sont conservés ; elle pourra se réinscrire plus tard.\n\nCette action est irréversible.')) return;
       c().rpc('supprimer_compte', { p_user: uid }).then(function (r) {
@@ -1871,18 +1977,29 @@
   });
 })();
 
-/* Ajout d'une fiche formateur (DINF) */
+/* Ajout d'un formateur depuis un compte membre (DINF), NIF automatique */
 (function () {
   var f = document.getElementById('ajoutForm'); if (!f) return;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function nifSuivant() { JCIAuth.client().rpc('prochain_nif').then(function (r) { $('ajNifAuto').textContent = r.error ? '—' : r.data; }); }
+  window.__majAjoutFormateur = function (comptes) {
+    var l = comptes.filter(function (x) { return x.niveau >= 1 && !x.formateur_nif && !x.suspendu && x.fonction !== 'admin_inf'; });
+    $('ajCompte').innerHTML = l.length ? '<option value="">— Choisir un membre —</option>' + l.map(function (x) { return '<option value="' + x.user_id + '">' + esc(x.nom_complet || x.email) + (x.email ? ' — ' + esc(x.email) : '') + '</option>'; }).join('')
+      : '<option value="">Aucun compte membre sans fiche formateur</option>';
+    nifSuivant();
+  };
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var v = function (id) { return document.getElementById(id).value.trim(); }, msg = document.getElementById('ajMsg');
-    msg.style.color = '#B91C1C'; msg.textContent = '';
-    JCIAuth.client().rpc('ajouter_formateur', { p_nif: v('ajNif'), p_nom: v('ajNom'), p_grade: v('ajGrade'), p_ol_id: v('ajOl') ? +v('ajOl') : null, p_email: v('ajEmail') || null })
-      .then(function (r) {
-        if (r.error) { msg.textContent = r.error.message; return; }
-        msg.style.color = '#166534'; msg.textContent = 'Fiche ajoutée. Rechargez la page pour la voir dans la liste.'; f.reset();
-      });
+    var msg = $('ajMsg'), u = $('ajCompte').value; msg.style.color = '#B91C1C'; msg.textContent = '';
+    if (!u) { msg.textContent = 'Choisissez un compte membre.'; return; }
+    var nom = $('ajCompte').selectedOptions[0].text.split(' — ')[0];
+    if (!confirm('Créer la fiche formateur de ' + nom + ' (grade Alpha, NIF ' + $('ajNifAuto').textContent + ') ?')) return;
+    JCIAuth.client().rpc('creer_formateur', { p_user: u }).then(function (r) {
+      if (r.error) { msg.textContent = r.error.message; return; }
+      msg.style.color = '#166534'; msg.textContent = '✓ Fiche créée : ' + nom + ' — NIF ' + r.data + '. Le compte est maintenant formateur.';
+      if (window.ADM) ADM.rechargerComptes(); if (window.__rechargerFormateurs) window.__rechargerFormateurs();
+    });
   });
 })();
 </script>
@@ -1988,6 +2105,10 @@
   function erreur(r) { var m = (r.error && r.error.message) || ''; return /row-level|Accès refusé|permission/i.test(m) ? 'Action non autorisée pour votre niveau d\'accès.' : /duplicate|unique/i.test(m) ? 'Ce formateur est déjà positionné sur cette formation.' : 'Erreur : ' + m; }
 
   function chargerOL() {
+    var org = /^org:/.test($('eolOl').value);
+    $('eolCartesOL').hidden = org;
+    if (window.__chargerComposition) window.__chargerComposition();
+    if (org) return;
     var o = OLS.filter(function (x) { return x.id === olId(); })[0] || {};
     $('eolNom').textContent = '— ' + (o.nom || '');
     $('eolPresMsg').textContent = ''; $('eolForm').hidden = true; $('eolPanneau').hidden = true;
@@ -2131,7 +2252,8 @@
     var l = MEMBRES.filter(function (m) { return !q || (m.nom || '').toLowerCase().indexOf(q) >= 0 || (m.nif || '').indexOf(q) >= 0; });
     $('eolMbCount').textContent = '(' + MEMBRES.length + ' — ' + MEMBRES.filter(function (m) { return m.a_compte; }).length + ' avec compte)';
     $('eolMbBody').innerHTML = l.length ? l.map(function (m) {
-      return '<tr><td>' + esc(m.nom) + (m.est_president ? ' <span class="pill pill--gold" style="background:#FBF3E4;color:#8A6418">Président(e)</span>' : '') + '</td>' +
+      var ini = String(m.nom || '?').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+      return '<tr><td><div style="display:flex;gap:.6rem;align-items:center"><span class="cpt-av">' + (m.photo_url ? '<img src="' + esc(m.photo_url) + '" alt="">' : esc(ini)) + '</span><span>' + esc(m.nom) + '</span></div>' + (m.est_president ? ' <span class="pill pill--gold" style="background:#FBF3E4;color:#8A6418">Président(e)</span>' : '') + '</td>' +
         '<td>' + esc(m.nif || '—') + '</td><td>' + (GRADES[m.grade] || (m.nif ? '—' : 'Membre')) + '</td>' +
         '<td>' + (m.a_compte ? '<span class="pill pill--green">Oui</span> <span style="font-size:.72rem;color:var(--text-soft)">' + (NIVX[m.niveau] || '') + '</span>' : '<span style="color:var(--text-soft);font-size:.8rem">Pas encore</span>') + '</td></tr>';
     }).join('') : '<tr><td colspan="4" style="color:var(--text-soft)">Aucun membre.</td></tr>';
@@ -2211,7 +2333,7 @@
       document.querySelectorAll('.adm-nav__item[data-sec]').forEach(function (n) { if (n.getAttribute('data-sec') !== 'espaceol') n.hidden = true; });
       document.querySelectorAll('.adm-nav__section').forEach(function (n) { n.hidden = true; });
       var b = $('admNiveauBadge'); if (b) b.textContent = 'Niveau 3';
-      var t = $('admNiveauTxt'); if (t) t.textContent = 'Niveau 3 — Coordinateur OL';
+      var t = $('admNiveauTxt'); if (t) t.textContent = 'Niveau 3 — ' + (S.fonction === 'president_ol' ? 'Président(e) d\'OL' : 'Coordinateur(rice) d\'OL');
       showSection('espaceol');
     }
     Promise.all([
@@ -2228,9 +2350,13 @@
         $('eolBody').innerHTML = '<tr><td colspan="6">Votre compte n\'est rattaché à aucune OL. Demandez au DINF de vous en attribuer une.</td></tr>';
         $('eolOl').disabled = true; $('eolNouvelle').disabled = true; return;
       }
-      $('eolOl').innerHTML = liste.map(function (o) { return '<option value="' + o.id + '">' + esc(o.nom) + '</option>'; }).join('');
+      $('eolOl').innerHTML = '<optgroup label="Organisations locales">' + liste.filter(function (o) { return !o.est_inf; }).map(function (o) { return '<option value="' + o.id + '">JCI ' + esc(o.nom) + '</option>'; }).join('') + '</optgroup>' +
+        (S.role >= 4 ? '<optgroup label="Organes nationaux"><option value="org:inf">Institut National de Formation (Bureau)</option><option value="org:cdn">Comité Directeur National (CDN)</option><option value="org:commission">Commission Nationale de Certification</option>' +
+          liste.filter(function (o) { return o.est_inf; }).map(function (o) { return '<option value="' + o.id + '">INF — formations</option>'; }).join('') + '</optgroup>' : '');
       $('eolOl').disabled = S.role < 4;
-      if (S.olId && liste.some(function (o) { return o.id === S.olId; })) $('eolOl').value = S.olId;
+      var monOl = liste.filter(function (o) { return o.id === S.olId; })[0];
+      if (monOl && monOl.est_inf && S.role >= 4) $('eolOl').value = 'org:inf';
+      else if (monOl) $('eolOl').value = S.olId;
       chargerOL(); chargerAdhesions();
     });
   });
@@ -2334,6 +2460,351 @@
     if (!F.compte || !window.ADM) return;
     ADM.supprimerCompte(F.compte.user_id, F.compte.nom, function () { ouvrir(F.nif); });
   });
+})();
+</script>
+<!-- ════ FENÊTRE : MODIFIER UN COMPTE (DINF) ═══════════════ -->
+<div id="cptModal" class="fm-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="cpTitre">
+  <div class="fm-box" style="max-width:600px">
+    <div class="fm-head"><h2 id="cpTitre">Modifier le compte</h2><button type="button" class="fm-close" data-cp-fermer aria-label="Fermer">×</button></div>
+    <form id="cpForm" novalidate>
+      <div class="pub-grid" style="grid-template-columns:repeat(2,1fr)">
+        <label class="pub-full">Nom et prénoms *<input id="cpNom" maxlength="120"></label>
+        <label>Genre<select id="cpGenre"><option value="">— À préciser —</option><option value="femme">Femme</option><option value="homme">Homme</option></select></label>
+        <label>Profession / domaine<input id="cpProf" maxlength="120"></label>
+        <label>Organisation locale<select id="cpOl"></select></label>
+        <label>Statut<select id="cpStatut"><option value="0">Invité (visiteur)</option><option value="1">Membre</option></select></label>
+      </div>
+      <p id="cpNote" class="fm-info" style="display:none"></p>
+      <div class="fm-actions">
+        <button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button>
+        <button class="adm-btn adm-btn--ghost" type="button" data-cp-fermer>Annuler</button>
+        <span id="cpMsg" role="status" style="font-size:.8rem;color:var(--adm-danger)"></span>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+/* ── Modifier un compte (DINF) : informations, OL, invité/membre ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var X = null;
+  function fermer() { $('cptModal').hidden = true; document.body.style.overflow = ''; }
+  window.__ouvrirCompte = function (x, OLS) {
+    X = x; $('cpMsg').textContent = '';
+    $('cpTitre').textContent = x.nom_complet || 'Compte';
+    $('cpNom').value = x.nom_complet || ''; $('cpGenre').value = x.genre || ''; $('cpProf').value = x.profession || '';
+    $('cpOl').innerHTML = '<option value="">—</option>' + Object.keys(OLS || {}).map(function (id) { return '<option value="' + id + '">' + (OLS[id].nom || OLS[id]) + '</option>'; }).join('');
+    $('cpOl').value = x.ol_id || '';
+    var fixe = x.niveau >= 2;
+    $('cpStatut').disabled = fixe; $('cpStatut').value = x.niveau >= 1 ? '1' : '0';
+    $('cpNote').style.display = fixe ? 'block' : 'none';
+    $('cpNote').textContent = fixe ? (x.formateur_nif ? 'Ce compte est formateur (NIF ' + x.formateur_nif + ') : son statut suit sa fiche formateur.' : '') +
+      (x.niveau >= 3 ? ' Ses droits d\'accès se gèrent dans l\'onglet Admins.' : '') : '';
+    $('cptModal').hidden = false; document.body.style.overflow = 'hidden'; $('cpNom').focus();
+  };
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-cp-fermer]')) fermer(); });
+  $('cptModal').addEventListener('click', function (e) { if (e.target === this) fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('cptModal').hidden) fermer(); });
+  $('cpForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('cpNom').value.trim().length < 3) { $('cpMsg').textContent = 'Le nom est obligatoire.'; return; }
+    JCIAuth.client().rpc('modifier_compte', { p_user: X.user_id, p_nom: $('cpNom').value, p_genre: $('cpGenre').value || null, p_profession: $('cpProf').value,
+      p_ol_id: $('cpOl').value ? +$('cpOl').value : null, p_membre: X.niveau >= 2 ? null : $('cpStatut').value === '1' }).then(function (r) {
+      if (r.error) { $('cpMsg').textContent = r.error.message; return; }
+      fermer(); if (window.ADM) ADM.rechargerComptes();
+    });
+  });
+})();
+</script>
+<script>
+/* ── Composition des organes : CDL (OL), Bureau INF, CDN, Commission ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var O = window.JCIOrganes, S = null, ROWS = [], CAND = [], DROITS = { postes: false, pn: false }, MANDATS = [], tour = 0;
+  function c() { return JCIAuth.client(); }
+  var esc = O.esc;
+  function cible() {
+    var v = $('eolOl').value || '';
+    if (/^org:/.test(v)) return { organe: v.slice(4), ol: null };
+    return { organe: 'ol', ol: +v || null };
+  }
+  function mandat() { return +$('orgMandat').value || null; }
+  function av(r) { return '<span class="cpt-av">' + (r.photo_url ? '<img src="' + esc(r.photo_url) + '" alt="">' : esc(O.initiales(r.nom))) + '</span>'; }
+  function titulaire(r) {
+    return '<div class="org-tit">' + av(r) + '<div><strong>' + esc(r.nom || '—') + '</strong>' +
+      (r.grade ? '<br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(O.GRADES[r.grade] || '') + (r.nif ? ' · NIF ' + esc(r.nif) : '') + '</span>' : '') +
+      (r.a_compte === false ? '<br><span style="font-size:.72rem;color:#B45309">pas encore de compte sur le site</span>' : '') + '</div></div>';
+  }
+  function peut(p) { return p.code === 'pn' ? DROITS.pn : DROITS.postes; }
+  function afficher() {
+    var t = cible(), postes = O.POSTES[t.organe] || [];
+    $('orgTitre').textContent = O.NOMS[t.organe] + (t.organe === 'ol' ? ' — ' + ($('eolOl').selectedOptions[0] || {}).text : '');
+    var lignes = [];
+    postes.forEach(function (p) {
+      var rs = ROWS.filter(function (r) { return r.poste === p.code; });
+      if (p.multiple) {
+        rs.forEach(function (r) {
+          var act = peut(p) ? '<div class="adm-btn-grp">' + (p.type ? '<button class="adm-btn adm-btn--ghost" type="button" data-org-edit="' + r.id + '">' + (p.type === 'intitule' ? 'Intitulé' : p.type === 'zones' ? 'Zones' : 'Domaines') + '</button>' : '') +
+            '<button class="adm-btn adm-btn--danger" type="button" data-org-retirer="' + r.id + '">Retirer</button></div>' : '';
+          lignes.push('<tr><td>' + esc(O.libelle(t.organe, r)) + '</td><td>' + titulaire(r) + '</td><td>' + act + '</td></tr>');
+        });
+        return;
+      }
+      var r = rs[0];
+      var act = '';
+      if (p.fixe) act = '<span style="font-size:.74rem;color:var(--text-soft)">' + (S.role >= 4 ? 'Désigné(e) plus bas, carte « Président(e) de l\'OL »' : 'Désigné(e) par l\'INF') + '</span>';
+      else if (peut(p)) act = r ? '<button class="adm-btn adm-btn--danger" type="button" data-org-retirer="' + r.id + '">Retirer</button>'
+        : '<button class="adm-btn adm-btn--primary" type="button" data-org-choisir="' + p.code + '">Choisir</button>';
+      lignes.push('<tr><td>' + esc(p.label) + '</td><td>' + (r ? titulaire(r) : '<span style="color:var(--text-soft)">— Vacant —</span>') + '</td><td>' + act + '</td></tr>');
+    });
+    $('orgBody').innerHTML = lignes.join('') || '<tr><td colspan="3">—</td></tr>';
+    $('orgAjouts').innerHTML = DROITS.postes ? postes.filter(function (p) { return p.multiple; }).map(function (p) {
+      return '<button class="adm-btn adm-btn--ghost" type="button" data-org-ajouter="' + p.code + '">+ ' + esc(p.ajouter) + '</button>';
+    }).join('') : '';
+    var qui = { ol: 'le président de l\'OL et les niveaux 4 et 5', cdn: 'le Président National et le niveau 5 (le PN est nommé par le niveau 5)', inf: 'le niveau 5, parmi les formateurs', commission: 'le niveau 5, parmi les formateurs' }[t.organe];
+    $('orgNote').textContent = (DROITS.postes ? '' : 'Consultation seule. ') + 'Composition gérée par ' + qui + '. Elle est affichée sur le site public.';
+  }
+  function charger() {
+    var t = cible(), n = ++tour;
+    var opt = $('eolOl').selectedOptions[0];
+    $('orgCard').hidden = !!(opt && /^INF —/.test(opt.textContent));
+    if ($('orgCard').hidden || (t.organe === 'ol' && !t.ol)) return;
+    $('orgForm').hidden = true;
+    $('orgBody').innerHTML = '<tr><td colspan="3">Chargement…</td></tr>';
+    Promise.all([
+      c().rpc('composition_organe', { p_organe: t.organe, p_ol: t.ol, p_mandat: mandat() }),
+      c().rpc('peut_composer', { p_organe: t.organe, p_ol: t.ol, p_mandat: mandat() })
+    ]).then(function (rr) {
+      if (n !== tour) return;
+      if (rr[0].error) { $('orgBody').innerHTML = '<tr><td colspan="3">Erreur : ' + esc(rr[0].error.message) + '</td></tr>'; return; }
+      ROWS = rr[0].data || []; DROITS = rr[1].data || { postes: false, pn: false };
+      CAND = [];
+      afficher();
+    });
+  }
+  window.__chargerComposition = function () { if (S) charger(); };
+  function candidats() {
+    var t = cible();
+    if (CAND.length) return Promise.resolve(CAND);
+    return c().rpc('candidats_organe', { p_organe: t.organe, p_ol: t.ol }).then(function (r) { CAND = r.data || []; return CAND; });
+  }
+  function libCand(x) { return x.nom + (x.nif ? ' — ' + (O.GRADES[x.grade] || '') + ' ' + x.nif : '') + (x.ol ? ' — ' + x.ol : ''); }
+  function ouvrirForm(code, row) {
+    var t = cible(), p = O.poste(t.organe, code), dom = O.listeDom(p);
+    $('ofPoste').value = code; $('ofId').value = row ? row.id : ''; $('ofMsg').textContent = '';
+    $('ofCandWrap').hidden = !!row; $('ofCand').value = '';
+    $('ofCandLbl').textContent = (t.organe === 'inf' || t.organe === 'commission' ? 'Formateur' : 'Membre') + ' — ' + p.label;
+    $('ofIntWrap').hidden = p.type !== 'intitule';
+    $('ofIntLbl').textContent = p.code === 'directeur' ? 'Intitulé : « Directeur(rice) … »' : p.code === 'assistant' ? 'Intitulé : « Assistant(e) … »' : 'Intitulé : « Responsable … »';
+    $('ofIntitule').value = row ? (row.intitule || '') : '';
+    $('ofDomWrap').hidden = !dom;
+    if (dom) {
+      $('ofDomLbl').textContent = p.type === 'zones' ? 'Zones' : 'Domaines';
+      var pris = {}; ROWS.forEach(function (r) { if (r.poste === code && (!row || r.id !== row.id)) (r.domaines || []).forEach(function (d) { pris[d] = r.nom; }); });
+      $('ofDomaines').innerHTML = Object.keys(dom).map(function (k) {
+        var mien = row && (row.domaines || []).indexOf(k) >= 0, occ = pris[k];
+        return '<label class="pub-check' + (occ ? ' org-dom-pris' : '') + '" title="' + (occ ? 'Attribué à ' + esc(occ) + ' : retirez-le d\'abord chez lui' : '') + '"><input type="checkbox" value="' + k + '"' + (mien ? ' checked' : '') + (occ ? ' disabled' : '') + '> ' + esc(dom[k]) + (occ ? ' <span style="font-size:.7rem">(' + esc(occ) + ')</span>' : '') + '</label>';
+      }).join('');
+    }
+    $('orgForm').hidden = false;
+    if (!row) candidats().then(function (l) {
+      var deja = {}; ROWS.forEach(function (r) { if (!O.poste(t.organe, r.poste).multiple || r.poste === code) deja[r.nom] = 1; });
+      $('ofCandListe').innerHTML = l.map(function (x) { return '<option value="' + esc(libCand(x)) + '"></option>'; }).join('');
+      $('ofCand').placeholder = l.length ? 'Tapez un nom… (' + l.length + ' possibles)' : 'Aucune personne éligible';
+      $('ofCand').focus();
+    });
+    $('orgForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-org-choisir],[data-org-ajouter],[data-org-edit],[data-org-retirer]'); if (!b) return;
+    if (b.hasAttribute('data-org-choisir')) ouvrirForm(b.getAttribute('data-org-choisir'));
+    else if (b.hasAttribute('data-org-ajouter')) ouvrirForm(b.getAttribute('data-org-ajouter'));
+    else if (b.hasAttribute('data-org-edit')) { var r = ROWS.filter(function (x) { return x.id === +b.getAttribute('data-org-edit'); })[0]; if (r) ouvrirForm(r.poste, r); }
+    else {
+      var rr = ROWS.filter(function (x) { return x.id === +b.getAttribute('data-org-retirer'); })[0];
+      if (!rr || !confirm('Retirer ' + rr.nom + ' du poste « ' + O.libelle(cible().organe, rr) + ' » ?')) return;
+      c().rpc('organe_retirer', { p_id: rr.id }).then(function (r) { if (r.error) { alert(r.error.message); return; } charger(); });
+    }
+  });
+  $('ofAnnuler').addEventListener('click', function () { $('orgForm').hidden = true; });
+  $('orgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = cible(), code = $('ofPoste').value, id = +$('ofId').value || null, p = O.poste(t.organe, code);
+    var doms = Array.prototype.map.call($('ofDomaines').querySelectorAll('input:checked'), function (i) { return i.value; });
+    if (O.listeDom(p) && !doms.length) { $('ofMsg').textContent = 'Cochez au moins un ' + (p.type === 'zones' ? 'zone.' : 'domaine.'); return; }
+    if (p.type === 'intitule' && $('ofIntitule').value.trim().length < 2) { $('ofMsg').textContent = 'Indiquez l\'intitulé.'; return; }
+    var q;
+    if (id) q = c().rpc('organe_modifier', { p_id: id, p_intitule: $('ofIntitule').value, p_domaines: doms });
+    else {
+      var v = $('ofCand').value.trim(), x = CAND.filter(function (k) { return libCand(k) === v; })[0];
+      if (!x) { var l = CAND.filter(function (k) { return k.nom.toLowerCase() === v.toLowerCase(); }); x = l.length === 1 ? l[0] : null; }
+      if (!x) { $('ofMsg').textContent = 'Choisissez une personne dans la liste proposée.'; return; }
+      q = c().rpc('organe_affecter', { p_mandat: mandat(), p_organe: t.organe, p_ol: t.ol, p_poste: code, p_intitule: $('ofIntitule').value || null,
+        p_domaines: doms.length ? doms : null, p_user: (t.organe === 'inf' || t.organe === 'commission') ? null : x.user_id, p_nif: (t.organe === 'inf' || t.organe === 'commission') ? x.nif : null });
+    }
+    $('ofOk').disabled = true;
+    q.then(function (r) {
+      $('ofOk').disabled = false;
+      if (r.error) { $('ofMsg').textContent = r.error.message; return; }
+      $('orgForm').hidden = true; charger();
+    });
+  });
+  $('orgMandat').addEventListener('change', charger);
+  $('orgNouveauMandat').addEventListener('click', function () {
+    var a = prompt('Année du nouveau mandat :', String((MANDATS[0] || {}).annee + 1 || new Date().getFullYear() + 1)); if (!a) return;
+    var th = prompt('Thème du mandat ' + a + ' (facultatif) :', '') || '';
+    c().rpc('creer_mandat', { p_annee: +a, p_theme: th }).then(function (r) { if (r.error) { alert(r.error.message); return; } chargerMandats(+a); });
+  });
+  function chargerMandats(choisi) {
+    return c().rpc('mandats_liste').then(function (r) {
+      MANDATS = r.data || [];
+      $('orgMandat').innerHTML = MANDATS.map(function (m) { return '<option value="' + m.annee + '"' + ((choisi ? m.annee === choisi : m.courant) ? ' selected' : '') + '>' + m.annee + (m.courant ? ' (en cours)' : '') + '</option>'; }).join('');
+      if (choisi) charger();
+    });
+  }
+  document.addEventListener('jci:auth', function (e) {
+    if (S || !e.detail || e.detail.role < 3) return;
+    S = e.detail;
+    $('orgNouveauMandat').hidden = S.role < 5;
+    chargerMandats().then(function () { if ($('eolOl').value) charger(); });
+  });
+})();
+</script>
+<script>
+/* ── Admins : niveaux d'accès attribués selon la fonction ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var O = window.JCIOrganes, S = null, CPT = [], OLS = [], COMPO = {}, charge = false;
+  function c() { return JCIAuth.client(); }
+  var esc = O.esc;
+  var LIB = { president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice)', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'SG de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF' };
+  function compte(uid) { return CPT.filter(function (x) { return x.user_id === uid; })[0]; }
+  function nomCpt(x) { return '<span class="cpt-av" style="width:28px;height:28px;font-size:.65rem">' + (x.photo_url ? '<img src="' + esc(x.photo_url) + '" alt="">' : esc(O.initiales(x.nom_complet))) + '</span> ' + esc(x.nom_complet || '—'); }
+  function msg(t) { $('admMsg').textContent = t || ''; }
+  function action(rpc, args, conf) {
+    if (conf && !confirm(conf)) return;
+    msg('');
+    c().rpc(rpc, args).then(function (r) { if (r.error) { msg(r.error.message); alert(r.error.message); return; } toutCharger(); if (window.ADM) ADM.rechargerComptes(); });
+  }
+  /* ── OL ── */
+  function afficherOL() {
+    $('admOlBody').innerHTML = OLS.filter(function (o) { return !o.est_inf; }).map(function (o) {
+      var pl = o.president_user_id ? compte(o.president_user_id) : null;
+      var coords = CPT.filter(function (x) { return x.niveau === 3 && x.ol_id === o.id && x.user_id !== o.president_user_id; });
+      return '<tr data-ol="' + o.id + '"><td><strong>JCI ' + esc(o.nom) + '</strong></td>' +
+        '<td>' + (pl ? nomCpt(pl) + '<br><span style="font-size:.72rem;color:var(--text-soft)">' + (pl.niveau >= 3 ? 'niveau ' + pl.niveau : 'sans accès') + '</span>' : '<span style="color:var(--text-soft)">— non désigné —</span>') + '</td>' +
+        '<td>' + (coords.length ? coords.map(function (x) { return '<div style="margin:.15rem 0">' + nomCpt(x) + ' <button class="adm-btn adm-btn--danger" type="button" data-adm-retirer="' + x.user_id + '" data-role="coordinateur" style="padding:.1rem .45rem;font-size:.7rem">Retirer</button></div>'; }).join('') : '<span style="color:var(--text-soft)">—</span>') + '</td>' +
+        '<td><div style="display:flex;gap:.3rem"><input class="adm-select" list="admOlListe' + o.id + '" data-adm-cand="' + o.id + '" placeholder="Membre de l\'OL…" style="min-width:150px" autocomplete="off"><datalist id="admOlListe' + o.id + '"></datalist>' +
+        '<button class="adm-btn adm-btn--primary" type="button" data-adm-coord="' + o.id + '" style="white-space:nowrap">+ Coordinateur</button></div></td></tr>';
+    }).join('');
+  }
+  function candidatsOL(ol, input) {
+    if (input.dataset.ok) return;
+    input.dataset.ok = '1';
+    c().rpc('candidats_organe', { p_organe: 'ol', p_ol: ol }).then(function (r) {
+      var l = (r.data || []).filter(function (x) { var k = compte(x.user_id); return !k || k.niveau < 3; });
+      input._cand = l;
+      $('admOlListe' + ol).innerHTML = l.map(function (x) { return '<option value="' + esc(x.nom) + '"></option>'; }).join('');
+      input.placeholder = l.length ? 'Membre de l\'OL… (' + l.length + ')' : 'Aucun membre éligible';
+    });
+  }
+  /* ── Organes ── */
+  var ROLES = [
+    { organe: 'inf', poste: 'dinf', fonction: 'DINF — Directeur(rice) de l\'INF', acces: 'Niveau 5 (administration nationale)', role: 'dinf', a: function (x) { return x.niveau >= 5; }, retrait: 'admin' },
+    { organe: 'inf', poste: 'sg', fonction: 'Secrétaire Général(e) de l\'INF', acces: 'Niveau 4', role: 'sg_inf', a: function (x) { return x.niveau >= 4; }, retrait: 'admin' },
+    { organe: 'inf', poste: 'tg', fonction: 'Trésorier(ère) Général(e) de l\'INF', acces: 'Valider les cotisations des formateurs', role: 'tg_inf', a: function (x) { return x.droit_cotisation; }, retrait: 'tg_inf' },
+    { organe: 'cdn', poste: 'pn', fonction: 'Président(e) National(e)', acces: 'Niveau 4 + composition du CDN', role: 'pn', a: function (x) { return x.niveau >= 4; }, retrait: 'admin' },
+    { organe: 'commission', poste: 'president', fonction: 'Président(e) de la Commission', acces: 'Commission (président)', role: 'commission_president', a: function (x) { return x.commission === 'president'; }, retrait: 'commission' },
+    { organe: 'commission', poste: 'rapporteur', fonction: 'Rapporteur(e) de la Commission', acces: 'Commission (membre)', role: 'commission_membre', a: function (x) { return !!x.commission; }, retrait: 'commission' },
+    { organe: 'commission', poste: 'membre', fonction: 'Membre de la Commission', acces: 'Commission (membre)', role: 'commission_membre', a: function (x) { return !!x.commission; }, retrait: 'commission' }
+  ];
+  function afficherOrganes() {
+    var dinf = S.role >= 5, lignes = [];
+    ROLES.forEach(function (R) {
+      var tit = (COMPO[R.organe] || []).filter(function (r) { return r.poste === R.poste; });
+      if (!tit.length) tit = [null];
+      tit.forEach(function (t, i) {
+        var k = t && t.uid ? compte(t.uid) : null, actuel = k && R.a(k);
+        var cellT = t ? '<div class="org-tit">' + (k ? nomCpt(k) : esc(t.nom)) + '</div>' + (!t.uid ? '<span style="font-size:.72rem;color:#B45309">pas de compte sur le site : accès impossible</span>' : '') : '<span style="color:var(--text-soft)">— poste vacant —</span>';
+        var etat = !t ? '—' : actuel ? '<span class="pill pill--green">Actif</span>' : t.uid ? '<span class="pill pill--yellow">Non accordé</span>' : '—';
+        var bouton = !dinf || !t || !t.uid ? '' : actuel
+          ? (t.uid === S.userId && R.retrait === 'admin' ? '' : '<button class="adm-btn adm-btn--danger" type="button" data-adm-retirer="' + t.uid + '" data-role="' + R.retrait + '">Retirer l\'accès</button>')
+          : '<button class="adm-btn adm-btn--success" type="button" data-adm-accorder="' + t.uid + '" data-role="' + R.role + '">Accorder l\'accès</button>';
+        lignes.push('<tr><td>' + (i === 0 ? '<strong>' + esc(R.fonction) + '</strong>' : '') + '</td><td style="font-size:.78rem">' + (i === 0 ? esc(R.acces) : '') + '</td><td>' + cellT + '</td><td>' + etat + '</td><td>' + bouton + '</td></tr>');
+      });
+    });
+    $('admOrgBody').innerHTML = lignes.join('');
+  }
+  function afficherContenu() {
+    var l = CPT.filter(function (x) { return x.niveau === 4 && x.fonction === 'admin_contenu'; });
+    $('admContenuBody').innerHTML = l.length ? l.map(function (x) {
+      return '<tr><td><div class="org-tit">' + nomCpt(x) + '</div></td><td>' + (S.role >= 5 ? '<button class="adm-btn adm-btn--danger" type="button" data-adm-retirer="' + x.user_id + '" data-role="admin">Retirer</button>' : '') + '</td></tr>';
+    }).join('') : '<tr><td style="color:var(--text-soft)">Aucun administrateur de contenu.</td></tr>';
+    var cand = CPT.filter(function (x) { return x.niveau >= 1 && x.niveau < 4 && !x.suspendu; });
+    $('admContenuListe').innerHTML = cand.map(function (x) { return '<option value="' + esc(x.nom_complet) + '"></option>'; }).join('');
+  }
+  function afficherTous() {
+    var l = CPT.filter(function (x) { return x.niveau >= 3 || x.droit_cotisation || x.commission; }).sort(function (a, b) { return b.niveau - a.niveau; });
+    $('admTousBody').innerHTML = l.length ? l.map(function (x) {
+      var t = [];
+      if (x.niveau >= 3) t.push('Niveau ' + x.niveau + ' · ' + (LIB[x.fonction] || x.fonction));
+      if (x.droit_cotisation) t.push('Cotisations');
+      if (x.commission) t.push('Commission (' + (x.commission === 'president' ? 'président' : 'membre') + ')');
+      var o = OLS.filter(function (k) { return k.id === x.ol_id; })[0];
+      var b = '';
+      if (x.user_id !== S.userId) {
+        if (x.niveau >= 4 && S.role >= 5) b = '<button class="adm-btn adm-btn--danger" type="button" data-adm-retirer="' + x.user_id + '" data-role="admin">Retirer le niveau ' + x.niveau + '</button>';
+        else if (x.niveau === 3 && x.fonction !== 'president_ol') b = '<button class="adm-btn adm-btn--danger" type="button" data-adm-retirer="' + x.user_id + '" data-role="coordinateur">Retirer le niveau 3</button>';
+      }
+      return '<tr><td><div class="org-tit">' + nomCpt(x) + '</div></td><td>' + esc(o ? (o.est_inf ? 'INF' : 'JCI ' + o.nom) : '—') + '</td><td style="font-size:.8rem">' + t.map(esc).join('<br>') + '</td><td>' + b + '</td></tr>';
+    }).join('') : '<tr><td colspan="4">—</td></tr>';
+  }
+  function toutCharger() {
+    Promise.all([
+      c().rpc('liste_comptes'),
+      c().from('organisations_locales').select('id, nom, est_inf, president_user_id').order('nom'),
+      c().rpc('composition_organe', { p_organe: 'inf' }),
+      c().rpc('composition_organe', { p_organe: 'cdn' }),
+      c().rpc('composition_organe', { p_organe: 'commission' }),
+      c().rpc('mandats_liste')
+    ]).then(function (rr) {
+      if (rr[0].error) { $('admOlBody').innerHTML = '<tr><td colspan="4">Erreur : ' + esc(rr[0].error.message) + '</td></tr>'; return; }
+      CPT = rr[0].data || []; OLS = rr[1].data || [];
+      COMPO = { inf: rr[2].data || [], cdn: rr[3].data || [], commission: rr[4].data || [] };
+      var m = (rr[5].data || []).filter(function (x) { return x.courant; })[0]; $('admMandat').textContent = m ? m.annee : '—';
+      afficherOL(); afficherOrganes(); afficherContenu(); afficherTous();
+    });
+  }
+  document.addEventListener('focusin', function (e) { var i = e.target; if (i.hasAttribute && i.hasAttribute('data-adm-cand')) candidatsOL(+i.getAttribute('data-adm-cand'), i); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-adm-coord],[data-adm-accorder],[data-adm-retirer]'); if (!b) return;
+    if (b.hasAttribute('data-adm-coord')) {
+      var ol = +b.getAttribute('data-adm-coord'), inp = document.querySelector('[data-adm-cand="' + ol + '"]'), v = inp.value.trim().toLowerCase();
+      var x = (inp._cand || []).filter(function (k) { return k.nom.toLowerCase() === v; })[0];
+      if (!x) { alert('Choisissez un membre de cette OL dans la liste proposée.'); inp.focus(); return; }
+      action('accorder_acces', { p_user: x.user_id, p_role: 'coordinateur', p_ol: ol }, 'Nommer ' + x.nom + ' coordinateur(rice) (niveau 3) ?');
+    } else if (b.hasAttribute('data-adm-accorder')) {
+      var k = compte(b.getAttribute('data-adm-accorder'));
+      action('accorder_acces', { p_user: b.getAttribute('data-adm-accorder'), p_role: b.getAttribute('data-role') }, 'Accorder cet accès à ' + (k ? k.nom_complet : 'ce compte') + ' ?');
+    } else {
+      var k2 = compte(b.getAttribute('data-adm-retirer'));
+      action('retirer_acces', { p_user: b.getAttribute('data-adm-retirer'), p_role: b.getAttribute('data-role') }, 'Retirer cet accès à ' + (k2 ? k2.nom_complet : 'ce compte') + ' ?');
+    }
+  });
+  $('admContenuAjout').addEventListener('click', function () {
+    var v = $('admContenuCand').value.trim().toLowerCase(), l = CPT.filter(function (x) { return (x.nom_complet || '').toLowerCase() === v && x.niveau >= 1 && x.niveau < 4; });
+    if (l.length !== 1) { alert('Choisissez un membre dans la liste proposée.'); return; }
+    action('accorder_acces', { p_user: l[0].user_id, p_role: 'admin_contenu' }, 'Nommer ' + l[0].nom_complet + ' administrateur(rice) de contenu (niveau 4) ?');
+    $('admContenuCand').value = '';
+  });
+  document.addEventListener('jci:auth', function (e) {
+    if (charge || !e.detail || e.detail.role < 4) return;
+    charge = true; S = e.detail; toutCharger();
+  });
+  window.__rechargerAdmins = function () { if (S) toutCharger(); };
 })();
 </script>
 </body>
