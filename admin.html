@@ -1211,8 +1211,8 @@
         <form id="eolForm" class="adm-card__body--pad pub-form" hidden novalidate>
           <input type="hidden" id="efId">
           <div class="pub-grid">
-            <label class="pub-full">Titre / thème *<input id="efTitre" maxlength="200"></label>
-            <label>Type *<select id="efType"><option value="MEMBRE">Formation des membres (FM)</option><option value="POTENTIEL">Formation des potentiels (FP)</option><option value="PUBLIC">Formation publique (FPU)</option><option value="INF">Formation INF (INF)</option></select></label>
+            <label class="pub-full">Type de formation *<select id="efType"><option value="MEMBRE">Formation des membres (FM)</option><option value="POTENTIEL">Formation des potentiels (FP)</option><option value="PUBLIC">Formation publique (FPU)</option><option value="INF">Formation INF (INF)</option></select></label>
+            <label class="pub-full">Titre / thème *<input id="efTitre" maxlength="200"><select id="efThemeFP" hidden aria-label="Thème de la formation des potentiels"></select></label>
             <label>Code<input id="efCode" maxlength="20" readonly placeholder="Attribué automatiquement à l'enregistrement" title="Le code est attribué automatiquement, dans l'ordre de programmation"></label>
             <label>Date prévue *<input id="efDate" type="date"></label>
             <label>Heure<input id="efHeure" type="time"></label>
@@ -2224,7 +2224,8 @@
     $('efLien').value = f.lien || '';
     $('efDate').value = f.date_prevue || ''; $('efHeure').value = f.heure_prevue ? f.heure_prevue.slice(0, 5) : ''; $('efDuree').value = f.duree_heures || '';
     $('efCap').value = f.capacite || ''; $('efLieu').value = f.lieu || ''; $('efLigne').checked = !!f.en_ligne; lienLibelle();
-    $('efTitre').focus();
+    themesFP(f.type === 'POTENTIEL' ? f.titre : ''); themeUI();
+    $(f.type === 'POTENTIEL' ? 'efThemeFP' : 'efType').focus();
   }
   function ouvrirPanneau(f) {
     courante = f; $('eolPanneau').hidden = false; $('epMsg').textContent = '';
@@ -2373,6 +2374,27 @@
   });
   $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ? Il perdra son accès de coordinateur (niveau 3).')) designer(null); });
   $('eolMbSearch').addEventListener('input', afficherMembres);
+  var THEMES_FP = ['Connaissance du mouvement JCI', 'Les domaines d\u2019opportunité et plan de carrière', 'Droits et devoirs du membre',
+    'Identité corporative de la JCI', 'Rédaction administrative', 'Le code de protocole JCI', 'Procédure parlementaire',
+    'Planification et gestion de projets', 'Travail en équipe', 'Le système de communication', 'Suis-je vraiment engagé ?', 'La prise de parole en public'];
+  function themesFP(actuel) {
+    var l = THEMES_FP.slice();
+    if (actuel && l.indexOf(actuel) === -1) l.push(actuel);   /* ancien thème conservé à la modification */
+    $('efThemeFP').innerHTML = '<option value="">— Choisir le thème —</option>' + l.map(function (t, i) {
+      return '<option value="' + esc(t) + '">' + (i < THEMES_FP.length ? (i + 1) + '. ' : '') + esc(t) + '</option>';
+    }).join('');
+    $('efThemeFP').value = actuel && l.indexOf(actuel) !== -1 ? actuel : '';
+  }
+  function themeUI() {
+    var fp = $('efType').value === 'POTENTIEL';
+    $('efThemeFP').hidden = !fp; $('efTitre').hidden = fp;
+    if (fp && !$('efThemeFP').options.length) themesFP('');
+  }
+  $('efType').addEventListener('change', function () {
+    if (this.value === 'POTENTIEL') themesFP(THEMES_FP.indexOf($('efTitre').value) !== -1 ? $('efTitre').value : '');
+    else if ($('efThemeFP').value) $('efTitre').value = $('efThemeFP').value;
+    themeUI();
+  });
   function lienLibelle() {
     var l = $('efLigne').checked;
     $('efLienLbl').textContent = l ? 'Lien de connexion (Zoom, Meet, Teams…)' : 'Lien de localisation (Google Maps…)';
@@ -2382,7 +2404,7 @@
   $('eolRecherche').addEventListener('input', afficher);
   $('eolForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var row = { titre: $('efTitre').value.trim(), type: $('efType').value, date_prevue: $('efDate').value || null,
+    var row = { titre: ($('efType').value === 'POTENTIEL' ? $('efThemeFP').value : $('efTitre').value).trim(), type: $('efType').value, date_prevue: $('efDate').value || null,
       heure_prevue: $('efHeure').value || null, duree_heures: $('efDuree').value ? +$('efDuree').value : null, capacite: $('efCap').value ? +$('efCap').value : null,
       lieu: $('efLieu').value.trim() || null, en_ligne: $('efLigne').checked, lien: $('efLien').value.trim() || null };
     if (!row.titre || !row.date_prevue || !row.duree_heures) { $('efMsg').textContent = 'Le titre, la date et la durée sont obligatoires (la durée sert au calcul des heures des formateurs).'; return; }
