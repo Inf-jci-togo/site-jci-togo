@@ -349,6 +349,17 @@
 
     /* Table */
     .adm-table-wrap { overflow-x: auto; }
+    /* Listes longues (comptes, formateurs) : cadre à hauteur fixe, barres de défilement toujours visibles */
+    .adm-table-wrap--cadre {
+      max-height: 65vh; overflow: scroll; border: 1px solid var(--adm-border); border-radius: 8px;
+      margin: 0 1rem 1rem; scrollbar-width: auto; scrollbar-color: var(--gold) var(--adm-bg);
+    }
+    .adm-table-wrap--cadre::-webkit-scrollbar { width: 12px; height: 12px; }
+    .adm-table-wrap--cadre::-webkit-scrollbar-track { background: var(--adm-bg); }
+    .adm-table-wrap--cadre::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; border: 2px solid var(--adm-bg); }
+    .adm-table-wrap--cadre::-webkit-scrollbar-corner { background: var(--adm-bg); }
+    .adm-table-wrap--cadre .adm-table { min-width: 900px; }
+    .adm-table-wrap--cadre .adm-table thead th { position: sticky; top: 0; z-index: 2; }
     .adm-table {
       width: 100%; border-collapse: collapse; font-size: .82rem;
     }
@@ -864,7 +875,7 @@
         </div>
         <div class="adm-card__body">
           <p style="margin:0;padding:.75rem 1.25rem;font-size:.78rem;color:var(--text-soft);line-height:1.6">Modifiez ici les informations d'un compte, son OL et son statut (invité ou membre). Les niveaux d'accès des responsables s'attribuent dans l'onglet <a href="#" onclick="showSection('admins');return false">Admins</a>.</p>
-          <div class="adm-table-wrap">
+          <div class="adm-table-wrap adm-table-wrap--cadre">
             <table class="adm-table" aria-label="Comptes du site">
               <thead><tr><th scope="col">Compte</th><th scope="col">OL</th><th scope="col">Statut</th><th scope="col">Accès</th><th scope="col"></th></tr></thead>
               <tbody id="comptesBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
@@ -923,7 +934,7 @@
           </div>
         </div>
         <div class="adm-card__body">
-          <div class="adm-table-wrap">
+          <div class="adm-table-wrap adm-table-wrap--cadre">
             <table class="adm-table" id="usersTable" aria-label="Liste des formateurs">
               <thead>
                 <tr>
@@ -1192,6 +1203,7 @@
         <div class="adm-card__head">
           <span class="adm-card__title">Formations de l'OL</span>
           <div class="adm-btn-grp">
+            <input class="adm-search__input" id="eolRecherche" type="search" placeholder="Rechercher : thème, code, lieu…" aria-label="Rechercher une formation de l'OL" style="min-width:200px">
             <select id="eolPeriode" class="adm-select" aria-label="Période"><option value="avenir">Année en cours et suivantes</option><option value="tout">Toutes les années</option></select>
             <button class="adm-btn adm-btn--primary" type="button" id="eolNouvelle">+ Programmer une formation</button>
           </div>
@@ -1200,14 +1212,15 @@
           <input type="hidden" id="efId">
           <div class="pub-grid">
             <label class="pub-full">Titre / thème *<input id="efTitre" maxlength="200"></label>
-            <label>Type *<select id="efType"><option value="MEMBRE">Formation des membres</option><option value="POTENTIEL">Formation des potentiels</option><option value="INF">Formation INF</option></select></label>
-            <label>Code (facultatif)<input id="efCode" maxlength="20" placeholder="ex. FM045"></label>
+            <label>Type *<select id="efType"><option value="MEMBRE">Formation des membres (FM)</option><option value="POTENTIEL">Formation des potentiels (FP)</option><option value="PUBLIC">Formation publique (FPU)</option><option value="INF">Formation INF (INF)</option></select></label>
+            <label>Code<input id="efCode" maxlength="20" readonly placeholder="Attribué automatiquement à l'enregistrement" title="Le code est attribué automatiquement, dans l'ordre de programmation"></label>
             <label>Date prévue *<input id="efDate" type="date"></label>
             <label>Heure<input id="efHeure" type="time"></label>
             <label>Durée (heures) *<input id="efDuree" type="number" min="0.5" max="40" step="0.5"></label>
             <label>Capacité (participants)<input id="efCap" type="number" min="1" max="1000"></label>
             <label class="pub-full">Lieu<input id="efLieu" maxlength="200"></label>
             <label class="pub-check"><input id="efLigne" type="checkbox"> En ligne</label>
+            <label class="pub-full"><span id="efLienLbl">Lien de localisation (Google Maps…)</span><input id="efLien" type="url" maxlength="500" placeholder="https://maps.app.goo.gl/…"></label>
           </div>
           <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button><button class="adm-btn adm-btn--ghost" type="button" id="efAnnuler">Annuler</button><span id="efMsg" role="status"></span></div>
         </form>
@@ -1520,6 +1533,7 @@
 <script src="js/regles-grades.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
+<script src="js/admin-verrou.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/organes.js"></script>
 <script src="js/ui.js"></script>
@@ -2143,7 +2157,7 @@
   var S = null, OLS = [], FORMS = [], POS = [], INSC = {}, FORMATEURS = {}, courante = null, charge = false;
   var STATUTS = { programmee: ['Programmée', 'blue'], positionnement: ['Positionnement ouvert', 'purple'], validee_inf: ['Validée par l\'INF', 'green'], confirmee: ['Confirmée', 'green'], realisee: ['Réalisée', 'gray'], annulee: ['Annulée', 'red'] };
   var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
-  var TYPES = { MEMBRE: 'Membres', POTENTIEL: 'Potentiels', INF: 'INF' };
+  var TYPES = { MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Publique', INF: 'INF' };
   function c() { return JCIAuth.client(); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); }
   function dateFr(d) { if (!d) return 'Date à fixer'; var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -2164,7 +2178,7 @@
   }
   function chargerFormations() {
     $('eolBody').innerHTML = '<tr><td colspan="6">Chargement…</td></tr>';
-    var q = c().from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, en_ligne, capacite, statut').eq('ol_id', olId());
+    var q = c().from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, capacite, statut').eq('ol_id', olId());
     if ($('eolPeriode').value === 'avenir') q = q.gte('date_prevue', new Date().getFullYear() + '-01-01');
     q.order('date_prevue', { ascending: true }).then(function (r) {
       if (r.error) { $('eolBody').innerHTML = '<tr><td colspan="6">' + esc(erreur(r)) + '</td></tr>'; return; }
@@ -2182,7 +2196,13 @@
     });
   }
   function afficher() {
-    $('eolBody').innerHTML = FORMS.length ? FORMS.map(function (f) {
+    var q = ($('eolRecherche').value || '').trim().toLowerCase();
+    var liste = FORMS.filter(function (f) {
+      return !q || [f.titre, f.code, f.lieu, TYPES[f.type], dateFr(f.date_prevue), (STATUTS[f.statut] || [''])[0]].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+    $('eolBody').innerHTML = !FORMS.length ? '<tr><td colspan="6" style="padding:1.25rem;color:var(--text-soft)">Aucune formation pour cette période. Cliquez sur « Programmer une formation ».</td></tr>'
+      : !liste.length ? '<tr><td colspan="6" style="padding:1.25rem;color:var(--text-soft)">Aucune formation ne correspond à « ' + esc(q) + ' ».</td></tr>'
+      : liste.map(function (f) {
       var st = STATUTS[f.statut] || [f.statut, 'gray'];
       var p = POS.filter(function (x) { return x.formation_id === f.id; });
       var ret = p.filter(function (x) { return x.statut === 'retenu'; }).length, prop = p.filter(function (x) { return x.statut === 'propose'; }).length;
@@ -2190,18 +2210,20 @@
       if (modifiable(f)) act = '<button class="adm-btn adm-btn--ghost" type="button" data-eol="modif" data-id="' + f.id + '">Modifier</button>' + act;
       if (f.statut === 'programmee') act += '<button class="adm-btn adm-btn--success" type="button" data-eol="ouvrir" data-id="' + f.id + '" title="Les formateurs pourront se positionner">Ouvrir le positionnement</button>';
       return '<tr><td style="white-space:nowrap">' + dateFr(f.date_prevue) + (f.heure_prevue ? '<br><span style="font-size:.75rem;color:var(--text-soft)">' + f.heure_prevue.slice(0, 5) + '</span>' : '') + '</td>' +
-        '<td><strong>' + esc(f.titre) + '</strong><br><span style="font-size:.75rem;color:var(--text-soft)">' + esc(f.code || 'sans code') + ' · ' + (TYPES[f.type] || esc(f.type || '')) + (f.en_ligne ? ' · en ligne' : f.lieu ? ' · ' + esc(f.lieu) : '') + '</span></td>' +
+        '<td><strong>' + esc(f.titre) + '</strong><br><span style="font-size:.75rem;color:var(--text-soft)">' + esc(f.code || 'sans code') + ' · ' + (TYPES[f.type] || esc(f.type || '')) + (f.en_ligne ? ' · en ligne' : f.lieu ? ' · ' + esc(f.lieu) : '') + (/^https?:\/\//.test(f.lien || '') ? ' · <a href="' + esc(f.lien) + '" target="_blank" rel="noopener">' + (f.en_ligne ? 'lien de connexion' : 'localisation') + '</a>' : '') + '</span></td>' +
         '<td><span class="pill pill--' + st[1] + '">' + st[0] + '</span></td>' +
         '<td style="font-size:.8rem">' + ret + ' retenu(s)' + (prop ? '<br><span style="color:var(--adm-warning)">' + prop + ' proposé(s)</span>' : '') + '</td>' +
         '<td>' + (INSC[f.id] || 0) + (f.capacite ? ' / ' + f.capacite : '') + '</td>' +
         '<td><div class="adm-btn-grp">' + act + '</div></td></tr>';
-    }).join('') : '<tr><td colspan="6" style="padding:1.25rem;color:var(--text-soft)">Aucune formation pour cette période. Cliquez sur « Programmer une formation ».</td></tr>';
+    }).join('');
   }
   function ouvrirForm(f) {
     f = f || {}; $('eolForm').hidden = false; $('efMsg').textContent = '';
     $('efId').value = f.id || ''; $('efTitre').value = f.titre || ''; $('efType').value = f.type || 'MEMBRE'; $('efCode').value = f.code || '';
+    $('efCode').readOnly = !(f.id && S && S.role >= 5); $('efCode').placeholder = f.id ? '' : 'Attribué automatiquement à l\'enregistrement';
+    $('efLien').value = f.lien || '';
     $('efDate').value = f.date_prevue || ''; $('efHeure').value = f.heure_prevue ? f.heure_prevue.slice(0, 5) : ''; $('efDuree').value = f.duree_heures || '';
-    $('efCap').value = f.capacite || ''; $('efLieu').value = f.lieu || ''; $('efLigne').checked = !!f.en_ligne;
+    $('efCap').value = f.capacite || ''; $('efLieu').value = f.lieu || ''; $('efLigne').checked = !!f.en_ligne; lienLibelle();
     $('efTitre').focus();
   }
   function ouvrirPanneau(f) {
@@ -2220,7 +2242,7 @@
     c().rpc('inscrits_formation', { p_formation: f.id }).then(function (r) {
       var l = r.data || [];
       $('eiCount').textContent = '(' + l.length + ')';
-      $('eiListe').innerHTML = r.error ? '<li style="list-style:none">' + esc(erreur(r)) + '</li>' : l.length ? l.map(function (i) { return '<li>' + esc(i.nom) + '</li>'; }).join('') : '<li style="list-style:none;color:var(--text-soft)">Aucun inscrit pour l\'instant.</li>';
+      $('eiListe').innerHTML = r.error ? '<li style="list-style:none">' + esc(erreur(r)) + '</li>' : l.length ? l.map(function (i) { return '<li>' + esc(i.nom) + (i.present === true ? ' <span class="pill pill--green">Présent</span>' : i.present === false ? ' <span class="pill pill--gray">Absent</span>' : '') + '</li>'; }).join('') : '<li style="list-style:none;color:var(--text-soft)">Aucun inscrit pour l\'instant.</li>';
     });
     $('eolPanneau').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -2277,10 +2299,17 @@
     else { motif = prompt('Motif du refus (facultatif, visible par le demandeur) :', ''); if (motif === null) return; }
     t.disabled = true;
     c().rpc('traiter_adhesion', { p_id: +t.getAttribute('data-adh'), p_accepte: ok, p_motif: motif }).then(function (r) {
-      if (r.error) { alert(erreur(r)); t.disabled = false; return; }
+      if (r.error) {
+        if (/déjà traitée|introuvable/i.test(r.error.message || '')) alert('Cette demande a déjà été traitée (par le président de l\'OL ou par la Direction de l\'INF). La liste est mise à jour.');
+        else alert(erreur(r));
+        chargerAdhesions(); return;
+      }
       chargerAdhesions(); chargerMembres();
     });
   });
+  /* Les demandes traitées par l'autre validateur (président d'OL ou DINF) disparaissent sans recharger la page */
+  setInterval(function () { if (!document.hidden && peutValider()) chargerAdhesions(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && peutValider()) chargerAdhesions(); });
   $('eolOl').addEventListener('change', chargerOL);
   $('eolOl').addEventListener('change', function () { if (ADH.length) afficherAdhesions(); });
   $('eolPeriode').addEventListener('change', chargerFormations);
@@ -2344,16 +2373,29 @@
   });
   $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ? Il perdra son accès de coordinateur (niveau 3).')) designer(null); });
   $('eolMbSearch').addEventListener('input', afficherMembres);
+  function lienLibelle() {
+    var l = $('efLigne').checked;
+    $('efLienLbl').textContent = l ? 'Lien de connexion (Zoom, Meet, Teams…)' : 'Lien de localisation (Google Maps…)';
+    $('efLien').placeholder = l ? 'https://meet.google.com/…' : 'https://maps.app.goo.gl/…';
+  }
+  $('efLigne').addEventListener('change', lienLibelle);
+  $('eolRecherche').addEventListener('input', afficher);
   $('eolForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var row = { titre: $('efTitre').value.trim(), type: $('efType').value, code: $('efCode').value.trim() || null, date_prevue: $('efDate').value || null,
+    var row = { titre: $('efTitre').value.trim(), type: $('efType').value, date_prevue: $('efDate').value || null,
       heure_prevue: $('efHeure').value || null, duree_heures: $('efDuree').value ? +$('efDuree').value : null, capacite: $('efCap').value ? +$('efCap').value : null,
-      lieu: $('efLieu').value.trim() || null, en_ligne: $('efLigne').checked };
+      lieu: $('efLieu').value.trim() || null, en_ligne: $('efLigne').checked, lien: $('efLien').value.trim() || null };
     if (!row.titre || !row.date_prevue || !row.duree_heures) { $('efMsg').textContent = 'Le titre, la date et la durée sont obligatoires (la durée sert au calcul des heures des formateurs).'; return; }
+    if (row.lien && !/^https?:\/\/\S+$/i.test(row.lien)) { $('efMsg').textContent = 'Le lien doit commencer par https:// (copiez-le depuis Google Maps ou l\'application de visioconférence).'; return; }
+    if ($('efId').value && !$('efCode').readOnly) row.code = $('efCode').value.trim() || null;
     var id = $('efId').value, q;
     if (id) q = c().from('formations').update(row).eq('id', +id);
-    else { row.ol_id = olId(); row.statut = 'programmee'; q = c().from('formations').insert(row); }
-    q.then(function (r) { if (r.error) { $('efMsg').textContent = erreur(r); return; } $('eolForm').hidden = true; chargerFormations(); });
+    else { row.ol_id = olId(); row.statut = 'programmee'; q = c().from('formations').insert(row).select('code'); }
+    q.then(function (r) {
+      if (r.error) { $('efMsg').textContent = /duplicate|unique/i.test(r.error.message || '') ? 'Ce code est déjà utilisé par une autre formation.' : erreur(r); return; }
+      $('eolForm').hidden = true; chargerFormations();
+      if (!id && r.data && r.data[0] && r.data[0].code) alert('Formation programmée sous le code ' + r.data[0].code + '.');
+    });
   });
   $('epProposer').addEventListener('click', function () {
     var v = $('epFormateur').value.trim(), m = v.match(/(\d{7})/), nif = m ? m[1] : null;

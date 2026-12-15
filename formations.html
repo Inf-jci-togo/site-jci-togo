@@ -114,9 +114,7 @@
     background: var(--white);
     border-bottom: 1px solid var(--cream-dark);
     padding: 1rem 0;
-    position: sticky;
-    top: 64px;
-    z-index: var(--z-sticky);
+    position: relative; /* plus de barre figée : elle masquait les fiches au défilement */
     box-shadow: 0 2px 16px rgba(11,31,58,0.06);
   }
   .filters-inner {
@@ -472,7 +470,7 @@
     box-shadow: var(--shadow);
     overflow: hidden;
     position: sticky;
-    top: calc(64px + 56px + 1rem);
+    top: calc(64px + 1rem);
   }
   .sidebar-box__header {
     background: var(--navy);
@@ -836,6 +834,7 @@
             <option value="INF">INF</option>
             <option value="MEMBRE">Membres</option>
             <option value="POTENTIEL">Potentiels</option>
+            <option value="PUBLIC">Publiques</option>
           </select>
           <input class="filter-select" id="filterSearch" type="search" placeholder="Rechercher un thème, un code, un lieu…" aria-label="Rechercher une formation" style="min-width:220px">
         </div>
@@ -1004,6 +1003,7 @@
     <div class="modal-content">
       <div class="modal-grid" id="mdGrid"></div>
       <p class="modal-desc"><strong>Formateurs</strong><br><span id="mdFormateurs"></span></p>
+      <p class="modal-desc" id="mdInscritsBox" hidden><strong>Participants inscrits <span id="mdInscritsNb"></span></strong><br><span id="mdInscrits"></span></p>
     </div>
     <div class="modal-footer"><div class="fcard__actions" id="mdActions"></div></div>
   </div>
@@ -1138,7 +1138,7 @@
 (function () {
   'use strict';
   var PAGE = 24;
-  var TYPES = { INF: 'INF', MEMBRE: 'Membres', POTENTIEL: 'Potentiels' };
+  var TYPES = { INF: 'INF', MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Formation publique' };
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var state = { rows: [], ols: {}, pos: {}, mesInscr: {}, session: null, shown: PAGE, chip: 'all', key: null };
@@ -1255,7 +1255,7 @@
     grid.innerHTML = '<p style="padding:1rem;color:var(--text-soft)">Chargement du catalogue…</p>';
     var s = state.session;
     Promise.all([
-      c.from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, en_ligne, statut'),
+      c.from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut'),
       c.from('organisations_locales').select('id, nom'),
       s ? c.from('positionnements').select('formation_id, formateur_nif, role, statut') : Promise.resolve({ data: [] }),
       s ? c.from('inscriptions').select('formation_id').eq('user_id', s.userId) : Promise.resolve({ data: [] })
@@ -1328,7 +1328,8 @@
       ['Date', dateFr(f.date_prevue)], ['Heure', f.heure_prevue ? heure(f.heure_prevue) : 'À préciser'],
       ['Lieu', f.en_ligne ? 'En ligne' : (f.lieu || 'À préciser')], ['Durée', f.duree_heures ? String(f.duree_heures).replace('.', ',') + ' h' : 'À préciser']
     ];
-    $('mdGrid').innerHTML = infos.map(function (i) { return '<div class="modal-info"><span class="modal-info__label">' + i[0] + '</span><p class="modal-info__value">' + esc(i[1]) + '</p></div>'; }).join('');
+    $('mdGrid').innerHTML = infos.map(function (i) { return '<div class="modal-info"><span class="modal-info__label">' + i[0] + '</span><p class="modal-info__value">' + esc(i[1]) + '</p></div>'; }).join('') +
+      (/^https?:\/\//.test(f.lien || '') ? '<div class="modal-info"><span class="modal-info__label">' + (f.en_ligne ? 'Lien de connexion' : 'Localisation') + '</span><p class="modal-info__value"><a href="' + esc(f.lien) + '" target="_blank" rel="noopener">' + (f.en_ligne ? 'Rejoindre la formation' : 'Voir sur la carte') + '</a></p></div>' : '');
     var txt = $('mdFormateurs');
     if (!state.session) { txt.textContent = 'Connectez-vous pour voir les formateurs positionnés et vous inscrire.'; }
     else if (!pos.length) { txt.textContent = 'Aucun formateur positionné pour le moment.'; }
@@ -1339,6 +1340,17 @@
         txt.innerHTML = pos.map(function (p) {
           return '• ' + esc(noms[p.formateur_nif] || 'Formateur ' + p.formateur_nif) + ' — ' + (p.role === 'principal' ? 'principal' : 'assistant') + (p.statut === 'retenu' ? ' (retenu)' : p.statut === 'refuse' ? ' (non retenu)' : ' (proposé)');
         }).join('<br>');
+      });
+    }
+    var ib = $('mdInscritsBox'), s = state.session; ib.hidden = true;
+    var retenu = s && s.nif && pos.some(function (p) { return p.formateur_nif === s.nif && p.statut === 'retenu'; });
+    if (s && (retenu || s.role >= 3)) {
+      JCIAuth.client().rpc('inscrits_formation', { p_formation: id }).then(function (r) {
+        if (r.error) return;
+        var l = r.data || []; ib.hidden = false; $('mdInscritsNb').textContent = '(' + l.length + ')';
+        $('mdInscrits').innerHTML = l.length ? l.map(function (i) {
+          return '• ' + esc(i.nom) + (i.present === true ? ' — présent' : i.present === false ? ' — absent' : '');
+        }).join('<br>') : 'Aucun inscrit pour le moment.';
       });
     }
     $('mdActions').innerHTML = actions(f).replace(/<button class="fcard__btn fcard__btn--details"[^>]*>Détails<\/button>/, '');

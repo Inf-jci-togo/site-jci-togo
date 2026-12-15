@@ -593,9 +593,12 @@
               </div>
               <div class="info-card__body">
                 <p style="margin:0 0 1rem;font-size:.85rem;color:var(--text-soft);line-height:1.6">
-                  Un rapport par formation animée. Il est transmis à la Direction de l'INF, qui le vise et fixe les heures retenues
-                  selon les plafonds du programme de certification. Les heures n'apparaissent dans votre progression qu'après le visa.
+                  <strong>Formation du programme :</strong> un seul rapport par formation, déposé par le formateur principal retenu.
+                  Il fixe les heures des assistants et confirme la présence des inscrits ; chaque formateur retenu reçoit alors ses heures.
+                  <strong>Formation hors programme</strong> (hors JCI, à l'étranger…) : chaque formateur dépose son propre rapport.
+                  Les heures n'apparaissent dans votre progression qu'après le visa.
                 </p>
+                <p id="rInfoAssist" hidden style="margin:0 0 1rem;padding:.7rem .9rem;font-size:.82rem;line-height:1.55;background:#FAF7F2;border-left:3px solid var(--gold);border-radius:6px"></p>
                 <form id="rapForm" novalidate class="rap-form">
                   <div class="rap-grid">
                     <label class="rap-full">Formation concernée
@@ -606,10 +609,10 @@
                     <label><span>Date <span class="rq">*</span></span><input id="rDate" type="date" required></label>
                     <label>Heure de début<input id="rDebut" type="time"></label>
                     <label>Heure de fin<input id="rFin" type="time"></label>
-                    <label><span>Votre rôle <span class="rq">*</span></span>
+                    <label id="rRoleWrap"><span>Votre rôle <span class="rq">*</span></span>
                       <select id="rRole" required><option value="principal">Formateur principal</option><option value="assistant">Formateur assistant</option></select>
                     </label>
-                    <label><span>Cadre <span class="rq">*</span></span>
+                    <label id="rCadreWrap"><span>Cadre <span class="rq">*</span></span>
                       <select id="rCadre" required>
                         <option value="ol_propre">Dans mon OL</option>
                         <option value="autre_ol">Dans une autre OL</option>
@@ -620,13 +623,22 @@
                     <label id="rOlWrap">OL organisatrice<select id="rOl"><option value="">—</option></select></label>
                     <label id="rCadreNomWrap" hidden><span>Structure d'accueil <span class="rq">*</span></span><input id="rCadreNom" maxlength="150" placeholder="Association, école, entreprise…"></label>
                     <label id="rPaysWrap" hidden><span>Pays <span class="rq">*</span></span><input id="rPays" maxlength="60"></label>
-                    <label>Nombre de participants<input id="rNb" type="number" min="0" max="2000"></label>
+                    <label id="rNbWrap">Nombre de participants<input id="rNb" type="number" min="0" max="2000"></label>
                     <label class="rap-check"><input id="rEnLigne" type="checkbox"> Formation en ligne</label>
                     <div class="rap-full" id="rAssistBox" hidden style="background:#FAF7F2;border:1px solid rgba(196,146,42,.35);border-radius:10px;padding:.9rem 1rem">
                       <div style="font-weight:600;color:var(--navy);font-size:.88rem">Heures accordées aux assistants</div>
                       <p style="margin:.25rem 0 .6rem;font-size:.78rem;color:var(--text-soft)">Indiquez les heures que vous accordez à chaque assistant (par demi-heure). Elles sont déduites de la durée programmée de la formation (<strong id="rDureeProg">—</strong>) ; le reste revient au(x) formateur(s) principal(aux).</p>
                       <div id="rAssistListe"></div>
                       <div style="font-size:.78rem;margin-top:.4rem" id="rAssistTotal"></div>
+                    </div>
+                    <div class="rap-full" id="rPresBox" hidden style="background:#FAF7F2;border:1px solid rgba(196,146,42,.35);border-radius:10px;padding:.9rem 1rem">
+                      <div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:baseline">
+                        <div style="font-weight:600;color:var(--navy);font-size:.88rem">Présence des participants inscrits</div>
+                        <div style="font-size:.78rem"><a href="#" id="rPresTous">Tout cocher</a> · <a href="#" id="rPresAucun">Tout décocher</a></div>
+                      </div>
+                      <p style="margin:.25rem 0 .6rem;font-size:.78rem;color:var(--text-soft)">Cochez les inscrits venus à la formation. Les inscrits non cochés n'auront pas de confirmation de participation.</p>
+                      <div id="rPresListe" style="max-height:260px;overflow:auto"></div>
+                      <div style="font-size:.78rem;margin-top:.4rem" id="rPresTotal"></div>
                     </div>
                     <label class="rap-full">Preuves (lien vers la liste de présence, photos…)
                       <input id="rPreuves" maxlength="500" placeholder="https://drive.google.com/…">
@@ -915,7 +927,7 @@ window.switchTab=function(targetId){
     var jobs = [
       s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, ol_organisatrice_id, cadre, cadre_nom').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       s.nif ? c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
-      c.from('inscriptions').select('formation_id').eq('user_id', s.userId),
+      c.from('inscriptions').select('formation_id, present').eq('user_id', s.userId),
       c.from('organisations_locales').select('id, nom'),
       s.nif ? c.from('formateurs').select('grade_depuis').eq('nif', s.nif).maybeSingle() : Promise.resolve({ data: null })
     ];
@@ -939,15 +951,16 @@ window.switchTab=function(targetId){
         pos.forEach(function (p) {
           if (avecRapport[p.formation_id]) return;
           var f = fo[p.formation_id] || {}; var av = f.date_prevue && f.date_prevue >= today;
+          var suite = av ? ' · à venir' : p.statut !== 'retenu' ? '' : p.role === 'principal' ? ' · rapport à envoyer (onglet « Envoyer un rapport »)' : ' · rapport attendu du formateur principal';
           items.push({ role: p.role === 'principal' ? 'principal' : 'assistant', icone: av ? '📅' : '📝',
             titre: f.titre || 'Formation', date: f.date_prevue, ol: ols[f.ol_id],
-            etat: (p.statut === 'retenu' ? 'Retenu' : p.statut === 'refuse' ? 'Non retenu' : 'Positionnement proposé') + (av ? ' · à venir' : (p.statut === 'refuse' ? '' : ' · rapport à envoyer (onglet « Envoyer un rapport »)')),
+            etat: (p.statut === 'retenu' ? 'Retenu' : p.statut === 'refuse' ? 'Non retenu' : 'Positionnement proposé') + suite,
             heures: null, avenir: av });
         });
         ins.forEach(function (i) {
           var f = fo[i.formation_id] || {}; var av = f.date_prevue && f.date_prevue >= today;
           items.push({ role: 'participant', icone: av ? '📅' : '🎓', titre: f.titre || 'Formation', date: f.date_prevue, ol: ols[f.ol_id],
-            etat: av ? 'Inscrit · à venir' : 'Inscrit', heures: null, avenir: av });
+            etat: av ? 'Inscrit · à venir' : i.present === true ? 'Participation confirmée' : i.present === false ? 'Inscrit · absence constatée' : 'Inscrit', heures: null, avenir: av });
         });
         items.sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; });
 
@@ -1028,15 +1041,41 @@ window.switchTab=function(targetId){
   var today = new Date().toISOString().slice(0, 10);
   $('rDate').max = today;
 
+  function programme() { return !!formations[$('rFormation').value]; }
   function cadreUI() {
-    var v = $('rCadre').value;
-    $('rCadreNomWrap').hidden = v !== 'hors_jci';
-    $('rPaysWrap').hidden = v !== 'etranger';
-    $('rOlWrap').hidden = v === 'hors_jci' || v === 'etranger';
+    var v = $('rCadre').value, prog = programme();
+    $('rCadreWrap').hidden = prog; $('rRoleWrap').hidden = prog;
+    $('rCadreNomWrap').hidden = prog || v !== 'hors_jci';
+    $('rPaysWrap').hidden = prog || v !== 'etranger';
+    $('rOlWrap').hidden = prog || v === 'hors_jci' || v === 'etranger';
+    $('rNb').readOnly = prog && INSCRITS.length > 0;
   }
   $('rCadre').addEventListener('change', cadreUI);
 
-  var ASSIST = [];
+  var ASSIST = [], INSCRITS = [];
+  function escH(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); }
+  function majPresence() {
+    var n = document.querySelectorAll('[data-pres]:checked').length;
+    $('rPresTotal').innerHTML = '<strong>' + n + '</strong> présent(s) sur ' + INSCRITS.length + ' inscrit(s)';
+    if (INSCRITS.length) $('rNb').value = n;
+  }
+  function presenceUI() {
+    var f = formations[$('rFormation').value], box = $('rPresBox');
+    INSCRITS = []; box.hidden = true; $('rPresListe').innerHTML = '';
+    if (!f) { cadreUI(); return; }
+    JCIAuth.client().rpc('inscrits_formation', { p_formation: f.id }).then(function (r) {
+      INSCRITS = r.data || [];
+      box.hidden = false;
+      $('rPresListe').innerHTML = INSCRITS.length ? INSCRITS.map(function (i) {
+        return '<label style="display:flex;gap:.5rem;align-items:center;padding:.3rem 0;font-size:.85rem;border-bottom:1px solid rgba(11,31,58,.06)">' +
+          '<input type="checkbox" data-pres="' + i.user_id + '"' + (i.present ? ' checked' : '') + '> ' + escH(i.nom) + '</label>';
+      }).join('') : '<p style="margin:0;font-size:.82rem;color:var(--text-soft)">Aucun inscrit sur le site pour cette formation. Indiquez le nombre de participants ci-dessus.</p>';
+      majPresence(); cadreUI();
+    });
+  }
+  document.addEventListener('change', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-pres')) majPresence(); });
+  $('rPresTous').addEventListener('click', function (e) { e.preventDefault(); document.querySelectorAll('[data-pres]').forEach(function (i) { i.checked = true; }); majPresence(); });
+  $('rPresAucun').addEventListener('click', function (e) { e.preventDefault(); document.querySelectorAll('[data-pres]').forEach(function (i) { i.checked = false; }); majPresence(); });
   function totalAssist() {
     var t = 0; document.querySelectorAll('[data-ah]').forEach(function (i) { t += parseFloat(i.value) || 0; }); return t;
   }
@@ -1048,7 +1087,7 @@ window.switchTab=function(targetId){
   function assistantsUI() {
     var f = formations[$('rFormation').value], box = $('rAssistBox');
     ASSIST = []; box.hidden = true;
-    if (!f || $('rRole').value !== 'principal') return;
+    if (!f) return;
     $('rDureeProg').textContent = f.duree_heures ? String(f.duree_heures).replace('.', ',') + ' h' : 'non renseignée';
     JCIAuth.client().rpc('assistants_formation', { p_formation: f.id }).then(function (r) {
       ASSIST = r.data || []; if (!ASSIST.length) return;
@@ -1063,16 +1102,18 @@ window.switchTab=function(targetId){
   $('rRole').addEventListener('change', assistantsUI);
 
   $('rFormation').addEventListener('change', function () {
-    var f = formations[this.value]; if (!f) return;
+    var f = formations[this.value];
+    $('rCode').readOnly = !!f;
+    if (!f) { $('rCode').value = ''; ASSIST = []; $('rAssistBox').hidden = true; presenceUI(); return; }
     $('rCode').value = f.code || ''; $('rTheme').value = f.titre || '';
     if (f.date_prevue && f.date_prevue <= today) $('rDate').value = f.date_prevue;
-    if (f.role) $('rRole').value = f.role;
-    assistantsUI();
+    $('rRole').value = 'principal';
     if (f.ol_id) {
       $('rOl').value = f.ol_id;
       $('rCadre').value = fiche && fiche.ol_id === f.ol_id ? 'ol_propre' : 'autre_ol';
     }
-    cadreUI();
+    $('rEnLigne').checked = !!f.en_ligne;
+    assistantsUI(); presenceUI();
   });
 
   function preparer(s) {
@@ -1082,7 +1123,7 @@ window.switchTab=function(targetId){
     Promise.all([
       c.from('formateurs').select('nif, grade, ol_id').eq('nif', s.nif).maybeSingle(),
       c.from('organisations_locales').select('id, nom').order('id'),
-      c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif),
+      c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif).eq('statut', 'retenu'),
       c.from('rapports').select('formation_id').eq('formateur_nif', s.nif)
     ]).then(function (r) {
       fiche = r[0].data;
@@ -1091,13 +1132,18 @@ window.switchTab=function(targetId){
       }).join('');
       if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id;
       var dejaRapport = {}; (r[3].data || []).forEach(function (x) { if (x.formation_id) dejaRapport[x.formation_id] = 1; });
-      var pos = (r[2].data || []).filter(function (p) { return p.statut !== 'refuse' && !dejaRapport[p.formation_id]; });
+      var pos = (r[2].data || []).filter(function (p) { return !dejaRapport[p.formation_id]; });
       if (!pos.length) return;
-      c.from('formations').select('id, code, titre, date_prevue, ol_id, duree_heures').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
+      c.from('formations').select('id, code, titre, date_prevue, ol_id, duree_heures, en_ligne, statut').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
         var roles = {}; pos.forEach(function (p) { roles[p.formation_id] = p.role; });
-        var l = (rf.data || []).filter(function (f) { return !f.date_prevue || f.date_prevue <= today; })
+        var passees = (rf.data || []).filter(function (f) { return f.statut !== 'annulee' && (!f.date_prevue || f.date_prevue <= today); })
           .sort(function (a, b) { return (b.date_prevue || '') < (a.date_prevue || '') ? -1 : 1; });
-        l.forEach(function (f) { f.role = roles[f.id]; formations[f.id] = f; });
+        var l = passees.filter(function (f) { return roles[f.id] === 'principal'; });
+        var ass = passees.filter(function (f) { return roles[f.id] === 'assistant'; });
+        $('rInfoAssist').hidden = !ass.length;
+        $('rInfoAssist').innerHTML = ass.length ? 'Vous êtes assistant retenu sur ' + ass.map(function (f) { return '<strong>' + escH(f.code || f.titre || 'une formation') + '</strong>'; }).join(', ') +
+          ' : vous n\'avez rien à déposer. Le formateur principal envoie le rapport et vous attribue vos heures.' : '';
+        l.forEach(function (f) { f.role = 'principal'; formations[f.id] = f; });
         $('rFormation').innerHTML = '<option value="">— Formation hors programme du site —</option>' + l.map(function (f) {
           return '<option value="' + f.id + '">' + (f.date_prevue || '') + ' · ' + (f.code ? f.code + ' · ' : '') + (f.titre || 'Formation') + '</option>';
         }).join('');
@@ -1139,7 +1185,26 @@ window.switchTab=function(targetId){
       var fo = formations[row.formation_id];
       if (fo && fo.duree_heures && totalAssist() > fo.duree_heures) { msg.textContent = 'Le total accordé aux assistants dépasse la durée programmée.'; return; }
     }
-    var btn = $('rEnvoyer'); btn.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = 'var(--text-soft)';
+    var btn = $('rEnvoyer');
+    if (row.formation_id) {
+      if (!row.heure_debut || !row.heure_fin) { msg.textContent = 'Indiquez l\'heure de début et l\'heure de fin de la formation.'; return; }
+      var presents = []; document.querySelectorAll('[data-pres]:checked').forEach(function (i) { presents.push(i.getAttribute('data-pres')); });
+      if (INSCRITS.length && !presents.length && !confirm('Aucun inscrit n\'est coché comme présent. Envoyer quand même ?')) return;
+      btn.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = 'var(--text-soft)';
+      var fid = row.formation_id;
+      JCIAuth.client().rpc('deposer_rapport_formation', { p_formation: fid, p_rapport: row, p_attributions: attrib || [], p_presents: presents }).then(function (r) {
+        btn.disabled = false;
+        if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = 'Envoi impossible : ' + r.error.message; return; }
+        msg.style.color = '#166534';
+        msg.textContent = '✓ Rapport de la formation transmis : ' + r.data + ' formateur(s) concerné(s)' + (presents.length ? ', ' + presents.length + ' participant(s) confirmé(s)' : '') + '. Les heures sont calculées et visées automatiquement quand la formation est conforme.';
+        delete formations[fid]; var o = $('rFormation').querySelector('option[value="' + fid + '"]'); if (o) o.remove();
+        form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; $('rAssistBox').hidden = true; presenceUI(); $('rCode').readOnly = false;
+        var nb = $('rapportCount'); if (nb) { var k = Object.keys(formations).length; nb.textContent = k; nb.hidden = !k; }
+        if (window.__rechargerProfil) window.__rechargerProfil();
+      });
+      return;
+    }
+    btn.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = 'var(--text-soft)';
     var avant = attrib ? JCIAuth.client().rpc('attribuer_heures_assistants', { p_formation: row.formation_id, p_attributions: attrib }) : Promise.resolve({});
     avant.then(function (ra) {
       if (ra && ra.error) { btn.disabled = false; msg.style.color = '#B91C1C'; msg.textContent = 'Heures des assistants : ' + ra.error.message; return { error: null, stop: true }; }
