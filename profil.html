@@ -447,6 +447,8 @@
       <form id="adhForm" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end" novalidate>
         <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--navy)">Mon Organisation Locale
           <select id="adhOl" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit;min-width:230px"><option value="">— Choisir —</option></select></label>
+        <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--navy)">Numéro WhatsApp *
+          <input id="adhWa" type="tel" inputmode="tel" maxlength="20" required placeholder="+228 90 00 00 00" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit;min-width:190px"></label>
         <label style="display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--navy);flex:1 1 260px">Message au président (facultatif)
           <input id="adhMsg" maxlength="500" placeholder="ex. Membre depuis 2024, commission formation" style="padding:.6rem .8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:9px;font:inherit"></label>
         <button type="submit" class="btn-primary" style="padding:.6rem 1.1rem;font-size:.85rem">Demander à devenir membre</button>
@@ -581,6 +583,7 @@
                   <button class="history-filter-btn" type="button" onclick="historyFilter(this,'participant')">Participant</button>
                 </div>
               </div>
+              <div id="histRefus" hidden role="alert" style="margin:0 0 1rem;padding:.8rem 1rem;background:#FEF2F2;border-left:3px solid #B91C1C;border-radius:6px;font-size:.84rem;line-height:1.55;color:#7F1D1D"></div>
               <div id="histList" role="list"></div>
               <p style="padding:0 1.25rem 1.25rem;margin:0;font-size:.78rem;color:var(--text-soft)">Seules les heures des rapports visés par le DINF sont comptées. Un rapport manquant ou une erreur ? Écrivez à <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a>.</p>
             </div>
@@ -608,8 +611,8 @@
                     <label>Code de la formation<input id="rCode" maxlength="20" placeholder="ex. FP123"></label>
                     <label><span>Thème <span class="rq">*</span></span><input id="rTheme" maxlength="200" required></label>
                     <label><span>Date <span class="rq">*</span></span><input id="rDate" type="date" required></label>
-                    <label>Heure de début<input id="rDebut" type="time"></label>
-                    <label>Heure de fin<input id="rFin" type="time"></label>
+                    <label><span>Heure de début <span class="rq">*</span></span><input id="rDebut" type="time" required></label>
+                    <label><span>Heure de fin <span class="rq">*</span></span><input id="rFin" type="time" required></label>
                     <label id="rRoleWrap"><span>Votre rôle <span class="rq">*</span></span>
                       <select id="rRole" required><option value="principal">Formateur principal</option><option value="assistant">Formateur assistant</option></select>
                     </label>
@@ -926,7 +929,7 @@ window.switchTab=function(targetId){
     var c = JCIAuth.client(); if (!c || !s) return;
     $('histList').innerHTML = vide('Chargement…');
     var jobs = [
-      s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, ol_organisatrice_id, cadre, cadre_nom').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
+      s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, motif_refus, ol_organisatrice_id, cadre, cadre_nom').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       s.nif ? c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       c.from('inscriptions').select('formation_id, present').eq('user_id', s.userId),
       c.from('organisations_locales').select('id, nom'),
@@ -942,11 +945,16 @@ window.switchTab=function(targetId){
         var fo = {}; (rf.data || []).forEach(function (f) { fo[f.id] = f; });
         var avecRapport = {}; rap.forEach(function (x) { if (x.formation_id) avecRapport[x.formation_id] = 1; });
         items = [];
+        var refus = rap.filter(function (x) { return x.visa === 'refuse'; });
+        $('histRefus').hidden = !refus.length;
+        $('histRefus').innerHTML = refus.length ? '<strong>' + (refus.length > 1 ? refus.length + ' rapports refusés' : 'Rapport refusé') + ' par la Direction de l\'INF</strong>' +
+          refus.map(function (x) { return '<div style="margin-top:.35rem">⛔ ' + esc(x.theme || x.code_formation || 'Formation') + (x.date_formation ? ' (' + new Date(x.date_formation).toLocaleDateString('fr-FR') + ')' : '') + ' — <strong>Motif :</strong> ' + esc(x.motif_refus || 'non précisé') + '</div>'; }).join('') +
+          '<div style="margin-top:.35rem;font-size:.78rem">Pour toute question, écrivez à difjcitogo@gmail.com. Vous pouvez déposer un nouveau rapport corrigé.</div>' : '';
         rap.forEach(function (x) {
           items.push({ role: x.role === 'principal' ? 'principal' : 'assistant', icone: x.visa === 'vise' ? '✅' : x.visa === 'refuse' ? '⛔' : '⏳',
             titre: x.theme || x.code_formation || 'Formation', date: x.date_formation,
             ol: x.cadre === 'hors_jci' ? (x.cadre_nom || 'Hors cadre JCI') : ols[x.ol_organisatrice_id],
-            etat: x.visa === 'vise' ? 'Rapport visé' : x.visa === 'refuse' ? 'Rapport refusé' : 'Rapport en attente de visa',
+            etat: x.visa === 'vise' ? 'Rapport visé' : x.visa === 'refuse' ? 'Rapport refusé — motif : ' + (x.motif_refus || 'non précisé') : 'Rapport en attente de visa',
             heures: x.visa === 'vise' ? x.heures_retenues : null, avenir: false });
         });
         pos.forEach(function (p) {
@@ -1125,7 +1133,7 @@ window.switchTab=function(targetId){
       c.from('formateurs').select('nif, grade, ol_id').eq('nif', s.nif).maybeSingle(),
       c.from('organisations_locales').select('id, nom').order('id'),
       c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif).eq('statut', 'retenu'),
-      c.from('rapports').select('formation_id').eq('formateur_nif', s.nif)
+      c.from('rapports').select('formation_id').eq('formateur_nif', s.nif).neq('visa', 'refuse')
     ]).then(function (r) {
       fiche = r[0].data;
       $('rOl').innerHTML = '<option value="">—</option>' + (r[1].data || []).map(function (o) {
@@ -1160,7 +1168,8 @@ window.switchTab=function(targetId){
     if (!s || !s.nif) { msg.textContent = 'Votre compte doit être relié à votre fiche formateur.'; return; }
     if (!v('rTheme') || !v('rDate')) { msg.textContent = 'Le thème et la date sont obligatoires.'; return; }
     if (v('rDate') > today) { msg.textContent = 'La date ne peut pas être dans le futur.'; return; }
-    if (v('rDebut') && v('rFin') && v('rFin') <= v('rDebut')) { msg.textContent = 'L\'heure de fin doit suivre l\'heure de début.'; return; }
+    if (!v('rDebut') || !v('rFin')) { msg.textContent = 'Indiquez l\'heure de début et l\'heure de fin de la formation.'; $(v('rDebut') ? 'rFin' : 'rDebut').focus(); return; }
+    if (v('rFin') <= v('rDebut')) { msg.textContent = 'L\'heure de fin doit suivre l\'heure de début.'; return; }
     var cadre = v('rCadre');
     if (cadre === 'hors_jci' && !v('rCadreNom')) { msg.textContent = 'Indiquez la structure d\'accueil (hors cadre JCI).'; return; }
     if (cadre === 'etranger' && !v('rPays')) { msg.textContent = 'Indiquez le pays.'; return; }
@@ -1263,7 +1272,9 @@ window.switchTab=function(targetId){
   $('adhForm').addEventListener('submit', function (e) {
     e.preventDefault(); $('adhErr').textContent = '';
     var ol = +$('adhOl').value; if (!ol) { $('adhErr').textContent = 'Choisissez votre Organisation Locale.'; return; }
-    JCIAuth.client().rpc('demander_adhesion', { p_ol: ol, p_message: $('adhMsg').value }).then(function (r) {
+    var wa = $('adhWa').value.replace(/[\s.()-]/g, '');
+    if (!/^\+?[0-9]{8,15}$/.test(wa)) { $('adhErr').textContent = 'Indiquez votre numéro WhatsApp (ex. +228 90 00 00 00).'; $('adhWa').focus(); return; }
+    JCIAuth.client().rpc('demander_adhesion', { p_ol: ol, p_message: $('adhMsg').value, p_whatsapp: wa }).then(function (r) {
       if (r.error) { $('adhErr').textContent = r.error.message; return; }
       fait = false; JCIAuth.refresh && JCIAuth.refresh(); charger(JCIAuth.getSession() || {});
     });

@@ -1052,6 +1052,7 @@
       <div class="adm-card">
         <div class="adm-card__head">
           <span class="adm-card__title">Rapports</span>
+          <input class="adm-search__input" id="rRecherche" type="search" placeholder="Rechercher : code, NIF, formateur, thème…" aria-label="Rechercher un rapport" style="min-width:240px;flex:1 1 240px;max-width:380px">
           <select class="adm-select" id="rFiltre" aria-label="Filtrer les rapports">
             <option value="en_attente">En attente de visa</option>
             <option value="vise">Visés</option>
@@ -1902,12 +1903,17 @@
     return d > 0 ? Math.round(d * 2) / 2 : '';
   }
   function afficherRapports() {
-    var f = $('rFiltre').value, l = rapports.filter(function (x) { return x.visa === f; });
+    var f = $('rFiltre').value, q = ($('rRecherche').value || '').trim().toLowerCase();
+    var l = rapports.filter(function (x) {
+      if (x.visa !== f) return false;
+      if (!q) return true;
+      return [x.code_formation, x.formateur_nif, NOMS[x.formateur_nif], x.theme, x.cadre_nom, x.pays, dfr(x.date_formation)].join(' ').toLowerCase().indexOf(q) !== -1;
+    });
     var cad = { ol_propre: 'propre OL', autre_ol: 'autre OL', hors_jci: 'hors JCI', etranger: 'étranger' };
     $('rapBody').innerHTML = l.length ? l.slice(0, 200).map(function (x) {
       var duree = x.heure_debut && x.heure_fin ? ' (' + x.heure_debut.slice(0, 5) + '–' + x.heure_fin.slice(0, 5) + ')' : '';
-      return '<tr><td style="white-space:nowrap">' + dfr(x.date_formation) + '</td><td>' + esc(NOMS[x.formateur_nif] || x.formateur_nif) + '</td>' +
-        '<td>' + esc(x.theme || x.code_formation || '—') + (x.preuves ? '<br>' + (/^https?:\/\//.test(x.preuves) ? '<a href="' + esc(x.preuves) + '" target="_blank" rel="noopener" style="font-size:.74rem">preuves</a>' : '<span style="font-size:.74rem">' + esc(x.preuves) + '</span>') : '') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
+      return '<tr><td style="white-space:nowrap">' + dfr(x.date_formation) + '</td><td>' + esc(NOMS[x.formateur_nif] || x.formateur_nif) + '<br><span style="font-size:.72rem;color:var(--text-soft)">NIF ' + esc(x.formateur_nif) + '</span></td>' +
+        '<td>' + (x.code_formation ? '<strong style="font-size:.74rem">' + esc(x.code_formation) + '</strong><br>' : '') + esc(x.theme || (x.code_formation ? '' : '—')) + (x.preuves ? '<br>' + (/^https?:\/\//.test(x.preuves) ? '<a href="' + esc(x.preuves) + '" target="_blank" rel="noopener" style="font-size:.74rem">preuves</a>' : '<span style="font-size:.74rem">' + esc(x.preuves) + '</span>') : '') + (x.nb_participants ? '<br><span style="font-size:.74rem">' + x.nb_participants + ' participants</span>' : '') + '</td>' +
         '<td style="font-size:.78rem">' + (x.role === 'principal' ? 'Principal' : 'Assistant') + ' · ' + (cad[x.cadre] || x.cadre || '') + (x.cadre_nom ? ' (' + esc(x.cadre_nom) + ')' : '') + duree + '</td>' +
         (x.visa === 'en_attente' && S.role >= 5
           ? '<td><input type="number" step="0.5" min="0" max="12" value="' + (x.heures_retenues || duree_h(x)) + '" title="Heures proposées selon les règles ; ajustez si besoin" data-h="' + x.id + '" style="width:70px" class="adm-select" aria-label="Heures retenues">' +
@@ -1915,7 +1921,7 @@
             '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-visa="' + x.id + '" data-ok="1">Viser</button><button class="adm-btn adm-btn--danger" type="button" data-visa="' + x.id + '" data-ok="0">Refuser</button></div></td>'
           : '<td>' + h(x.heures_retenues) + ' h' + (x.calcul && x.visa === 'vise' ? '<div style="font-size:.7rem;color:var(--text-soft);max-width:220px">' + esc(x.calcul) + '</div>' : '') + '</td><td>' + (x.visa === 'vise' ? '<span class="pill pill--green">' + (x.visa_auto ? 'Visé automatiquement' : 'Visé') + '</span>' +
               (S.role >= 5 ? '<div class="adm-btn-grp" style="margin-top:.35rem"><button class="adm-btn adm-btn--ghost" type="button" data-corriger="' + x.id + '" style="padding:.2rem .55rem;font-size:.72rem">Corriger</button><button class="adm-btn adm-btn--danger" type="button" data-annuler-visa="' + x.id + '" style="padding:.2rem .55rem;font-size:.72rem">Annuler le visa</button></div>' : '') : x.visa === 'refuse' ? '<span class="pill pill--red">Refusé</span>' + (x.motif_refus ? '<br><span style="font-size:.74rem">' + esc(x.motif_refus) + '</span>' : '') : '<span class="pill pill--yellow">En attente</span>') + '</td>') + '</tr>';
-    }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">Aucun rapport dans cette catégorie.</td></tr>';
+    }).join('') : '<tr><td colspan="6" style="padding:1rem;color:var(--text-soft)">' + (q ? 'Aucun rapport ne correspond à « ' + esc(q) + ' » dans cette catégorie.' : 'Aucun rapport dans cette catégorie.') + '</td></tr>';
     if (f === 'en_attente' && S.role >= 5) l.slice(0, 60).forEach(function (x) {
       c().rpc('suggestion_heures', { p_id: x.id }).then(function (r) {
         if (r.error || !r.data) return;
@@ -1985,8 +1991,13 @@
         if (!(hv >= 0)) { alert('Indiquez les heures retenues.'); return; }
         maj.heures_retenues = hv;
       } else {
-        var motif = prompt('Motif du refus (visible par le formateur) :', ''); if (motif === null) return;
-        maj.motif_refus = motif || null;
+        var motif = '';
+        while (motif.trim().length < 3) {
+          motif = prompt('Motif du refus (obligatoire, visible par le formateur dans son profil) :', motif);
+          if (motif === null) return;
+          if (motif.trim().length < 3) alert('Le motif du refus est obligatoire.');
+        }
+        maj.motif_refus = motif.trim();
       }
       t.disabled = true;
       c().from('rapports').update(maj).eq('id', id).then(function (r) { if (!err(r)) chargerRapports(); });
@@ -2007,6 +2018,7 @@
   $('fRecherche').addEventListener('input', afficherFormations);
   $('mFiltre').addEventListener('change', afficherMessages);
   $('rFiltre').addEventListener('change', afficherRapports);
+  $('rRecherche').addEventListener('input', afficherRapports);
 
   function chargerNoms() {
     return c().from('formateurs').select('nif, nom_complet').then(function (r) { (r.data || []).forEach(function (f) { NOMS[f.nif] = f.nom_complet; }); });
@@ -2291,7 +2303,8 @@
     var autres = ADH.length - l.length;
     $('eolAdhTotal').textContent = S.role >= 5 && autres > 0 ? autres + ' autre(s) demande(s) dans d\'autres OL : ' + Array.from(new Set(ADH.filter(function (d) { return d.ol_id !== ol; }).map(function (d) { return d.ol; }))).join(', ') : '';
     $('eolAdhBody').innerHTML = l.length ? l.map(function (d) {
-      return '<tr><td><strong>' + esc(d.nom) + '</strong></td><td>JCI ' + esc(d.ol) + '</td><td style="font-size:.8rem;max-width:280px">' + esc(d.message || '—') + '</td>' +
+      var wa = (d.whatsapp || '').replace(/^\+/, '');
+      return '<tr><td><strong>' + esc(d.nom) + '</strong>' + (wa ? '<br><a href="https://wa.me/' + esc(wa.length === 8 ? '228' + wa : wa) + '" target="_blank" rel="noopener" style="font-size:.78rem;color:#15803D">WhatsApp : ' + esc(d.whatsapp) + '</a>' : '') + '</td><td>JCI ' + esc(d.ol) + '</td><td style="font-size:.8rem;max-width:280px">' + esc(d.message || '—') + '</td>' +
         '<td style="white-space:nowrap">' + new Date(d.created_at).toLocaleDateString('fr-FR') + '</td>' +
         '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-adh="' + d.id + '" data-ok="1">Valider</button>' +
         '<button class="adm-btn adm-btn--danger" type="button" data-adh="' + d.id + '" data-ok="0">Refuser</button></div></td></tr>';
