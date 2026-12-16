@@ -114,7 +114,9 @@
     background: var(--white);
     border-bottom: 1px solid var(--cream-dark);
     padding: 1rem 0;
-    position: relative; /* plus de barre figée : elle masquait les fiches au défilement */
+    position: sticky; /* figée sous la barre de navigation (64 px) */
+    top: 64px;
+    z-index: 150;
     box-shadow: 0 2px 16px rgba(11,31,58,0.06);
   }
   .filters-inner {
@@ -211,6 +213,8 @@
   }
 
   /* ── GRILLE CATALOGUE ──────────────────────────────────────────── */
+  /* Visiteur non connecté : pas de colonne Règles / Grades / Légende */
+  .catalogue-layout--visiteur { grid-template-columns: 1fr; }
   .catalogue-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -860,7 +864,7 @@
        ══════════════════════════════════════════════════════════════ -->
   <section class="catalogue-body" aria-label="Catalogue des formations">
     <div class="container">
-      <div class="catalogue-layout">
+      <div class="catalogue-layout catalogue-layout--visiteur">
 
         <!-- ═══════ GRILLE CATALOGUE ════════════════════════════ -->
         <div>
@@ -880,7 +884,7 @@
 
 
         <!-- ═══════ SIDEBAR ══════════════════════════════════════ -->
-        <aside class="catalogue-sidebar" aria-label="Informations et règles de positionnement">
+        <aside class="catalogue-sidebar" id="catalogueSidebar" hidden aria-label="Informations et règles de positionnement">
 
           <!-- Règles de positionnement -->
           <div class="sidebar-box" style="position: static;">
@@ -1374,6 +1378,7 @@
     var s = e.detail || null, key = s ? s.userId + ':' + s.role + ':' + (s.nif || '') : 'visiteur';
     if (key === state.key) return;
     state.key = key; state.session = s; charger();
+    var sb = $('catalogueSidebar'); if (sb) { sb.hidden = !s; var lay = sb.closest('.catalogue-layout'); if (lay) lay.classList.toggle('catalogue-layout--visiteur', !s); }
     if (s && s.grade) {
       var rung = document.querySelector('[data-grade-rung="' + s.grade + '"]');
       if (rung) { rung.classList.add('grade-rung--current'); var n = rung.querySelector('.grade-rung__name'); if (n) n.insertAdjacentHTML('beforeend', ' ← vous'); }
