@@ -1378,7 +1378,8 @@
     var s = e.detail || null, key = s ? s.userId + ':' + s.role + ':' + (s.nif || '') : 'visiteur';
     if (key === state.key) return;
     state.key = key; state.session = s; charger();
-    var sb = $('catalogueSidebar'); if (sb) { sb.hidden = !s; var lay = sb.closest('.catalogue-layout'); if (lay) lay.classList.toggle('catalogue-layout--visiteur', !s); }
+    var membre = !!(s && s.role >= 1);
+    var sb = $('catalogueSidebar'); if (sb) { sb.hidden = !membre; var lay = sb.closest('.catalogue-layout'); if (lay) lay.classList.toggle('catalogue-layout--visiteur', !membre); }
     if (s && s.grade) {
       var rung = document.querySelector('[data-grade-rung="' + s.grade + '"]');
       if (rung) { rung.classList.add('grade-rung--current'); var n = rung.querySelector('.grade-rung__name'); if (n) n.insertAdjacentHTML('beforeend', ' ← vous'); }
