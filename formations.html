@@ -835,6 +835,8 @@
             <option value="MEMBRE">Membres</option>
             <option value="POTENTIEL">Potentiels</option>
             <option value="PUBLIC">Publiques</option>
+            <option value="HORS_JCI">Hors cadre JCI</option>
+            <option value="INTERNATIONAL">Internationales</option>
           </select>
           <input class="filter-select" id="filterSearch" type="search" placeholder="Rechercher un thème, un code, un lieu…" aria-label="Rechercher une formation" style="min-width:220px">
         </div>
@@ -1138,7 +1140,8 @@
 (function () {
   'use strict';
   var PAGE = 24;
-  var TYPES = { INF: 'INF', MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Formation publique' };
+  var TYPES = { INF: 'INF', MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Formation publique', HORS_JCI: 'Hors cadre JCI', INTERNATIONAL: 'International' };
+  function externe(f) { return f.type === 'HORS_JCI' || f.type === 'INTERNATIONAL'; }
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var state = { rows: [], ols: {}, pos: {}, mesInscr: {}, session: null, shown: PAGE, chip: 'all', key: null };
@@ -1188,6 +1191,7 @@
   function actions(f) {
     var s = state.session, html = '<button class="fcard__btn fcard__btn--details" type="button" data-detail="' + f.id + '">Détails</button>';
     if (!aVenir(f)) return html;
+    if (externe(f)) return html + '<span class="fcard__btn fcard__btn--disabled" title="Formation animée hors du programme des OL : pas d\'inscription sur le site">Sans inscription</span>';
     if (!s) return html + '<a class="fcard__btn fcard__btn--inscrire" href="login.html" style="text-decoration:none">Se connecter pour s\'inscrire</a>';
     var monPos = (state.pos[f.id] || []).filter(function (p) { return p.formateur_nif === s.nif; })[0];
     if (s.nif && (f.statut === 'programmee' || f.statut === 'positionnement')) {
@@ -1206,7 +1210,7 @@
   function carte(f) {
     var st = statut(f), pos = state.pos[f.id] || [];
     var nbP = pos.filter(function (p) { return p.statut === 'retenu'; }).length;
-    var lieu = f.en_ligne ? 'En ligne' : (f.lieu || 'Lieu à préciser');
+    var lieu = (externe(f) ? (f.structure ? f.structure + ' · ' : '') + (f.pays ? f.pays + ' · ' : '') : '') + (f.en_ligne ? 'En ligne' : (f.lieu || 'Lieu à préciser'));
     return '<article class="fcard" role="listitem" aria-label="' + esc(f.titre) + '">' +
       '<div class="fcard__band fcard__band--' + st[1] + '" aria-hidden="true"></div>' +
       '<div class="fcard__body">' +
@@ -1255,7 +1259,7 @@
     grid.innerHTML = '<p style="padding:1rem;color:var(--text-soft)">Chargement du catalogue…</p>';
     var s = state.session;
     Promise.all([
-      c.from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut'),
+      c.from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut, structure, pays').not('statut', 'in', '(demandee,refusee)'),
       c.from('organisations_locales').select('id, nom'),
       s ? c.from('positionnements').select('formation_id, formateur_nif, role, statut') : Promise.resolve({ data: [] }),
       s ? c.from('inscriptions').select('formation_id').eq('user_id', s.userId) : Promise.resolve({ data: [] })

@@ -742,6 +742,12 @@
         <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
       </button>
 
+      <button class="adm-nav__item" onclick="showSection('externes')" data-sec="externes">
+        <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Hors cadre &amp; international
+        <span class="adm-nav__badge adm-nav__badge--warn" hidden></span>
+      </button>
+
       <button class="adm-nav__item" onclick="showSection('espaceol')" data-sec="espaceol">
         <svg class="adm-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         Espace OL et Organe
@@ -1004,6 +1010,29 @@
     </section>
 
     <!-- ════ SECTION : CERTIFICATIONS ════════════════ -->
+    <section class="adm-section" id="sec-externes" aria-labelledby="ext-title">
+      <div class="adm-section-bar">
+        <div class="adm-section-bar__left"><div>
+          <h1 class="adm-section-bar__title" id="ext-title">Formations hors cadre JCI et internationales</h1>
+          <p class="adm-section-bar__sub">Déclarées par les formateurs avant l'animation — validation par le DINF ou un niveau 4</p>
+        </div></div>
+      </div>
+      <div class="adm-card">
+        <div class="adm-card__head">
+          <span class="adm-card__title">Demandes</span>
+          <select class="adm-select" id="xFiltre" aria-label="Filtrer les demandes">
+            <option value="demandee">À valider</option>
+            <option value="validees">Validées</option>
+            <option value="refusee">Refusées</option>
+          </select>
+        </div>
+        <div class="adm-table-wrap"><table class="adm-table" aria-label="Demandes de formations hors cadre et internationales">
+          <thead><tr><th scope="col">Date</th><th scope="col">Formation</th><th scope="col">Cadre</th><th scope="col">Formateur</th><th scope="col">Décision</th></tr></thead>
+          <tbody id="xBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
     <section class="adm-section" id="sec-certifications" aria-labelledby="cert-title">
       <div class="adm-section-bar">
         <div class="adm-section-bar__left"><div>
@@ -1736,6 +1765,7 @@
       ['positionnement(s) de formateurs à traiter', compteurs.pos || 0, 'formations', 'warn'],
       ['dossier(s) de certification en attente', compteurs.dossiers || 0, 'certifications', 'warn'],
       ['rapport(s) en attente de visa', compteurs.rapports || 0, 'rapports', 'warn'],
+      ['formation(s) hors cadre ou internationale(s) à valider', compteurs.externes || 0, 'externes', 'warn'],
       ['message(s) non traité(s)', compteurs.messages || 0, 'contenu', 'info']
     ]);
   }
@@ -1816,6 +1846,7 @@
   function afficherFormations() {
     var mode = $('fFiltre').value, q = ($('fRecherche').value || '').toLowerCase().trim();
     var l = formations.filter(function (f) {
+      if (f.statut === 'demandee' || f.statut === 'refusee') return false;
       var fut = (f.date_prevue || '') >= today;
       if (mode === 'avenir' && (!fut || f.statut === 'annulee')) return false;
       if (mode === 'attente' && (fut || f.rapport || f.statut === 'realisee' || f.statut === 'annulee')) return false;
@@ -2020,6 +2051,57 @@
   $('rFiltre').addEventListener('change', afficherRapports);
   $('rRecherche').addEventListener('input', afficherRapports);
 
+  /* ── Formations hors cadre JCI et internationales ────────── */
+  var EXT = [];
+  function chargerExternes() {
+    c().from('formations').select('id, code, titre, type, cadre, structure, pays, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut, demande_par, role_demande, motif_decision, created_at')
+      .in('type', ['HORS_JCI', 'INTERNATIONAL']).not('demande_par', 'is', null).order('created_at', { ascending: false }).then(function (r) {
+        if (err(r)) return;
+        EXT = r.data || [];
+        var n = EXT.filter(function (f) { return f.statut === 'demandee'; }).length;
+        compter('externes', n); badge('.adm-nav__item[data-sec="externes"] .adm-nav__badge', n);
+        afficherExternes();
+      });
+  }
+  function afficherExternes() {
+    var f = $('xFiltre').value;
+    var l = EXT.filter(function (x) { return f === 'validees' ? (x.statut !== 'demandee' && x.statut !== 'refusee') : x.statut === f; });
+    $('xBody').innerHTML = l.length ? l.map(function (x) {
+      var cadre = x.type === 'INTERNATIONAL' ? 'International (cadre JCI)<br><strong>' + esc(x.pays || '') + '</strong>' : 'Hors cadre JCI<br><strong>' + esc(x.structure || '') + '</strong>' + (x.pays ? ' (' + esc(x.pays) + ')' : '');
+      var dec = x.statut === 'demandee'
+        ? '<div class="adm-btn-grp"><button class="adm-btn adm-btn--success" type="button" data-xdec="' + x.id + '" data-ok="1">Valider</button><button class="adm-btn adm-btn--danger" type="button" data-xdec="' + x.id + '" data-ok="0">Refuser</button></div>'
+        : x.statut === 'refusee' ? '<span class="pill pill--red">Refusée</span>' + (x.motif_decision ? '<br><span style="font-size:.74rem">' + esc(x.motif_decision) + '</span>' : '')
+        : '<span class="pill pill--green">Validée</span> <strong style="font-size:.78rem">' + esc(x.code || '') + '</strong>';
+      return '<tr><td style="white-space:nowrap">' + dfr(x.date_prevue) + (x.heure_prevue ? '<br><span style="font-size:.74rem">' + x.heure_prevue.slice(0, 5) + '</span>' : '') + '</td>' +
+        '<td><strong>' + esc(x.titre) + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + (x.duree_heures ? String(x.duree_heures).replace('.', ',') + ' h · ' : '') +
+          (x.en_ligne ? 'en ligne' : esc(x.lieu || 'lieu non précisé')) + (/^https?:\/\//.test(x.lien || '') ? ' · <a href="' + esc(x.lien) + '" target="_blank" rel="noopener">lien</a>' : '') + '</span></td>' +
+        '<td style="font-size:.8rem">' + cadre + '</td>' +
+        '<td>' + esc(NOMS[x.demande_par] || 'NIF ' + x.demande_par) + '<br><span style="font-size:.74rem;color:var(--text-soft)">NIF ' + esc(x.demande_par) + ' · ' + (x.role_demande === 'assistant' ? 'assistant' : 'principal') + '</span></td>' +
+        '<td>' + dec + '</td></tr>';
+    }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune demande dans cette catégorie.</td></tr>';
+  }
+  $('xFiltre').addEventListener('change', afficherExternes);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-xdec]'); if (!t) return;
+    var id = +t.getAttribute('data-xdec'), ok = t.getAttribute('data-ok') === '1', x = EXT.filter(function (y) { return y.id === id; })[0] || {};
+    var motif = null;
+    if (ok) { if (!confirm('Valider « ' + x.titre + ' » ? Un code lui sera attribué et le formateur y sera retenu.')) return; }
+    else {
+      motif = '';
+      while (motif.trim().length < 3) {
+        motif = prompt('Motif du refus (obligatoire, visible par le formateur) :', motif);
+        if (motif === null) return;
+        if (motif.trim().length < 3) alert('Le motif du refus est obligatoire.');
+      }
+    }
+    t.disabled = true;
+    c().rpc('traiter_demande_formation', { p_id: id, p_accepte: ok, p_motif: motif }).then(function (r) {
+      if (r.error) { alert(r.error.message); t.disabled = false; chargerExternes(); return; }
+      if (ok) alert('Formation validée sous le code ' + r.data + '.');
+      chargerExternes(); if (S.role >= 5) chargerFormations();
+    });
+  });
+
   function chargerNoms() {
     return c().from('formateurs').select('nif, nom_complet').then(function (r) { (r.data || []).forEach(function (f) { NOMS[f.nif] = f.nom_complet; }); });
   }
@@ -2036,7 +2118,7 @@
     },
     toutRecharger: function () {
       Promise.all([c().from('organisations_locales').select('id, nom').then(function (r) { OLS = {}; (r.data || []).forEach(function (o) { OLS[o.id] = o.nom; }); }), chargerNoms()]).then(function () {
-        dashboard(); chargerMessages();
+        dashboard(); chargerMessages(); chargerExternes();
         if (S.role >= 5) { chargerComptes(); chargerFormations(); chargerCertifs(); chargerRapports(); }
         else {
           ['sec-formations', 'sec-certifications', 'sec-rapports'].forEach(function (id) { var n = document.querySelector('.adm-nav__item[data-sec="' + id.replace('sec-', '') + '"]'); if (n) n.hidden = true; });
@@ -2173,7 +2255,7 @@
   var S = null, OLS = [], FORMS = [], POS = [], INSC = {}, FORMATEURS = {}, courante = null, charge = false;
   var STATUTS = { programmee: ['Programmée', 'blue'], positionnement: ['Positionnement ouvert', 'purple'], validee_inf: ['Validée par l\'INF', 'green'], confirmee: ['Confirmée', 'green'], realisee: ['Réalisée', 'gray'], annulee: ['Annulée', 'red'] };
   var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
-  var TYPES = { MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Publique', INF: 'INF' };
+  var TYPES = { MEMBRE: 'Membres', POTENTIEL: 'Potentiels', PUBLIC: 'Publique', INF: 'INF', HORS_JCI: 'Hors cadre JCI', INTERNATIONAL: 'International' };
   function c() { return JCIAuth.client(); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); }
   function dateFr(d) { if (!d) return 'Date à fixer'; var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -2194,7 +2276,7 @@
   }
   function chargerFormations() {
     $('eolBody').innerHTML = '<tr><td colspan="6">Chargement…</td></tr>';
-    var q = c().from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, capacite, statut').eq('ol_id', olId());
+    var q = c().from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, capacite, statut').eq('ol_id', olId()).not('statut', 'in', '(demandee,refusee)');
     if ($('eolPeriode').value === 'avenir') q = q.gte('date_prevue', new Date().getFullYear() + '-01-01');
     q.order('date_prevue', { ascending: true }).then(function (r) {
       if (r.error) { $('eolBody').innerHTML = '<tr><td colspan="6">' + esc(erreur(r)) + '</td></tr>'; return; }

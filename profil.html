@@ -433,6 +433,7 @@
         <button class="profil-tab is-active" role="tab" aria-selected="true"  id="btn-apercu"    aria-controls="tab-apercu"    onclick="switchTab('tab-apercu')">Vue d'ensemble</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-formations" aria-controls="tab-formations" onclick="switchTab('tab-formations')">Mes formations <span class="profil-tab__count" id="tabCount">0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-rapport" aria-controls="tab-rapport" onclick="switchTab('tab-rapport')" hidden>Envoyer un rapport <span class="profil-tab__count" id="rapportCount" hidden>0</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-externe" aria-controls="tab-externe" onclick="switchTab('tab-externe')" hidden>Hors cadre &amp; international <span class="profil-tab__count" id="extCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-cotis" aria-controls="tab-cotis" onclick="switchTab('tab-cotis')" hidden>Cotisations</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
       </nav>
@@ -659,6 +660,47 @@
           </div>
 
           <!-- ONGLET : INFORMATIONS -->
+          <div class="tab-panel" id="tab-externe" role="tabpanel" aria-labelledby="btn-externe">
+            <div class="info-card">
+              <div class="info-card__header">
+                <h2 class="info-card__title">Déclarer une formation hors cadre JCI ou internationale</h2>
+              </div>
+              <div class="info-card__body">
+                <p style="margin:0 0 1rem;font-size:.85rem;color:var(--text-soft);line-height:1.6">
+                  Déclarez la formation <strong>avant</strong> de l'animer. La Direction de l'INF la valide et lui attribue un code
+                  (<strong>HCJ</strong> pour hors cadre JCI, <strong>INT</strong> pour l'international). Après la formation, envoyez le rapport
+                  depuis l'onglet « Envoyer un rapport » ; les heures comptent après le visa du DINF.
+                </p>
+                <form id="xForm" class="rap-grid" novalidate>
+                  <label><span>Cadre <span class="rq">*</span></span>
+                    <select id="xCadre">
+                      <option value="hors_jci">Hors cadre JCI, au Togo</option>
+                      <option value="hors_jci_etr">Hors cadre JCI, à l'étranger</option>
+                      <option value="etranger">International : cadre JCI dans une autre ONM</option>
+                    </select></label>
+                  <label><span>Votre rôle <span class="rq">*</span></span>
+                    <select id="xRole"><option value="principal">Formateur principal</option><option value="assistant">Formateur assistant</option></select></label>
+                  <label class="rap-full"><span>Thème de la formation <span class="rq">*</span></span><input id="xTitre" maxlength="200"></label>
+                  <label id="xStructWrap"><span>Structure d'accueil <span class="rq">*</span></span><input id="xStruct" maxlength="150" placeholder="Entreprise, école, ONG, OL étrangère…"></label>
+                  <label id="xPaysWrap" hidden><span>Pays <span class="rq">*</span></span><input id="xPays" maxlength="80" placeholder="ex. Bénin" list="xPaysListe"></label>
+                  <datalist id="xPaysListe"><option>Bénin</option><option>Burkina Faso</option><option>Côte d'Ivoire</option><option>Ghana</option><option>Niger</option><option>Mali</option><option>Sénégal</option><option>Nigeria</option><option>Cameroun</option><option>Gabon</option><option>France</option><option>Canada</option></datalist>
+                  <label><span>Date <span class="rq">*</span></span><input id="xDate" type="date"></label>
+                  <label>Heure de début<input id="xHeure" type="time"></label>
+                  <label><span>Durée (heures) <span class="rq">*</span></span><input id="xDuree" type="number" min="0.5" max="12" step="0.5"></label>
+                  <label class="rap-check" ><input id="xLigne" type="checkbox"> Formation en ligne</label>
+                  <label class="rap-full">Lieu<input id="xLieu" maxlength="200"></label>
+                  <label class="rap-full"><span id="xLienLbl">Lien de localisation (Google Maps…)</span><input id="xLien" type="url" maxlength="500" placeholder="https://…"></label>
+                  <div class="rap-full" style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+                    <button type="submit" class="btn-primary" id="xEnvoyer" style="padding:.65rem 1.25rem;font-size:.88rem">Envoyer la demande</button>
+                    <span id="xMsg" role="status" style="font-size:.84rem"></span>
+                  </div>
+                </form>
+                <h3 style="font-size:.95rem;color:var(--navy);margin:1.6rem 0 .6rem">Mes demandes</h3>
+                <div id="xListe"></div>
+              </div>
+            </div>
+          </div>
+
           <div class="tab-panel" id="tab-cotis" role="tabpanel" aria-labelledby="btn-cotis">
             <div class="info-card">
               <div class="info-card__header"><h2 class="info-card__title">Cotisations des formateurs</h2>
@@ -1119,7 +1161,7 @@ window.switchTab=function(targetId){
     if (!f) { $('rCode').value = ''; ASSIST = []; $('rAssistBox').hidden = true; presenceUI(); return; }
     $('rCode').value = f.code || ''; $('rTheme').value = f.titre || '';
     if (f.date_prevue && f.date_prevue <= today) $('rDate').value = f.date_prevue;
-    $('rRole').value = 'principal';
+    $('rRole').value = f.role || 'principal';
     if (f.ol_id) {
       $('rOl').value = f.ol_id;
       $('rCadre').value = fiche && fiche.ol_id === f.ol_id ? 'ol_propre' : 'autre_ol';
@@ -1146,16 +1188,17 @@ window.switchTab=function(targetId){
       var dejaRapport = {}; (r[3].data || []).forEach(function (x) { if (x.formation_id) dejaRapport[x.formation_id] = 1; });
       var pos = (r[2].data || []).filter(function (p) { return !dejaRapport[p.formation_id]; });
       if (!pos.length) return;
-      c.from('formations').select('id, code, titre, date_prevue, ol_id, duree_heures, en_ligne, statut').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
+      c.from('formations').select('id, code, titre, type, date_prevue, ol_id, duree_heures, en_ligne, statut').in('id', pos.map(function (p) { return p.formation_id; })).then(function (rf) {
         var roles = {}; pos.forEach(function (p) { roles[p.formation_id] = p.role; });
         var passees = (rf.data || []).filter(function (f) { return f.statut !== 'annulee' && (!f.date_prevue || f.date_prevue <= today); })
           .sort(function (a, b) { return (b.date_prevue || '') < (a.date_prevue || '') ? -1 : 1; });
-        var l = passees.filter(function (f) { return roles[f.id] === 'principal'; });
-        var ass = passees.filter(function (f) { return roles[f.id] === 'assistant'; });
+        var externe = function (f) { return f.type === 'HORS_JCI' || f.type === 'INTERNATIONAL'; };
+        var l = passees.filter(function (f) { return roles[f.id] === 'principal' || externe(f); });
+        var ass = passees.filter(function (f) { return roles[f.id] === 'assistant' && !externe(f); });
         $('rInfoAssist').hidden = !ass.length;
         $('rInfoAssist').innerHTML = ass.length ? 'Vous êtes assistant retenu sur ' + ass.map(function (f) { return '<strong>' + escH(f.code || f.titre || 'une formation') + '</strong>'; }).join(', ') +
           ' : vous n\'avez rien à déposer. Le formateur principal envoie le rapport et vous attribue vos heures.' : '';
-        l.forEach(function (f) { f.role = 'principal'; formations[f.id] = f; });
+        l.forEach(function (f) { f.role = externe(f) ? roles[f.id] : 'principal'; formations[f.id] = f; });
         $('rFormation').innerHTML = '<option value="">— Formation hors programme du site —</option>' + l.map(function (f) {
           return '<option value="' + f.id + '">' + (f.date_prevue || '') + ' · ' + (f.code ? f.code + ' · ' : '') + (f.titre || 'Formation') + '</option>';
         }).join('');
@@ -1241,6 +1284,91 @@ window.switchTab=function(targetId){
 
   document.addEventListener('jci:auth', function (e) { preparer(e.detail); });
   cadreUI();
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   FORMATIONS HORS CADRE JCI ET INTERNATIONALES — déclaration préalable
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dfr(d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; }
+  var S = null, pret = false;
+  var ST = { demandee: ['En attente de validation', '#92400E', '#FEF3C7'], refusee: ['Refusée', '#991B1B', '#FEE2E2'], validee_inf: ['Validée', '#166534', '#DCFCE7'],
+    confirmee: ['Validée', '#166534', '#DCFCE7'], realisee: ['Réalisée', '#1E40AF', '#DBEAFE'], annulee: ['Annulée', '#4B5563', '#F3F4F6'] };
+
+  function cadreUI() {
+    var v = $('xCadre').value;
+    $('xStructWrap').hidden = v === 'etranger';
+    $('xPaysWrap').hidden = v === 'hors_jci';
+    $('xStruct').placeholder = v === 'hors_jci_etr' ? 'Entreprise, école, ONG… à l\'étranger' : 'Entreprise, école, ONG…';
+  }
+  function lienUI() {
+    var l = $('xLigne').checked;
+    $('xLienLbl').textContent = l ? 'Lien de connexion (Zoom, Meet…)' : 'Lien de localisation (Google Maps…)';
+  }
+  $('xCadre').addEventListener('change', cadreUI);
+  $('xLigne').addEventListener('change', lienUI);
+
+  function charger() {
+    JCIAuth.client().from('formations').select('id, code, titre, type, cadre, structure, pays, date_prevue, duree_heures, statut, role_demande, motif_decision, created_at')
+      .eq('demande_par', S.nif).order('created_at', { ascending: false }).then(function (r) {
+        var l = r.data || [];
+        var att = l.filter(function (f) { return f.statut === 'demandee'; }).length;
+        $('extCount').textContent = att; $('extCount').hidden = !att;
+        $('xListe').innerHTML = l.length ? l.map(function (f) {
+          var st = ST[f.statut] || [f.statut, '#4B5563', '#F3F4F6'];
+          var ou = f.type === 'INTERNATIONAL' ? 'International · ' + esc(f.pays || '') : 'Hors cadre JCI · ' + esc(f.structure || '') + (f.pays ? ' (' + esc(f.pays) + ')' : '');
+          return '<div style="border:1px solid rgba(11,31,58,.1);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem">' +
+            '<div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:flex-start">' +
+              '<div><strong style="color:var(--navy)">' + (f.code ? esc(f.code) + ' · ' : '') + esc(f.titre) + '</strong>' +
+              '<div style="font-size:.78rem;color:var(--text-soft);margin-top:.15rem">' + ou + ' · ' + dfr(f.date_prevue) + (f.duree_heures ? ' · ' + String(f.duree_heures).replace('.', ',') + ' h' : '') + ' · ' + (f.role_demande === 'assistant' ? 'assistant' : 'principal') + '</div></div>' +
+              '<span style="font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;color:' + st[1] + ';background:' + st[2] + '">' + st[0] + '</span></div>' +
+            (f.motif_decision ? '<div style="font-size:.8rem;margin-top:.45rem"><strong>' + (f.statut === 'refusee' ? 'Motif du refus' : 'Note de l\'INF') + ' :</strong> ' + esc(f.motif_decision) + '</div>' : '') +
+            (f.statut === 'validee_inf' ? '<div style="font-size:.78rem;margin-top:.4rem;color:#166534">Après la formation, envoyez le rapport depuis l\'onglet « Envoyer un rapport ».</div>' : '') +
+            (f.statut === 'demandee' ? '<button type="button" class="btn-outline" data-xannuler="' + f.id + '" style="margin-top:.5rem;padding:.3rem .8rem;font-size:.78rem">Annuler la demande</button>' : '') +
+            '</div>';
+        }).join('') : '<p style="margin:0;font-size:.85rem;color:var(--text-soft)">Aucune demande pour le moment.</p>';
+      });
+  }
+
+  $('xForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('xMsg'), v = function (id) { return $(id).value.trim(); };
+    msg.style.color = '#B91C1C';
+    var c = $('xCadre').value, cadre = c === 'etranger' ? 'etranger' : 'hors_jci';
+    if (v('xTitre').length < 3) { msg.textContent = 'Indiquez le thème de la formation.'; $('xTitre').focus(); return; }
+    if (cadre === 'hors_jci' && v('xStruct').length < 2) { msg.textContent = 'Indiquez la structure d\'accueil.'; $('xStruct').focus(); return; }
+    if (c !== 'hors_jci' && v('xPays').length < 2) { msg.textContent = 'Indiquez le pays.'; $('xPays').focus(); return; }
+    if (!v('xDate')) { msg.textContent = 'Indiquez la date.'; $('xDate').focus(); return; }
+    if (!(+v('xDuree') >= 0.5)) { msg.textContent = 'Indiquez la durée en heures.'; $('xDuree').focus(); return; }
+    if (v('xLien') && !/^https?:\/\/\S+$/i.test(v('xLien'))) { msg.textContent = 'Le lien doit commencer par https://'; return; }
+    var b = $('xEnvoyer'); b.disabled = true; msg.style.color = 'var(--text-soft)'; msg.textContent = 'Envoi…';
+    JCIAuth.client().rpc('demander_formation_externe', {
+      p_cadre: cadre, p_titre: v('xTitre'), p_date: v('xDate'), p_heure: v('xHeure') || null, p_duree: +v('xDuree'), p_role: $('xRole').value,
+      p_structure: cadre === 'hors_jci' ? v('xStruct') : null, p_pays: c === 'hors_jci' ? null : v('xPays'),
+      p_lieu: v('xLieu') || null, p_lien: v('xLien') || null, p_en_ligne: $('xLigne').checked
+    }).then(function (r) {
+      b.disabled = false;
+      if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = r.error.message; return; }
+      msg.style.color = '#166534'; msg.textContent = '✓ Demande envoyée à la Direction de l\'INF. Vous verrez sa décision ci-dessous.';
+      $('xForm').reset(); cadreUI(); lienUI(); charger();
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-xannuler]'); if (!t) return;
+    if (!confirm('Annuler cette demande ?')) return;
+    JCIAuth.client().rpc('annuler_demande_formation', { p_id: +t.getAttribute('data-xannuler') }).then(function (r) {
+      if (r.error) alert(r.error.message); charger();
+    });
+  });
+
+  document.addEventListener('jci:auth', function (e) {
+    var s = e.detail; $('btn-externe').hidden = !(s && s.nif);
+    if (!s || !s.nif || pret) return; pret = true; S = s; cadreUI(); lienUI(); charger();
+  });
 })();
 </script>
 <script src="js/ui.js"></script>
