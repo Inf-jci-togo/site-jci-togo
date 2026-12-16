@@ -103,7 +103,8 @@
     color: rgba(255,255,255,0.6);
   }
   .profil-identity__meta-item svg { width: 13px; height: 13px; color: var(--gold); opacity: 0.75; flex-shrink: 0; }
-  .profil-identity__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding-bottom: 0.5rem; flex-shrink: 0; }
+  /* Les boutons passent toujours sur une ligne à part, sous le nom : sinon ils écrasent la colonne d'identité */
+  .profil-identity__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding-bottom: 0.5rem; flex: 1 1 100%; }
 
   /* Onglets */
   .profil-tabs {
