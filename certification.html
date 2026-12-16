@@ -1095,39 +1095,14 @@
         Les conditions d'accès à chaque grade restent consultables ci-dessus.
       </div>
 
-        <!-- ══ FILE DE VALIDATION (Comité — visible niveau 4+) ══ -->
-        <div class="committee-section" id="commission" hidden aria-labelledby="committee-title">
-          <div class="committee-section__header">
-            <h2 class="committee-section__title" id="committee-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="2" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-              File de validation
-              <span class="committee-badge">Commission</span>
-            </h2>
-            <span class="committee-sub" id="commSub">—</span>
+        <!-- ══ ACCÈS À L'ESPACE COMMISSION (membres de la commission et DINF) ══ -->
+        <div class="committee-section" id="commission" hidden style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+          <div>
+            <h2 class="committee-section__title" style="margin:0">Vous êtes membre de la commission <span class="committee-badge">Commission</span></h2>
+            <p style="margin:.35rem 0 0;font-size:.88rem" id="commSub">Les dossiers de changement de grade et les modules à examiner sont dans votre espace de travail.</p>
           </div>
-          <p style="margin:.4rem 0 .8rem;font-size:.85rem"><a href="modules.html#commission" style="color:var(--gold-dark,#9A6F1C);font-weight:600">Modules de formation proposés par les formateurs →</a></p>
-
-          <table class="committee-table" aria-label="Dossiers de certification en attente de validation">
-            <thead>
-              <tr>
-                <th scope="col">Formateur</th>
-                <th scope="col">Demande</th>
-                <th scope="col">Dossier</th>
-                <th scope="col">Soumis il y a</th>
-                <th scope="col">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="commBody">
-<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Chargement…</td></tr>
-</tbody>
-          </table>
-        </div><!-- /.committee-section -->
+          <a href="commission.html" class="btn-primary" style="padding:.7rem 1.3rem;font-size:.88rem;white-space:nowrap">Ouvrir l'Espace commission →</a>
+        </div>
 
 
         <!-- ══ FORMULAIRE DE POSTULATION ════════════════════════ -->
@@ -1787,67 +1762,16 @@
   }
 
   function commission(s) {
-    var c = JCIAuth.client(), sec = document.querySelector('.committee-section');
-    if (!sec) return;
+    var sec = el('commission'); if (!sec) return;
     sec.hidden = !(s.commission || s.role >= 5);
     if (sec.hidden) return;
-    if (location.hash === '#commission') setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
-    c.from('dossiers_certification').select('id, formateur_nif, grade_actuel, grade_vise, statut, message, pieces, soumis_le')
-      .in('statut', ['soumis', 'en_examen']).order('soumis_le').then(function (r) {
-        var ds = r.data || [];
-        el('commSub').textContent = ds.length + ' dossier' + (ds.length > 1 ? 's' : '') + ' en attente';
-        if (!ds.length) { el('commBody').innerHTML = '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucun dossier en attente.</td></tr>'; return; }
-        Promise.all([
-          c.from('formateurs').select('nif, nom_complet, ol_id').in('nif', ds.map(function (d) { return d.formateur_nif; })),
-          c.from('organisations_locales').select('id, nom'),
-          c.from('votes_commission').select('dossier_id, membre_id, vote').in('dossier_id', ds.map(function (d) { return d.id; }))
-        ]).then(function (rr) {
-          var f = {}, o = {}, v = {};
-          (rr[0].data || []).forEach(function (x) { f[x.nif] = x; });
-          (rr[1].data || []).forEach(function (x) { o[x.id] = x.nom; });
-          (rr[2].data || []).forEach(function (x) { (v[x.dossier_id] = v[x.dossier_id] || []).push(x); });
-          el('commBody').innerHTML = ds.map(function (d) {
-            var fo = f[d.formateur_nif] || { nom_complet: 'NIF ' + d.formateur_nif };
-            var jours = d.soumis_le ? Math.floor((Date.now() - new Date(d.soumis_le).getTime()) / 864e5) : 0;
-            var vs = v[d.id] || [], pour = vs.filter(function (x) { return x.vote === 'pour'; }).length, contre = vs.filter(function (x) { return x.vote === 'contre'; }).length;
-            var aVote = vs.some(function (x) { return x.membre_id === s.userId; });
-            var actions = '';
-            if (s.commission && d.formateur_nif !== s.nif && !aVote)
-              actions += '<button class="comm-btn comm-btn--approve" data-vote="pour" data-id="' + d.id + '">Pour</button><button class="comm-btn comm-btn--refuse" data-vote="contre" data-id="' + d.id + '">Contre</button>';
-            if (s.role >= 5)
-              actions += '<button class="comm-btn comm-btn--approve" data-decision="1" data-id="' + d.id + '">✓ Approuver</button><button class="comm-btn comm-btn--refuse" data-decision="0" data-id="' + d.id + '">✕ Refuser</button>';
-            var initiales = fo.nom_complet.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
-            return '<tr><td data-label="Formateur"><div class="comm-name-cell"><div class="comm-avatar" aria-hidden="true">' + esc(initiales) + '</div><div>' +
-              '<div class="comm-name">' + esc(fo.nom_complet) + '</div><div class="comm-ol">' + esc(fo.ol_id && o[fo.ol_id] ? 'JCI ' + o[fo.ol_id] : '') + ' · NIF ' + esc(d.formateur_nif) + '</div></div></div></td>' +
-              '<td data-label="Demande"><span class="comm-grade-arrow">' + sigle(d.grade_actuel) + ' <span class="arrow">→</span> ' + sigle(d.grade_vise) + '</span></td>' +
-              '<td data-label="Dossier" style="font-size:.78rem">' + ((d.pieces && d.pieces.heures) != null ? fmt(d.pieces.heures) + ' h · ' : '') + ((d.pieces && d.pieces.rapports) ? d.pieces.rapports.length + ' rapports' : '') +
-                (d.pieces && d.pieces.liens ? '<br><span title="' + esc(d.pieces.liens) + '">pièces : ' + esc(d.pieces.liens).slice(0, 60) + '</span>' : '') +
-                (d.message ? '<br><em>' + esc(d.message).slice(0, 120) + '</em>' : '') + '<br>Votes : ' + pour + ' pour · ' + contre + ' contre' + (aVote ? ' (vous avez voté)' : '') + '</td>' +
-              '<td data-label="Soumis il y a"><span class="comm-days' + (jours > 10 ? ' comm-days--urgent' : '') + '">' + (jours > 10 ? '⚠ ' : '') + jours + ' jour' + (jours > 1 ? 's' : '') + '</span></td>' +
-              '<td data-label="Actions"><div class="comm-actions">' + (actions || '—') + '</div></td></tr>';
-          }).join('');
-        });
-      });
+    if (location.hash === '#commission') { location.replace('commission.html'); return; }
+    JCIAuth.client().rpc('dossiers_commission').then(function (r) {
+      var n = (r.data || []).length;
+      el('commSub').textContent = n ? n + ' dossier' + (n > 1 ? 's' : '') + ' de changement de grade à examiner. Les modules proposés sont aussi dans votre espace de travail.'
+        : 'Aucun dossier de changement de grade en attente. Les modules proposés sont dans votre espace de travail.';
+    });
   }
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-vote],[data-decision]'); if (!b) return;
-    var c = JCIAuth.client(), s = etat.session, id = +b.getAttribute('data-id');
-    if (b.hasAttribute('data-vote')) {
-      b.disabled = true;
-      c.from('votes_commission').insert({ dossier_id: id, membre_id: s.userId, vote: b.getAttribute('data-vote') }).then(function (r) {
-        if (r.error) alert('Vote impossible : ' + r.error.message); commission(s);
-      });
-    } else {
-      var ok = b.getAttribute('data-decision') === '1';
-      var com = prompt(ok ? 'Approuver ce dossier ? Le grade du formateur sera mis à jour.\nCommentaire (facultatif) :' : 'Motif du refus (visible par le formateur) :', '');
-      if (com === null) return;
-      b.disabled = true;
-      c.rpc('decider_dossier', { p_id: id, p_approuve: ok, p_commentaire: com || null }).then(function (r) {
-        if (r.error) alert('Erreur : ' + r.error.message); commission(s);
-      });
-    }
-  });
 
   function chargerDossiers(s) {
     return JCIAuth.client().from('dossiers_certification').select('id, grade_actuel, grade_vise, statut, pieces, soumis_le, decision_le, commentaire_commission, created_at')

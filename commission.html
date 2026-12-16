@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!--
+  JCI TOGO — Institut National de Formation (INF)
+  PAGE : Espace commission (dossiers de changement de grade et modules à examiner)
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace commission — JCI TOGO INF</title>
+  <meta name="description" content="Espace de travail de la commission nationale de certification de l'INF.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+  .mod-header { background: linear-gradient(160deg, var(--navy-dark, #071528) 0%, #0E2544 60%, #132C52 100%); padding: clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem); color: #fff; }
+  .mod-header .breadcrumb, .mod-header .breadcrumb a { color: rgba(255,255,255,.6); font-size: .8rem; }
+  .mod-header__eyebrow { display: inline-block; margin-top: 1rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold, #C4922A); font-weight: 600; }
+  .mod-header h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4.5vw, 3rem); color: #fff; margin: .3rem 0 .6rem; }
+  .mod-header__desc { max-width: 640px; color: rgba(255,255,255,.75); line-height: 1.6; margin: 0; }
+  .mod-body { background: var(--cream, #FAF7F2); padding: 2rem 0 4rem; min-height: 50vh; }
+  .mod-card { background: #fff; border: 1px solid rgba(11,31,58,.08); border-radius: 14px; padding: 1.25rem 1.4rem; margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(11,31,58,.04); }
+  .mod-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .mod-card__title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; color: var(--navy, #0B1F3A); margin: 0; }
+  .mod-card__sub { font-size: .83rem; color: var(--text-soft, #5b6475); margin: .25rem 0 0; line-height: 1.55; max-width: 720px; }
+  .mod-h3 { font-size: 1rem; color: var(--navy, #0B1F3A); margin: 1.5rem 0 .2rem; }
+  .mod-vide { color: var(--text-soft, #5b6475); font-size: .9rem; margin: 0; }
+  .mod-tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .mod-tab { border: 1px solid rgba(11,31,58,.15); background: #fff; color: var(--navy, #0B1F3A); padding: .55rem 1.1rem; border-radius: 999px; font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; }
+  .mod-tab.is-active { background: var(--navy, #0B1F3A); color: #fff; border-color: var(--navy, #0B1F3A); }
+  .mod-count { display: inline-block; min-width: 1.3em; padding: 0 .35em; margin-left: .3rem; border-radius: 999px; background: var(--gold, #C4922A); color: #fff; font-size: .72rem; }
+  .mod-btn { border: 0; background: var(--navy, #0B1F3A); color: #fff; padding: .6rem 1.1rem; border-radius: 8px; font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; }
+  .mod-btn:hover { background: #132C52; }
+  .mod-btn:disabled { opacity: .55; cursor: default; }
+  .mod-btn--gold { background: var(--gold, #C4922A); }
+  .mod-btn--ghost { background: #fff; color: var(--navy, #0B1F3A); border: 1px solid rgba(11,31,58,.18); }
+  .mod-btn--ghost:hover { background: var(--cream, #FAF7F2); }
+  .mod-btn--danger { background: #fff; color: #B91C1C; border: 1px solid rgba(185,28,28,.3); }
+  .mod-btn--sm { padding: .35rem .7rem; font-size: .78rem; }
+  .mod-select { font: inherit; font-size: .85rem; padding: .5rem .6rem; border: 1px solid #D1D5DB; border-radius: 8px; background: #fff; }
+  .mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+  .mod-grid label { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--text-soft, #5b6475); }
+  .mod-grid input, .mod-grid select, .mod-grid textarea { font: inherit; font-weight: 400; font-size: .9rem; padding: .55rem .65rem; border: 1px solid #D1D5DB; border-radius: 8px; color: var(--navy, #0B1F3A); background: #fff; }
+  .mod-grid textarea { resize: vertical; }
+  .mod-full { grid-column: 1 / -1; }
+  .mod-actions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .mod-msg { font-size: .82rem; color: var(--text-soft, #5b6475); }
+  .mod-alerte { background: #FEF3C7; border-left: 3px solid var(--gold, #C4922A); padding: .75rem .9rem; border-radius: 6px; font-size: .85rem; margin-bottom: 1rem; line-height: 1.5; }
+  .mod-piece { display: grid; grid-template-columns: 220px 1fr auto; gap: .8rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid rgba(11,31,58,.07); }
+  .mod-piece__nom { font-weight: 600; font-size: .88rem; color: var(--navy, #0B1F3A); }
+  .mod-piece__nom small { display: block; font-weight: 400; font-size: .74rem; color: var(--text-soft, #5b6475); }
+  .mod-fichiers { display: flex; flex-direction: column; gap: .3rem; font-size: .83rem; min-width: 0; }
+  .mod-fichier { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .mod-fichier a { color: var(--navy, #0B1F3A); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mod-fichier button { border: 0; background: none; color: #B91C1C; cursor: pointer; font-size: .8rem; padding: 0 .2rem; }
+  .mod-manque { color: #B45309; font-size: .8rem; }
+  .mod-upload { position: relative; overflow: hidden; display: inline-block; }
+  .mod-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .mod-envoi { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(11,31,58,.1); }
+  .mod-check { flex: 1 1 260px; font-size: .8rem; color: var(--text-soft, #5b6475); line-height: 1.6; }
+  .mod-item { border: 1px solid rgba(11,31,58,.08); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: .8rem; }
+  .mod-item__top { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; align-items: flex-start; }
+  .mod-item__titre { font-weight: 700; color: var(--navy, #0B1F3A); font-size: .98rem; }
+  .mod-item__meta { font-size: .78rem; color: var(--text-soft, #5b6475); margin-top: .2rem; }
+  .mod-item__txt { font-size: .84rem; line-height: 1.55; margin: .6rem 0 0; white-space: pre-line; }
+  .mod-item__btns { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; align-items: center; }
+  .mod-pill { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+  .mod-pill--gris { background: #F3F4F6; color: #4B5563; }
+  .mod-pill--bleu { background: #DBEAFE; color: #1E40AF; }
+  .mod-pill--jaune { background: #FEF3C7; color: #92400E; }
+  .mod-pill--vert { background: #DCFCE7; color: #166534; }
+  .mod-pill--rouge { background: #FEE2E2; color: #991B1B; }
+  .mod-votes { font-size: .8rem; margin-top: .6rem; padding: .6rem .8rem; background: var(--cream, #FAF7F2); border-radius: 8px; line-height: 1.6; }
+  .mod-docs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+  .mod-doc { font-size: .76rem; padding: .3rem .6rem; border-radius: 6px; border: 1px solid rgba(196,146,42,.4); background: #fff; color: var(--navy, #0B1F3A); cursor: pointer; }
+  .mod-doc:hover { background: var(--cream, #FAF7F2); }
+  .mod-comment { width: 100%; box-sizing: border-box; font: inherit; font-size: .84rem; padding: .5rem .6rem; border: 1px solid #D1D5DB; border-radius: 8px; margin-top: .6rem; }
+  @media (max-width: 700px) {
+    .mod-grid { grid-template-columns: 1fr; }
+    .mod-piece { grid-template-columns: 1fr; gap: .4rem; }
+  }
+  .com-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 1.25rem; }
+  .com-stat { background: #fff; border: 1px solid rgba(11,31,58,.08); border-radius: 12px; padding: .9rem 1rem; }
+  .com-stat strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.8rem; color: var(--navy, #0B1F3A); line-height: 1.1; }
+  .com-stat span { font-size: .78rem; color: var(--text-soft, #5b6475); }
+  .com-stat a { color: var(--gold-dark, #9A6F1C); font-weight: 600; font-size: .8rem; }
+  .com-dossier { border: 1px solid rgba(11,31,58,.1); border-radius: 12px; padding: 1.1rem 1.2rem; margin-bottom: 1rem; background: #fff; }
+  .com-dossier__top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+  .com-nom { font-weight: 700; color: var(--navy, #0B1F3A); font-size: 1.05rem; }
+  .com-meta { font-size: .8rem; color: var(--text-soft, #5b6475); margin-top: .15rem; }
+  .com-grade { display: inline-block; margin-top: .45rem; font-weight: 700; color: var(--navy, #0B1F3A); background: var(--cream, #FAF7F2); border: 1px solid rgba(196,146,42,.4); border-radius: 999px; padding: .2rem .75rem; font-size: .85rem; }
+  .com-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  .com-bloc h3 { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-dark, #9A6F1C); margin: 0 0 .5rem; }
+  .com-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+  .com-table th, .com-table td { text-align: left; padding: .35rem .4rem; border-bottom: 1px solid rgba(11,31,58,.07); vertical-align: top; }
+  .com-table th { font-weight: 600; color: var(--text-soft, #5b6475); font-size: .72rem; }
+  .com-vote { font-size: .82rem; padding: .45rem 0; border-bottom: 1px dashed rgba(11,31,58,.1); line-height: 1.45; }
+  .com-avis { background: var(--cream, #FAF7F2); border-radius: 10px; padding: .9rem 1rem; margin-top: .8rem; }
+  .com-choix { display: flex; gap: .5rem; flex-wrap: wrap; margin: .3rem 0 .6rem; }
+  .com-choix label { display: flex; align-items: center; gap: .35rem; font-size: .84rem; border: 1px solid rgba(11,31,58,.15); background: #fff; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+  .com-choix input { width: auto; margin: 0; }
+  .com-decision { border-top: 1px solid rgba(11,31,58,.1); margin-top: .9rem; padding-top: .8rem; }
+  @media (max-width: 800px) { .com-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+      <div class="navbar__logo-badge" aria-hidden="true">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="19" cy="19" r="19" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="11" font-weight="700" letter-spacing="0.5" fill="#FFFFFF">JCI</text></svg>
+      </div>
+      <div class="navbar__logo-text">
+        <span class="navbar__logo-name">JCI TOGO</span>
+        <span class="navbar__logo-sub">Institut National de Formation</span>
+      </div>
+    </a>
+    <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
+      <ul class="navbar__links" role="list">
+        <li><a href="index.html"         class="navbar__link" data-page="index">Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__link" data-page="formations">Formations</a></li>
+        <li><a href="ol.html"            class="navbar__link" data-page="ol">Organisation Locale</a></li>
+        <li data-auth-min-role="2" hidden><a href="certification.html" class="navbar__link" data-page="certification">Certification</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html"    class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__link" data-page="partenaires">Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__actions">
+      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
+        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter
+      </a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
+      <ul class="navbar__drawer-links" role="list">
+        <li><a href="index.html"         class="navbar__drawer-link" data-page="index"><span class="navbar__drawer-icon">⌂</span>Accueil</a></li>
+        <li><a href="formations.html"    class="navbar__drawer-link" data-page="formations"><span class="navbar__drawer-icon">◈</span>Formations</a></li>
+        <li><a href="ol.html"            class="navbar__drawer-link" data-page="ol"><span class="navbar__drawer-icon">◉</span>Organisation Locale</a></li>
+        <li data-auth-min-role="2" hidden><a href="certification.html" class="navbar__drawer-link" data-page="certification"><span class="navbar__drawer-icon">✦</span>Certification</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html"    class="navbar__drawer-link" data-page="ressources"><span class="navbar__drawer-icon">⊞</span>Ressources</a></li>
+        <li><a href="apropos.html"       class="navbar__drawer-link" data-page="apropos"><span class="navbar__drawer-icon">ℹ</span>À propos</a></li>
+        <li><a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires"><span class="navbar__drawer-icon">❋</span>Partenaires</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__drawer-footer">
+      <a href="profil.html" class="navbar__drawer-cta">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        Se connecter à la plateforme
+      </a>
+      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
+    </div>
+  </div>
+</header>
+<div class="navbar-spacer" aria-hidden="true"></div>
+
+<!-- ═══ EN-TÊTE ══════════════════════════════════════════════ -->
+<section class="mod-header" aria-labelledby="com-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'ariane">
+      <a href="index.html">Accueil</a><span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="certification.html">Certification</a><span class="breadcrumb__sep" aria-hidden="true">/</span>
+      <span aria-current="page">Espace commission</span>
+    </nav>
+    <span class="mod-header__eyebrow">Commission nationale de certification</span>
+    <h1 id="com-title">Espace commission</h1>
+    <p class="mod-header__desc">Étudiez les dossiers de changement de grade et les modules proposés, puis donnez votre avis. La Direction de l'INF décide des grades en tenant compte des avis de la commission.</p>
+  </div>
+</section>
+
+<main class="mod-body" id="main">
+  <div class="container">
+
+    <div class="mod-card" id="comAcces"><p class="mod-vide">Chargement…</p></div>
+
+    <div id="comEspace" hidden>
+      <div class="com-stats">
+        <div class="com-stat"><strong id="stDossiers">—</strong><span>dossier(s) de grade à examiner</span></div>
+        <div class="com-stat"><strong id="stAVoter">—</strong><span>en attente de votre avis</span></div>
+        <div class="com-stat"><strong id="stModules">—</strong><span>module(s) à étudier · <a href="modules.html#commission">ouvrir les modules →</a></span></div>
+      </div>
+
+      <div class="mod-tabs" role="tablist">
+        <button class="mod-tab is-active" role="tab" type="button" data-ctab="encours">Dossiers à examiner <span class="mod-count" id="cntEnCours" hidden></span></button>
+        <button class="mod-tab" role="tab" type="button" data-ctab="decides">Dossiers décidés</button>
+        <a class="mod-tab" href="modules.html#commission" style="text-decoration:none">Modules de formation <span class="mod-count" id="cntModules" hidden></span></a>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-card__head">
+          <div>
+            <h2 class="mod-card__title" id="comTitre">Dossiers de changement de grade</h2>
+            <p class="mod-card__sub" id="comSub">Chaque membre étudie les heures et les pièces, puis donne un avis : favorable, réservé ou défavorable. Une réserve ou un avis défavorable doit être expliqué. Vous pouvez modifier votre avis tant que le dossier n'est pas décidé. Vous ne votez pas sur votre propre dossier.</p>
+          </div>
+        </div>
+        <div id="comListe"><p class="mod-vide">Chargement…</p></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__main"><div class="container"><div class="footer__grid">
+    <div class="footer__col footer__col--brand">
+      <a href="index.html" class="footer__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+        <div class="footer__logo-badge" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#C4922A"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11.5" font-weight="700" fill="#FFF">JCI</text></svg></div>
+        <div class="footer__logo-text"><span class="footer__logo-name">JCI TOGO</span><span class="footer__logo-sub">Institut National de Formation</span></div>
+      </a>
+      <p class="footer__tagline">Former des leaders engagés,<br>bâtir un Togo meilleur.<br><em>Mandat 2027 · « Guider par nos valeurs »</em></p>
+      <div class="footer__social" aria-label="Réseaux sociaux">
+        <a href="https://facebook.com/jcitogo" class="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://instagram.com/jcitogo" class="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://linkedin.com/company/jcitogo" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">Accueil</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisation Locale</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
+  </div></div></div>
+  <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
+    <p class="footer__copyright">&copy; <span id="footerYear"></span> JCI TOGO — Institut National de Formation. Tous droits réservés.</p>
+    <nav class="footer__legal" aria-label="Liens légaux"><a href="#" class="footer__legal-link">Mentions légales</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Confidentialité</a><span class="footer__legal-sep" aria-hidden="true">·</span><a href="#" class="footer__legal-link">Accessibilité</a></nav>
+  </div></div></div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* Navbar */
+  var nb=document.getElementById('navbar'),tg=document.getElementById('navToggle'),dr=document.getElementById('navDrawer');
+  function sc(){ nb.classList.toggle('navbar--scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',sc,{passive:true}); sc();
+  function open(){ tg.setAttribute('aria-expanded','true'); tg.classList.add('is-open'); dr.classList.add('is-open'); dr.setAttribute('aria-hidden','false'); document.body.classList.add('nav-open'); var f=dr.querySelector('.navbar__drawer-link'); if(f)f.focus(); }
+  function close(){ tg.setAttribute('aria-expanded','false'); tg.classList.remove('is-open'); dr.classList.remove('is-open'); dr.setAttribute('aria-hidden','true'); document.body.classList.remove('nav-open'); }
+  tg.addEventListener('click',function(){ tg.getAttribute('aria-expanded')==='true'?close():open(); });
+  dr.querySelectorAll('.navbar__drawer-link,.navbar__drawer-cta').forEach(function(l){ l.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dr.classList.contains('is-open')){ close(); tg.focus(); } });
+  var cf=(window.location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('[data-page]').forEach(function(el){ if(el.dataset.page===cf){ el.classList.add('is-active'); el.setAttribute('aria-current','page'); } });
+  /* Footer year */
+  var y=document.getElementById('footerYear'); if(y) y.textContent=new Date().getFullYear();
+
+  /* Fade-up */
+  var fels=document.querySelectorAll('.fade-up');
+  if('IntersectionObserver' in window){
+    var fo=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); fo.unobserve(e.target); } }); },{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+    fels.forEach(function(el){ fo.observe(el); });
+  } else { fels.forEach(function(el){ el.classList.add('is-visible'); }); }
+}());
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/commission.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

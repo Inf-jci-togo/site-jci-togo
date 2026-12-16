@@ -142,6 +142,7 @@
       'profil.html'       : ROLES.VISITEUR,
       'ressources.html'   : ROLES.MEMBRE,
       'certification.html': ROLES.FORMATEUR,
+      'commission.html'   : ROLES.FORMATEUR,
       'admin.html'        : ROLES.COORDINATEUR
     }
   });
