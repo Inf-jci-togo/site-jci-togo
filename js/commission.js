@@ -53,6 +53,47 @@
     });
   }
 
+  /* Conditions du grade visé et niveau de remplissage (même calcul que la page Certification) */
+  function barre(v, min) {
+    var pc = min ? Math.min(100, Math.round((v / min) * 100)) : 100, ok = v >= min;
+    return '<div class="com-barre"><span style="width:' + pc + '%;background:' + (ok ? '#16A34A' : '#C4922A') + '"></span></div>';
+  }
+  function ligneCond(ok, libelle, detail, barreHtml) {
+    var ic = ok === true ? '<span class="com-ic com-ic--ok" title="Remplie">✓</span>' : ok === false ? '<span class="com-ic com-ic--non" title="Non remplie">✕</span>' : '<span class="com-ic com-ic--av" title="À vérifier">?</span>';
+    return '<div class="com-cond">' + ic + '<div class="com-cond__txt"><div>' + libelle + '</div>' + (detail ? '<div class="com-cond__det">' + detail + '</div>' : '') + (barreHtml || '') + '</div></div>';
+  }
+  function conditions(d) {
+    var R = window.JCI_REGLES; if (!R) return '';
+    var cible = R.grade(d.grade_vise); if (!cible) return '';
+    var C = R.compter(d.grade_actuel, d.grade_depuis, d.historique || []);
+    var next = C.next && C.next.cle === cible.cle ? C.next : cible;
+    var lignes = [], ok = 0, verifiables = 0;
+    function compte(v) { if (v === true || v === false) { verifiables++; if (v) ok++; } }
+    if (next.categories && next.categories.length) next.categories.forEach(function (c) {
+      if (C.heures[c.cle] == null) { lignes.push(ligneCond(null, esc(c.libelle) + ' : ' + c.min + ' ' + esc(c.unite || 'h'), 'À vérifier dans les pièces du dossier')); return; }
+      var v = C.heures[c.cle], r = v >= c.min; compte(r);
+      lignes.push(ligneCond(r, esc(c.libelle), '<strong>' + h(v) + '</strong> sur ' + c.min + ' h exigées' + (c.plafondParFormation ? ' (plafond ' + c.plafondParFormation + ' h par formation)' : ''), barre(v, c.min)));
+      if (c.cadresMin) { var n = C.cadres[c.cle] || 0, r2 = n >= c.cadresMin; compte(r2); lignes.push(ligneCond(r2, 'Structures d\'accueil différentes (hors cadre JCI)', '<strong>' + n + '</strong> sur ' + c.cadresMin + ' exigées')); }
+      if (c.paysMin) { var np = C.pays[c.cle] || 0, r3 = np >= c.paysMin; compte(r3); lignes.push(ligneCond(r3, 'Pays différents (à l\'étranger, cadre JCI)', '<strong>' + np + '</strong> sur ' + c.paysMin + ' exigés')); }
+    });
+    if (next.heures && !(next.categories || []).some(function (c) { return c.cle === 'total'; })) { var rt = C.total >= next.heures; compte(rt); lignes.unshift(ligneCond(rt, '<strong>Total des heures validées</strong>', '<strong>' + h(C.total) + '</strong> sur ' + next.heures + ' h exigées · ' + (C.vises || []).length + ' rapport(s) visé(s) depuis le grade actuel', barre(C.total, next.heures))); }
+    if (next.delaiMois) {
+      var mois = d.grade_depuis ? Math.floor((Date.now() - new Date(d.grade_depuis + 'T00:00:00').getTime()) / (30.44 * 864e5)) : null;
+      var rd = mois == null ? null : mois >= next.delaiMois; compte(rd);
+      lignes.push(ligneCond(rd, next.delaiMois + ' mois minimum dans le grade actuel', mois == null ? 'Date d\'obtention du grade actuel non renseignée' : '<strong>' + mois + ' mois</strong> depuis le ' + dfr(d.grade_depuis)));
+    }
+    var rc = !!d.cotisation_a_jour; compte(rc);
+    lignes.push(ligneCond(rc, 'Cotisation de l\'année à jour', rc ? 'À jour' : 'Non à jour'));
+    if (next.formation) lignes.push(ligneCond(null, 'Formation requise : ' + esc(next.formation), 'À vérifier dans les pièces du dossier'));
+    (next.exigences || []).forEach(function (x) { if (!/mois minimum/i.test(x)) lignes.push(ligneCond(null, esc(x), 'À vérifier dans les pièces du dossier')); });
+    var res = verifiables ? ok + ' sur ' + verifiables + ' conditions vérifiables remplies' : '';
+    return '<div class="com-conds"><div class="com-conds__head"><h3>Conditions d\'accès au grade ' + esc(next.nom + ' (' + next.sigle + ')') + '</h3>' +
+      (res ? '<span class="mod-pill mod-pill--' + (ok === verifiables ? 'vert' : 'jaune') + '">' + res + '</span>' : '') + '</div>' +
+      (d.grade_fiche && d.grade_fiche !== d.grade_actuel ? '<p class="com-cond__det" style="margin:0 0 .5rem">Attention : le grade enregistré sur la fiche (' + esc(SIG[d.grade_fiche] || d.grade_fiche) + ') diffère du grade indiqué dans le dossier.</p>' : '') +
+      '<div class="com-conds__grid">' + lignes.join('') + '</div>' +
+      '<p class="com-cond__det" style="margin:.6rem 0 0">Calcul automatique à partir de tous les rapports visés depuis le grade actuel, avec les plafonds du Programme. Les points marqués « ? » se vérifient dans les pièces.</p></div>';
+  }
+
   function carte(d) {
     var enCours = d.statut === 'soumis' || d.statut === 'en_examen';
     var jours = d.soumis_le ? Math.floor((Date.now() - new Date(d.soumis_le).getTime()) / 864e5) : null;
@@ -66,8 +107,9 @@
         '<div class="com-meta">' + (d.ol ? 'JCI ' + esc(d.ol) + ' · ' : '') + 'NIF ' + esc(d.nif) + (d.soumis_le ? ' · déposé le ' + dfr(d.soumis_le) + (enCours && jours != null ? ' (il y a ' + jours + ' jour' + (jours > 1 ? 's' : '') + ')' : '') : '') + '</div>' +
         '<div class="com-grade">' + esc(SIG[d.grade_actuel] || d.grade_actuel) + ' → ' + esc(GR[d.grade_vise] || d.grade_vise) + '</div>' +
       '</div>' + pill(STATUT[d.statut] || [d.statut, 'gris']) + '</div>' +
+      conditions(d) +
       '<div class="com-grid"><div class="com-bloc">' +
-        '<h3>Heures présentées · ' + h(d.heures) + '</h3>' +
+        '<h3>Rapports joints au dossier · ' + h(d.heures) + '</h3>' +
         (rap.length ? '<table class="com-table"><thead><tr><th>Date</th><th>Formation</th><th>Rôle</th><th>Cadre</th><th>Heures</th></tr></thead><tbody>' +
           rap.map(function (x) { return '<tr><td style="white-space:nowrap">' + dfr(x.date) + '</td><td>' + (x.code ? '<strong>' + esc(x.code) + '</strong> · ' : '') + esc(x.theme || '') + '</td><td>' + esc(x.role || '') + '</td><td>' + esc(CADRE[x.cadre] || x.cadre || '') + '</td><td>' + h(x.heures) + '</td></tr>'; }).join('') +
           '</tbody></table>' : '<p class="mod-vide" style="font-size:.82rem">Aucun rapport joint.</p>') +
