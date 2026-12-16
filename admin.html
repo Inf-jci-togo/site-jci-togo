@@ -1155,6 +1155,29 @@
           <tbody id="resBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
         </table></div>
       </div>
+
+      <!-- Page À propos : textes, chiffres et grandes dates (niveau 4+) -->
+      <div class="adm-card" id="apCard" style="margin-top:1.25rem">
+        <div class="adm-card__head">
+          <span class="adm-card__title">Page À propos</span>
+          <a class="adm-btn adm-btn--ghost" href="apropos.html" target="_blank" rel="noopener">Voir la page ↗</a>
+        </div>
+        <div class="adm-card__body--pad">
+          <p style="margin:0 0 1rem;font-size:.82rem;color:var(--text-soft);line-height:1.55">
+            Modifiez les textes, les chiffres et les grandes dates de la page À propos, puis cliquez sur « Enregistrer ».
+            Dans les textes, une ligne vide crée un nouveau paragraphe et <strong>**mot**</strong> met un mot en gras.
+            Videz un champ pour revenir au texte d'origine.
+          </p>
+          <div id="apChamps"><p style="color:var(--text-soft)">Chargement…</p></div>
+          <details class="ap-groupe" style="border:1px solid var(--border, rgba(11,31,58,.12));border-radius:10px;padding:.7rem 1rem;margin-bottom:.75rem">
+            <summary style="cursor:pointer;font-weight:700;color:var(--navy)">Grandes dates</summary>
+            <p style="font-size:.78rem;color:var(--text-soft);margin:.6rem 0">Les dates sont classées automatiquement par année. L'icône est facultative (un émoji).</p>
+            <div id="apDates"></div>
+            <button type="button" class="adm-btn adm-btn--ghost" id="apDateAjout" style="margin-top:.5rem">+ Ajouter une date</button>
+          </details>
+          <div class="pub-actions" style="margin-top:1rem"><button class="adm-btn adm-btn--primary" type="button" id="apEnregistrer">Enregistrer la page À propos</button><span id="apMsg" role="status" style="font-size:.85rem"></span></div>
+        </div>
+      </div>
     </section>
 
     <!-- ════ SECTION : ESPACE OL (niveau 3+) ═══════════════ -->
@@ -1570,6 +1593,7 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/admin-verrou.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/contenu.js"></script>
 <script src="js/organes.js"></script>
 <script src="js/ui.js"></script>
 <script>
@@ -3047,6 +3071,85 @@
     charge = true; S = e.detail; toutCharger();
   });
   window.__rechargerAdmins = function () { if (S) toutCharger(); };
+})();
+</script>
+<script>
+/* ── Page À propos : éditeur des textes, chiffres et grandes dates (niveau 4+) ── */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var C = window.JCI_CONTENU, STOCK = {}, fait = false;
+  if (!C || !$('apCard')) return;
+  var champStyle = 'width:100%;font:inherit;font-size:.85rem;padding:.45rem .6rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;margin-top:.25rem';
+  function valeur(k) { return STOCK[k] !== undefined ? STOCK[k] : C.DEFAUTS[k]; }
+  function champs() {
+    $('apChamps').innerHTML = C.GROUPES.map(function (g, gi) {
+      var court = g.champs.every(function (c) { return c.type === 'court'; });
+      return '<details style="border:1px solid rgba(11,31,58,.12);border-radius:10px;padding:.7rem 1rem;margin-bottom:.75rem"' + (gi === 0 ? ' open' : '') + '>' +
+        '<summary style="cursor:pointer;font-weight:700;color:var(--navy)">' + esc(g.titre) + '</summary>' +
+        '<div style="display:grid;grid-template-columns:' + (court ? 'repeat(auto-fill,minmax(200px,1fr))' : '1fr') + ';gap:.75rem;margin-top:.75rem">' +
+        g.champs.map(function (c) {
+          var v = esc(valeur(c.cle));
+          var ctl = c.type === 'court' ? '<input data-ap="' + c.cle + '" value="' + v + '" maxlength="40" style="' + champStyle + '">'
+            : '<textarea data-ap="' + c.cle + '" rows="' + (c.type === 'long' ? 2 : 5) + '" style="' + champStyle + '">' + v + '</textarea>';
+          return '<label style="font-size:.8rem;font-weight:600;color:var(--text-soft)">' + esc(c.libelle) + ctl + '</label>';
+        }).join('') + '</div></details>';
+    }).join('');
+  }
+  function ligneDate(d) {
+    d = d || { icone: '', annee: '', titre: '', texte: '' };
+    return '<div data-ap-date style="display:grid;grid-template-columns:60px 90px 1fr auto;gap:.5rem;align-items:start;padding:.6rem 0;border-bottom:1px solid rgba(11,31,58,.08)">' +
+      '<input data-k="icone" value="' + esc(d.icone) + '" placeholder="Icône" maxlength="8" style="' + champStyle + '">' +
+      '<input data-k="annee" value="' + esc(d.annee) + '" placeholder="Année" maxlength="12" style="' + champStyle + '">' +
+      '<div><input data-k="titre" value="' + esc(d.titre) + '" placeholder="Titre" maxlength="150" style="' + champStyle + '">' +
+      '<textarea data-k="texte" rows="2" placeholder="Description" maxlength="600" style="' + champStyle + '">' + esc(d.texte) + '</textarea></div>' +
+      '<button type="button" class="adm-btn adm-btn--ghost" data-ap-suppr title="Retirer cette date" style="margin-top:.25rem">✕</button></div>';
+  }
+  function dates() {
+    var l; try { l = JSON.parse(valeur('apropos.dates')); } catch (e) { l = C.DATES; }
+    $('apDates').innerHTML = (l || []).map(ligneDate).join('');
+  }
+  function lireDates() {
+    var l = [];
+    document.querySelectorAll('[data-ap-date]').forEach(function (r) {
+      var d = {}; r.querySelectorAll('[data-k]').forEach(function (i) { d[i.getAttribute('data-k')] = i.value.trim(); });
+      if (d.annee || d.titre || d.texte) l.push(d);
+    });
+    return l;
+  }
+  function charger() {
+    JCIAuth.client().from('contenu_site').select('cle, valeur').then(function (r) {
+      STOCK = {}; (r.data || []).forEach(function (x) { STOCK[x.cle] = x.valeur; });
+      champs(); dates();
+    });
+  }
+  $('apDateAjout').addEventListener('click', function () { $('apDates').insertAdjacentHTML('beforeend', ligneDate()); });
+  $('apDates').addEventListener('click', function (e) { var b = e.target.closest('[data-ap-suppr]'); if (b) b.closest('[data-ap-date]').remove(); });
+  $('apEnregistrer').addEventListener('click', function () {
+    var envoi = {}, n = 0, msg = $('apMsg');
+    function prendre(k, v) {
+      v = v.trim(); var def = String(C.DEFAUTS[k]).trim(), st = STOCK[k];
+      if (v === '' || v === def) { if (st !== undefined) { envoi[k] = ''; n++; } }
+      else if (v !== st) { envoi[k] = v; n++; }
+    }
+    document.querySelectorAll('[data-ap]').forEach(function (i) { prendre(i.getAttribute('data-ap'), i.value); });
+    var l = lireDates();
+    for (var i = 0; i < l.length; i++) { if (!l[i].annee || !l[i].titre) { msg.style.color = '#B91C1C'; msg.textContent = 'Chaque date doit avoir une année et un titre.'; return; } }
+    prendre('apropos.dates', JSON.stringify(l) === JSON.stringify(C.DATES) ? C.DEFAUTS['apropos.dates'] : JSON.stringify(l));
+    if (!n) { msg.style.color = 'var(--text-soft)'; msg.textContent = 'Aucune modification.'; return; }
+    var b = this; b.disabled = true; msg.style.color = 'var(--text-soft)'; msg.textContent = 'Enregistrement…';
+    JCIAuth.client().rpc('maj_contenu_site', { p_valeurs: envoi }).then(function (r) {
+      b.disabled = false;
+      if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = 'Enregistrement impossible : ' + r.error.message; return; }
+      msg.style.color = '#15803D'; msg.textContent = '✓ Page À propos mise à jour (' + n + ' élément' + (n > 1 ? 's' : '') + ').';
+      charger();
+    });
+  });
+  document.addEventListener('jci:auth', function (e) {
+    var s = e.detail; $('apCard').hidden = !(s && s.role >= 4);
+    if (s && s.role >= 4 && !fait) { fait = true; charger(); }
+  });
 })();
 </script>
 <script>
