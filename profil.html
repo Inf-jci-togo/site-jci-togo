@@ -406,13 +406,13 @@
         </div>
 
         <div class="profil-identity__actions">
-          <button type="button" class="btn-outline" id="raccCotis" hidden onclick="switchTab('tab-cotis');document.getElementById('tab-cotis').scrollIntoView({behavior:'smooth'})" style="padding:0.65rem 1.1rem;font-size:0.85rem;">Cotisations</button>
-          <a href="certification.html#commission" class="btn-outline" id="raccComm" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;">File de la commission</a>
+          <button type="button" class="btn-outline" id="raccCotis" hidden onclick="switchTab('tab-cotis');document.getElementById('tab-cotis').scrollIntoView({behavior:'smooth'})" style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">Cotisations</button>
+          <a href="certification.html#commission" class="btn-outline" id="raccComm" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">File de la commission</a>
           <a href="admin.html" class="btn-primary" data-auth-min-role="3" hidden style="padding:0.65rem 1.25rem;font-size:0.85rem;background:var(--gold,#C4922A);border-color:var(--gold,#C4922A);">
             Administration
           </a>
-          <a href="modules.html" class="btn-outline" data-auth-min-role="2" style="padding:0.65rem 1.1rem;font-size:0.85rem;">Modules de formation</a>
-          <a href="certification.html" class="btn-primary" data-auth-min-role="2" style="padding:0.65rem 1.25rem;font-size:0.85rem;">
+          <a href="modules.html" class="btn-outline" id="raccModules" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">Modules de formation</a>
+          <a href="certification.html" class="btn-primary" id="raccCertif" hidden style="padding:0.65rem 1.25rem;font-size:0.85rem;">
             Demander une certification
           </a>
           <button class="btn-outline"
@@ -1390,6 +1390,9 @@ window.switchTab=function(targetId){
     var ok = !!(s && (s.droitCotisation || s.role >= 5));
     $('btn-cotis').hidden = !ok; $('raccCotis').hidden = !ok;
     $('raccComm').hidden = !(s && (s.commission || s.role >= 5));
+    /* Demander une certification / proposer un module : seulement pour un compte relié à une fiche formateur */
+    $('raccCertif').hidden = !(s && s.nif);
+    $('raccModules').hidden = !(s && (s.nif || s.commission || s.role >= 5));
     if (ok && !fait) { fait = true; charger(); }
   }
   document.addEventListener('jci:auth', function (e) { maj(e.detail); });
