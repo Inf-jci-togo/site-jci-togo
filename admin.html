@@ -2078,11 +2078,15 @@
 
   /* ── Formations hors cadre JCI et internationales ────────── */
   var EXT = [];
+  var PR = {};
   function chargerExternes() {
     c().from('formations').select('id, code, titre, type, cadre, structure, pays, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut, demande_par, role_demande, motif_decision, created_at')
       .in('type', ['HORS_JCI', 'INTERNATIONAL']).not('demande_par', 'is', null).order('created_at', { ascending: false }).then(function (r) {
         if (err(r)) return;
         EXT = r.data || [];
+        if (EXT.length) c().rpc('personnes_ressources', { p_ids: EXT.map(function (x) { return x.id; }) }).then(function (q) {
+          PR = {}; (q.data || []).forEach(function (p) { PR[p.formation_id] = p; }); afficherExternes();
+        });
         var n = EXT.filter(function (f) { return f.statut === 'demandee'; }).length;
         compter('externes', n); badge('.adm-nav__item[data-sec="externes"] .adm-nav__badge', n);
         afficherExternes();
@@ -2100,7 +2104,7 @@
       return '<tr><td style="white-space:nowrap">' + dfr(x.date_prevue) + (x.heure_prevue ? '<br><span style="font-size:.74rem">' + x.heure_prevue.slice(0, 5) + '</span>' : '') + '</td>' +
         '<td><strong>' + esc(x.titre) + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + (x.duree_heures ? String(x.duree_heures).replace('.', ',') + ' h · ' : '') +
           (x.en_ligne ? 'en ligne' : esc(x.lieu || 'lieu non précisé')) + (/^https?:\/\//.test(x.lien || '') ? ' · <a href="' + esc(x.lien) + '" target="_blank" rel="noopener">lien</a>' : '') + '</span></td>' +
-        '<td style="font-size:.8rem">' + cadre + '</td>' +
+        '<td style="font-size:.8rem">' + cadre + (PR[x.id] ? '<br><span style="font-size:.74rem;color:var(--text-soft)">Personne ressource : ' + esc(PR[x.id].nom) + '<br>' + esc(PR[x.id].contact) + '</span>' : '') + '</td>' +
         '<td>' + esc(NOMS[x.demande_par] || 'NIF ' + x.demande_par) + '<br><span style="font-size:.74rem;color:var(--text-soft)">NIF ' + esc(x.demande_par) + ' · ' + (x.role_demande === 'assistant' ? 'assistant' : 'principal') + '</span></td>' +
         '<td>' + dec + '</td></tr>';
     }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune demande dans cette catégorie.</td></tr>';

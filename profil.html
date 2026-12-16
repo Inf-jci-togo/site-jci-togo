@@ -694,6 +694,8 @@
                   <label>Heure de début<input id="xHeure" type="time"></label>
                   <label><span>Durée (heures) <span class="rq">*</span></span><input id="xDuree" type="number" min="0.5" max="12" step="0.5"></label>
                   <label class="rap-check" ><input id="xLigne" type="checkbox"> Formation en ligne</label>
+                  <label><span>Personne ressource <span class="rq">*</span></span><input id="xContactNom" maxlength="150" placeholder="Nom et fonction"></label>
+                  <label><span>Contact de la personne ressource <span class="rq">*</span></span><input id="xContact" maxlength="200" placeholder="Téléphone, WhatsApp ou e-mail"></label>
                   <label class="rap-full">Lieu<input id="xLieu" maxlength="200"></label>
                   <label class="rap-full"><span id="xLienLbl">Lien de localisation (Google Maps…)</span><input id="xLien" type="url" maxlength="500" placeholder="https://…"></label>
                   <div class="rap-full" style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
@@ -1417,6 +1419,9 @@ window.switchTab=function(targetId){
     JCIAuth.client().from('formations').select('id, code, titre, type, cadre, structure, pays, date_prevue, duree_heures, statut, role_demande, motif_decision, created_at')
       .eq('demande_par', S.nif).order('created_at', { ascending: false }).then(function (r) {
         var l = r.data || [];
+        if (l.length) JCIAuth.client().rpc('personnes_ressources', { p_ids: l.map(function (f) { return f.id; }) }).then(function (q) {
+          (q.data || []).forEach(function (c) { var el = document.querySelector('[data-xpr="' + c.formation_id + '"]'); if (el) el.textContent = 'Personne ressource : ' + c.nom + ' · ' + c.contact; });
+        });
         var att = l.filter(function (f) { return f.statut === 'demandee'; }).length;
         $('extCount').textContent = att; $('extCount').hidden = !att;
         $('xListe').innerHTML = l.length ? l.map(function (f) {
@@ -1425,7 +1430,8 @@ window.switchTab=function(targetId){
           return '<div style="border:1px solid rgba(11,31,58,.1);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem">' +
             '<div style="display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:flex-start">' +
               '<div><strong style="color:var(--navy)">' + (f.code ? esc(f.code) + ' · ' : '') + esc(f.titre) + '</strong>' +
-              '<div style="font-size:.78rem;color:var(--text-soft);margin-top:.15rem">' + ou + ' · ' + dfr(f.date_prevue) + (f.duree_heures ? ' · ' + String(f.duree_heures).replace('.', ',') + ' h' : '') + ' · ' + (f.role_demande === 'assistant' ? 'assistant' : 'principal') + '</div></div>' +
+              '<div style="font-size:.78rem;color:var(--text-soft);margin-top:.15rem">' + ou + ' · ' + dfr(f.date_prevue) + (f.duree_heures ? ' · ' + String(f.duree_heures).replace('.', ',') + ' h' : '') + ' · ' + (f.role_demande === 'assistant' ? 'assistant' : 'principal') + '</div>' +
+              '<div data-xpr="' + f.id + '" style="font-size:.78rem;color:var(--text-soft);margin-top:.1rem"></div></div>' +
               '<span style="font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;color:' + st[1] + ';background:' + st[2] + '">' + st[0] + '</span></div>' +
             (f.motif_decision ? '<div style="font-size:.8rem;margin-top:.45rem"><strong>' + (f.statut === 'refusee' ? 'Motif du refus' : 'Note de l\'INF') + ' :</strong> ' + esc(f.motif_decision) + '</div>' : '') +
             (f.statut === 'validee_inf' ? '<div style="font-size:.78rem;margin-top:.4rem;color:#166534">Après la formation, envoyez le rapport depuis l\'onglet « Envoyer un rapport ».</div>' : '') +
@@ -1445,12 +1451,15 @@ window.switchTab=function(targetId){
     if (c !== 'hors_jci' && v('xPays').length < 2) { msg.textContent = 'Indiquez le pays.'; $('xPays').focus(); return; }
     if (!v('xDate')) { msg.textContent = 'Indiquez la date.'; $('xDate').focus(); return; }
     if (!(+v('xDuree') >= 0.5)) { msg.textContent = 'Indiquez la durée en heures.'; $('xDuree').focus(); return; }
+    if (v('xContactNom').length < 2) { msg.textContent = 'Indiquez le nom de la personne ressource.'; $('xContactNom').focus(); return; }
+    if (v('xContact').length < 5) { msg.textContent = 'Indiquez le contact de la personne ressource (téléphone ou e-mail).'; $('xContact').focus(); return; }
     if (v('xLien') && !/^https?:\/\/\S+$/i.test(v('xLien'))) { msg.textContent = 'Le lien doit commencer par https://'; return; }
     var b = $('xEnvoyer'); b.disabled = true; msg.style.color = 'var(--text-soft)'; msg.textContent = 'Envoi…';
     JCIAuth.client().rpc('demander_formation_externe', {
       p_cadre: cadre, p_titre: v('xTitre'), p_date: v('xDate'), p_heure: v('xHeure') || null, p_duree: +v('xDuree'), p_role: $('xRole').value,
       p_structure: cadre === 'hors_jci' ? v('xStruct') : null, p_pays: c === 'hors_jci' ? null : v('xPays'),
-      p_lieu: v('xLieu') || null, p_lien: v('xLien') || null, p_en_ligne: $('xLigne').checked
+      p_lieu: v('xLieu') || null, p_lien: v('xLien') || null, p_en_ligne: $('xLigne').checked,
+      p_contact_nom: v('xContactNom'), p_contact: v('xContact')
     }).then(function (r) {
       b.disabled = false;
       if (r.error) { msg.style.color = '#B91C1C'; msg.textContent = r.error.message; return; }
