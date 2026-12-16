@@ -1694,9 +1694,12 @@
     var items = [], manque = [];
     if (next) {
       next.categories.forEach(function (c) {
-        var v = DEMO.heures[c.cle] || 0, ok = v >= c.min;
-        var cad = c.cadresMin ? ((DEMO.cadres[c.cle] || 0) + ' / ' + c.cadresMin + ' cadres') : '';
-        if (!ok) manque.push(fmt(c.min - v) + ' h ' + c.libelle.charAt(0).toLowerCase() + c.libelle.slice(1));
+        var v = DEMO.heures[c.cle] || 0, nbCad = (DEMO.cadres || {})[c.cle] || 0, nbPays = (DEMO.pays || {})[c.cle] || 0;
+        var okCad = !c.cadresMin || nbCad >= c.cadresMin, okPays = !c.paysMin || nbPays >= c.paysMin, ok = v >= c.min && okCad && okPays;
+        var cad = (c.cadresMin ? nbCad + ' / ' + c.cadresMin + ' cadres différents' : '') + (c.paysMin ? (c.cadresMin ? ' · ' : '') + nbPays + ' / ' + c.paysMin + ' pays (hors en ligne)' : '');
+        if (v < c.min) manque.push(fmt(c.min - v) + ' h ' + c.libelle.charAt(0).toLowerCase() + c.libelle.slice(1));
+        if (!okCad) manque.push((c.cadresMin - nbCad) + ' cadre(s) hors JCI différent(s) de plus');
+        if (!okPays) manque.push((c.paysMin - nbPays) + ' pays étranger(s) de plus');
         items.push([ok ? 'ok' : 'warn', c.libelle + ' : ' + c.min + ' h', 'Vous avez ' + fmt(v) + ' h' + (cad ? ' · ' + cad : '')]);
       });
       next.exigences.forEach(function (x, i) {
@@ -1730,22 +1733,39 @@
 
   /* Heures par catégorie du grade suivant, à partir des rapports visés */
   function construire(fiche, rapports) {
-    var next = R.suivant(fiche.grade), heures = {}, cadres = {}, pays = {};
+    var next = R.suivant(fiche.grade), heures = {}, cadres = {}, pays = {}, paysN = {};
     var depuis = fiche.grade_depuis;
     var vises = rapports.filter(function (x) { return x.visa === 'vise' && (!depuis || (x.date_formation || '') >= depuis); });
+    /* Plafonds au total dans le grade (Programme, point 1.6) : en ligne 10 h (Fα : 1 h assistant, 2 h principal),
+       international en ligne 5 h, 5 h par pays étranger. Appliqués dans l'ordre chronologique. */
+    var tot = { ligne: 0, ligneRole: {}, intlLigne: 0, pays: {} };
+    vises.slice().sort(function (a, b) { return (a.date_formation || '') < (b.date_formation || '') ? -1 : 1; }).forEach(function (x) {
+      var h = Number(x.heures_retenues) || 0, reste = h;
+      if (x.en_ligne) {
+        if (fiche.grade === 'alpha') { var capR = x.role === 'principal' ? 2 : 1, dR = tot.ligneRole[x.role] || 0; reste = Math.min(reste, Math.max(capR - dR, 0)); }
+        reste = Math.min(reste, Math.max(10 - tot.ligne, 0));
+      }
+      if (x.cadre === 'etranger') {
+        if (x.en_ligne) reste = Math.min(reste, Math.max(5 - tot.intlLigne, 0));
+        else { var kp = (x.pays || '?').trim().toLowerCase(); reste = Math.min(reste, Math.max(5 - (tot.pays[kp] || 0), 0)); tot.pays[kp] = (tot.pays[kp] || 0) + reste; }
+      }
+      if (x.en_ligne) { tot.ligne += reste; tot.ligneRole[x.role] = (tot.ligneRole[x.role] || 0) + reste; if (x.cadre === 'etranger') tot.intlLigne += reste; }
+      x.h_eff = reste;
+    });
     if (next) next.categories.forEach(function (c) {
       var cap = c.plafondParFormation || Infinity, noms = {}, total = 0;
       vises.forEach(function (x) {
-        var h = Number(x.heures_retenues) || 0, ok = false;
+        var h = x.h_eff != null ? x.h_eff : (Number(x.heures_retenues) || 0), ok = false;
         if (c.cle === 'assistant') ok = x.role === 'assistant' && x.cadre !== 'hors_jci' && x.cadre !== 'etranger';
         else if (c.cle === 'principal') ok = x.role === 'principal' && (fiche.grade !== 'alpha' || x.cadre !== 'hors_jci');
         else if (c.cle === 'autresOL') ok = x.role === 'principal' && x.cadre === 'autre_ol';
-        else if (c.cle === 'etranger') { ok = x.cadre === 'etranger'; if (ok && x.pays) pays[x.pays] = 1; }
+        else if (c.cle === 'etranger') { ok = x.cadre === 'etranger'; if (ok && x.pays && !x.en_ligne && h > 0) pays[x.pays.trim().toLowerCase()] = 1; }
         else if (c.cle === 'horsJci') { ok = x.cadre === 'hors_jci'; if (ok) noms[(x.cadre_nom || '?').toLowerCase()] = 1; }
         if (ok) total += Math.min(h, cap);
       });
       heures[c.cle] = Math.round(total * 10) / 10;
       if (c.cadresMin) cadres[c.cle] = Object.keys(noms).length;
+      if (c.paysMin) paysN[c.cle] = Object.keys(pays).length;
     });
     var mois = depuis ? (Date.now() - new Date(depuis).getTime()) / (30.44 * 864e5) : null;
     var exig = next ? next.exigences.map(function (x) {
@@ -1753,7 +1773,7 @@
       return 'encours';
     }) : [];
     return { grade: fiche.grade, depuis: depuis ? dfr(depuis) : 'date non renseignée', heures: heures, cadres: cadres,
-      exigences: exig, cotisationAJour: !!fiche.cotisation_a_jour, vises: vises, next: next };
+      exigences: exig, pays: paysN, cotisationAJour: !!fiche.cotisation_a_jour, vises: vises, next: next };
   }
 
   function checklist(D) {
@@ -1884,7 +1904,7 @@
     }
     Promise.all([
       c.from('formateurs').select('nif, nom_complet, grade, grade_depuis, cotisation_a_jour, ol_id').eq('nif', s.nif).maybeSingle(),
-      c.from('rapports').select('id, theme, code_formation, role, cadre, cadre_nom, pays, date_formation, heures_retenues, visa').eq('formateur_nif', s.nif)
+      c.from('rapports').select('id, theme, code_formation, role, cadre, cadre_nom, pays, en_ligne, date_formation, heures_retenues, visa').eq('formateur_nif', s.nif)
     ]).then(function (r) {
       var fiche = r[0].data;
       if (!fiche || !fiche.grade) { personnel(false); el('noNifNote').hidden = false; el('noNifNote').textContent = 'Votre fiche formateur n\'a pas encore de grade enregistré : contactez difjcitogo@gmail.com.'; rendre({ grade: 'alpha', depuis: '', heures: {}, cadres: {}, exigences: [], cotisationAJour: false, vises: [] }); return; }
