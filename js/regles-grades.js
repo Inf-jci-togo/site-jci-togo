@@ -24,6 +24,11 @@
 
     version : '2e amendement',
 
+    /* Décision du DINF (16/12/2026) : à partir du grade FLα, les heures validées comme
+       ASSISTANT comptent aussi (le programme écrit « en tant que formateur principal »).
+       Mettre false pour revenir au texte du programme. */
+    assistantCompteApresAlpha : true,
+
     /* Le compteur d'heures repart de zéro à chaque changement de grade */
     compteurRemisAZero : true,
 
@@ -78,7 +83,7 @@
         delaiMois  : 6,
         plafondJour: 6,
         categories : [
-          { cle: 'principal', libelle: 'Total comme formateur principal', min: 30 },
+          { cle: 'total',     libelle: 'Total des heures validées (principal et assistant)', min: 30 },
           { cle: 'autresOL',  libelle: 'dont dans d\'autres OL que la sienne', min: 10 },
           { cle: 'horsJci',   libelle: 'dont hors cadre JCI', min: 10, cadresMin: 3 }
         ],
@@ -98,7 +103,7 @@
         delaiMois  : 6,
         plafondJour: 6,
         categories : [
-          { cle: 'principal', libelle: 'Total comme formateur principal', min: 30 },
+          { cle: 'total',     libelle: 'Total des heures validées (principal et assistant)', min: 30 },
           { cle: 'autresOL',  libelle: 'dont dans d\'autres OL que la sienne', min: 10 },
           { cle: 'etranger',  libelle: 'dont à l\'étranger, cadre JCI', min: 10, paysMin: 2 },
           { cle: 'horsJci',   libelle: 'dont hors cadre JCI', min: 10, cadresMin: 3 }
@@ -120,7 +125,7 @@
         delaiMois  : 6,
         plafondJour: 6,
         categories : [
-          { cle: 'principal', libelle: 'Total comme formateur principal', min: 40 },
+          { cle: 'total',     libelle: 'Total des heures validées (principal et assistant)', min: 40 },
           { cle: 'etranger',  libelle: 'dont à l\'étranger, cadre JCI', min: 20, paysMin: 4 },
           { cle: 'horsJci',   libelle: 'dont hors cadre JCI', min: 10, cadresMin: 3 }
         ],
@@ -172,6 +177,52 @@
     return g.heures ? g.heures + ' h' : (g.resumeAcces || g.formation);
   };
   REGLES.libelle = function (g) { return g.nom + ' (' + g.sigle + ')'; };
+
+  /* ── Heures qui comptent pour le grade suivant (calcul unique, pages Profil et Certification) ──
+     rapports : { role, cadre, cadre_nom, pays, en_ligne, date_formation, heures_retenues, visa }
+     Applique : compteur remis à zéro au changement de grade, plafonds au total du point 1.6
+     (en ligne 10 h — Fα 1 h assistant / 2 h principal —, international en ligne 5 h, 5 h par pays),
+     plafonds par formation de chaque catégorie, nombre de cadres hors JCI et de pays. */
+  function cle(t) { return String(t || '?').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' '); }
+  REGLES.compter = function (gradeCle, gradeDepuis, rapports) {
+    var next = REGLES.suivant(gradeCle), heures = {}, cadres = {}, paysN = {}, total = 0;
+    var vises = (rapports || []).filter(function (x) { return x.visa === 'vise' && (!gradeDepuis || (x.date_formation || '') >= gradeDepuis); })
+      .sort(function (a, b) { return (a.date_formation || '') < (b.date_formation || '') ? -1 : 1; });
+    var tot = { ligne: 0, ligneRole: {}, intlLigne: 0, pays: {} };
+    vises.forEach(function (x) {
+      var reste = Number(x.heures_retenues) || 0;
+      if (x.en_ligne) {
+        if (gradeCle === 'alpha') { var capR = x.role === 'principal' ? 2 : 1; reste = Math.min(reste, Math.max(capR - (tot.ligneRole[x.role] || 0), 0)); }
+        reste = Math.min(reste, Math.max(10 - tot.ligne, 0));
+      }
+      if (x.cadre === 'etranger') {
+        if (x.en_ligne) reste = Math.min(reste, Math.max(5 - tot.intlLigne, 0));
+        else { var kp = cle(x.pays); reste = Math.min(reste, Math.max(5 - (tot.pays[kp] || 0), 0)); tot.pays[kp] = (tot.pays[kp] || 0) + reste; }
+      }
+      if (x.en_ligne) { tot.ligne += reste; tot.ligneRole[x.role] = (tot.ligneRole[x.role] || 0) + reste; if (x.cadre === 'etranger') tot.intlLigne += reste; }
+      x.h_eff = reste;
+    });
+    var assistantOk = gradeCle !== 'alpha' && REGLES.assistantCompteApresAlpha;
+    if (next) next.categories.forEach(function (c) {
+      var cap = c.plafondParFormation || Infinity, noms = {}, pays = {}, somme = 0;
+      vises.forEach(function (x) {
+        var h = x.h_eff, ok = false, roleOk = x.role === 'principal' || assistantOk;
+        if (c.cle === 'assistant') ok = x.role === 'assistant' && x.cadre !== 'hors_jci' && x.cadre !== 'etranger';
+        else if (c.cle === 'principal') ok = x.role === 'principal' && (gradeCle !== 'alpha' || x.cadre !== 'hors_jci');
+        else if (c.cle === 'total') ok = roleOk;
+        else if (c.cle === 'autresOL') ok = roleOk && x.cadre === 'autre_ol';
+        else if (c.cle === 'etranger') { ok = roleOk && x.cadre === 'etranger'; if (ok && x.pays && !x.en_ligne && h > 0) pays[cle(x.pays)] = 1; }
+        else if (c.cle === 'horsJci') { ok = (gradeCle === 'alpha' || roleOk) && x.cadre === 'hors_jci'; if (ok && h > 0) noms[cle(x.cadre_nom)] = 1; }
+        if (ok) somme += Math.min(h, cap);
+      });
+      heures[c.cle] = Math.round(somme * 10) / 10;
+      if (c.cadresMin) cadres[c.cle] = Object.keys(noms).length;
+      if (c.paysMin) paysN[c.cle] = Object.keys(pays).length;
+    });
+    /* Total exigé : catégorie « total » si elle existe, sinon somme des catégories (Fα → FLα) */
+    if (next) total = heures.total != null ? heures.total : next.categories.reduce(function (t, c) { return t + Math.min(heures[c.cle] || 0, c.min); }, 0);
+    return { next: next, vises: vises, heures: heures, cadres: cadres, pays: paysN, total: Math.round(total * 10) / 10 };
+  };
 
   /* Remplit automatiquement les éléments marqués dans les pages :
        data-regle-seuil="local"   → « 25 h »

@@ -487,7 +487,7 @@
           <div class="stats-card">
             <div class="stats-card__header"><h2 class="stats-card__title">Statistiques</h2></div>
             <div class="stats-card__body">
-              <div class="stat-item stat-item--gold"><span class="stat-item__value" id="stHeures">0</span><span class="stat-item__label">Heures visées</span></div>
+              <div class="stat-item stat-item--gold"><span class="stat-item__value" id="stHeures">0</span><span class="stat-item__label">Heures visées (total)</span></div>
               <div class="stat-item"><span class="stat-item__value" id="stAnimees">0</span><span class="stat-item__label">Rapports</span></div>
               <div class="stat-item"><span class="stat-item__value" id="stPos">0</span><span class="stat-item__label">Positionnements</span></div>
               <div class="stat-item"><span class="stat-item__value" id="stInscr">0</span><span class="stat-item__label">Inscriptions</span></div>
@@ -920,7 +920,7 @@ window.switchTab=function(targetId){
     bar.setAttribute('aria-label', h(heuresVisees) + ' h sur ' + next.heures + ' requises');
     $('gradeProgressBar').style.width = pct + '%';
     var reste = Math.max(0, next.heures - heuresVisees);
-    hp.querySelector('.hours-progress__next-label').innerHTML = (reste ? 'Encore ' + h(reste) + ' h' : 'Heures atteintes') +
+    hp.querySelector('.hours-progress__next-label').innerHTML = (reste ? 'Encore ' + h(reste) + ' h' : 'Total d\'heures atteint (vérifiez chaque catégorie)') +
       (next.formation ? ', puis ' + esc(next.formation) : '') + ' · <a href="certification.html" style="color:inherit">conditions</a>';
     hp.querySelector('.hours-progress__next-val').textContent = pct + ' %';
   }
@@ -929,7 +929,7 @@ window.switchTab=function(targetId){
     var c = JCIAuth.client(); if (!c || !s) return;
     $('histList').innerHTML = vide('Chargement…');
     var jobs = [
-      s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, motif_refus, ol_organisatrice_id, cadre, cadre_nom').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
+      s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, motif_refus, ol_organisatrice_id, cadre, cadre_nom, pays, en_ligne').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       s.nif ? c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       c.from('inscriptions').select('formation_id, present').eq('user_id', s.userId),
       c.from('organisations_locales').select('id, nom'),
@@ -975,7 +975,10 @@ window.switchTab=function(targetId){
 
         var vise = rap.filter(function (x) { return x.visa === 'vise'; });
         var depuis = s.gradeDepuis;
-        var heuresGrade = vise.reduce(function (t, x) { return (!depuis || (x.date_formation || '') >= depuis) ? t + (Number(x.heures_retenues) || 0) : t; }, 0);
+        /* Même calcul que la page Certification (catégories, plafonds du point 1.6) */
+        var RG = window.JCI_REGLES;
+        var heuresGrade = RG && RG.compter ? RG.compter(s.grade, depuis, rap.map(function (x) { return Object.assign({}, x); })).total
+          : vise.reduce(function (t, x) { return (!depuis || (x.date_formation || '') >= depuis) ? t + (Number(x.heures_retenues) || 0) : t; }, 0);
         var heuresTot = vise.reduce(function (t, x) { return t + (Number(x.heures_retenues) || 0); }, 0);
         $('stHeures').textContent = h(heuresTot);
         $('stAnimees').textContent = rap.length;
