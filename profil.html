@@ -434,6 +434,7 @@
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-formations" aria-controls="tab-formations" onclick="switchTab('tab-formations')">Mes formations <span class="profil-tab__count" id="tabCount">0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-rapport" aria-controls="tab-rapport" onclick="switchTab('tab-rapport')" hidden>Envoyer un rapport <span class="profil-tab__count" id="rapportCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-externe" aria-controls="tab-externe" onclick="switchTab('tab-externe')" hidden>Hors cadre &amp; international <span class="profil-tab__count" id="extCount" hidden>0</span></button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-encadr" aria-controls="tab-encadr" onclick="switchTab('tab-encadr')" hidden>Visas d'encadrement <span class="profil-tab__count" id="encCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-cotis" aria-controls="tab-cotis" onclick="switchTab('tab-cotis')" hidden>Cotisations</button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
       </nav>
@@ -630,6 +631,10 @@
                     <label id="rPaysWrap" hidden><span>Pays <span class="rq">*</span></span><input id="rPays" maxlength="60"></label>
                     <label id="rNbWrap">Nombre de participants<input id="rNb" type="number" min="0" max="2000"></label>
                     <label class="rap-check"><input id="rEnLigne" type="checkbox"> Formation en ligne</label>
+                    <label class="rap-full" id="rEncWrap" hidden><span>Formateur encadreur (FNα ou plus) <span class="rq">*</span></span>
+                      <select id="rEnc"><option value="">— Choisir le formateur encadreur —</option></select>
+                      <small style="font-size:.75rem;color:var(--text-soft);font-weight:400">Les heures de principal d'un Formateur Alpha ne comptent qu'après le visa de son encadreur. Il recevra la demande dans son profil.</small>
+                    </label>
                     <div class="rap-full" id="rAssistBox" hidden style="background:#FAF7F2;border:1px solid rgba(196,146,42,.35);border-radius:10px;padding:.9rem 1rem">
                       <div style="font-weight:600;color:var(--navy);font-size:.88rem">Heures accordées aux assistants</div>
                       <p style="margin:.25rem 0 .6rem;font-size:.78rem;color:var(--text-soft)">Indiquez les heures que vous accordez à chaque assistant (par demi-heure). Elles sont déduites de la durée programmée de la formation (<strong id="rDureeProg">—</strong>) ; le reste revient au(x) formateur(s) principal(aux).</p>
@@ -701,12 +706,25 @@
             </div>
           </div>
 
+          <div class="tab-panel" id="tab-encadr" role="tabpanel" aria-labelledby="btn-encadr">
+            <div class="info-card">
+              <div class="info-card__header"><h2 class="info-card__title">Visas d'encadrement</h2></div>
+              <div class="info-card__body">
+                <p style="margin:0 0 1rem;font-size:.85rem;color:var(--text-soft);line-height:1.6">
+                  Des Formateurs Alpha vous ont choisi comme formateur encadreur. Confirmez leur animation comme formateur principal
+                  en donnant votre recommandation : leurs heures ne comptent qu'après votre visa.
+                </p>
+                <div id="encListe"><p style="color:var(--text-soft)">Chargement…</p></div>
+              </div>
+            </div>
+          </div>
+
           <div class="tab-panel" id="tab-cotis" role="tabpanel" aria-labelledby="btn-cotis">
             <div class="info-card">
               <div class="info-card__header"><h2 class="info-card__title">Cotisations des formateurs</h2>
                 <input id="cotRech" type="search" placeholder="Nom ou NIF…" aria-label="Rechercher un formateur" style="padding:.45rem .7rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px;font:inherit;font-size:.85rem"></div>
               <div class="info-card__body">
-                <p style="margin:0 0 .75rem;font-size:.8rem;color:var(--text-soft)">En tant que Trésorier(ère) Général(e) de l'INF, cochez les formateurs à jour de leur cotisation. Chaque changement est enregistré immédiatement. <strong id="cotResume"></strong></p>
+                <p style="margin:0 0 .75rem;font-size:.8rem;color:var(--text-soft)">En tant que Trésorier(ère) Général(e) de l'INF, cochez les formateurs à jour de leur cotisation et indiquez la date du paiement. Chaque changement est enregistré immédiatement. Tous les formateurs repassent « non à jour » le 1er janvier ; une formation animée à partir du 1er avril ne compte que si la cotisation a été payée au plus tard ce jour-là. <strong id="cotResume"></strong></p>
                 <div style="display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap" id="cotFiltres">
                   <button type="button" class="history-filter-btn is-active" data-cf="tous">Tous</button><button type="button" class="history-filter-btn" data-cf="ajour">À jour</button><button type="button" class="history-filter-btn" data-cf="non">Non à jour</button>
                 </div>
@@ -1106,7 +1124,34 @@ window.switchTab=function(targetId){
   }
   $('rCadre').addEventListener('change', cadreUI);
 
-  var ASSIST = [], INSCRITS = [];
+  var ASSIST = [], INSCRITS = [], ALPHA_PRINC = false, ENC_PRET = false;
+  function encUI() {
+    var d = $('rDate').value, need;
+    if (programme()) need = ALPHA_PRINC;
+    else need = !!(fiche && fiche.grade === 'alpha' && $('rRole').value === 'principal');
+    $('rEncWrap').hidden = !(need && (!d || d >= '2027-01-01'));
+    if (!$('rEncWrap').hidden && !ENC_PRET) {
+      ENC_PRET = true;
+      JCIAuth.client().rpc('encadreurs_possibles').then(function (r) {
+        var G = { national: 'FNα', fij: 'FIJ', fis: 'FIS' };
+        $('rEnc').innerHTML = '<option value="">— Choisir le formateur encadreur —</option>' + (r.data || []).map(function (x) {
+          return '<option value="' + escH(x.nif) + '">' + escH(x.nom) + ' (' + (G[x.grade] || x.grade) + ')</option>';
+        }).join('');
+      });
+    }
+  }
+  function alphaPrincipaux(fid) {
+    ALPHA_PRINC = false; encUI();
+    var c = JCIAuth.client();
+    c.from('positionnements').select('formateur_nif').eq('formation_id', fid).eq('statut', 'retenu').eq('role', 'principal').then(function (r) {
+      var l = (r.data || []).map(function (x) { return x.formateur_nif; });
+      if (!l.length) return;
+      c.from('formateurs').select('nif, grade').in('nif', l).then(function (q) {
+        ALPHA_PRINC = (q.data || []).some(function (x) { return x.grade === 'alpha'; }); encUI();
+      });
+    });
+  }
+  $('rDate').addEventListener('change', encUI);
   function escH(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]; }); }
   function majPresence() {
     var n = document.querySelectorAll('[data-pres]:checked').length;
@@ -1154,11 +1199,12 @@ window.switchTab=function(targetId){
   }
   document.addEventListener('input', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-ah')) majTotal(); });
   $('rRole').addEventListener('change', assistantsUI);
+  $('rRole').addEventListener('change', encUI);
 
   $('rFormation').addEventListener('change', function () {
     var f = formations[this.value];
     $('rCode').readOnly = !!f;
-    if (!f) { $('rCode').value = ''; ASSIST = []; $('rAssistBox').hidden = true; presenceUI(); return; }
+    if (!f) { $('rCode').value = ''; ASSIST = []; $('rAssistBox').hidden = true; presenceUI(); ALPHA_PRINC = false; encUI(); return; }
     $('rCode').value = f.code || ''; $('rTheme').value = f.titre || '';
     if (f.date_prevue && f.date_prevue <= today) $('rDate').value = f.date_prevue;
     $('rRole').value = f.role || 'principal';
@@ -1167,7 +1213,7 @@ window.switchTab=function(targetId){
       $('rCadre').value = fiche && fiche.ol_id === f.ol_id ? 'ol_propre' : 'autre_ol';
     }
     $('rEnLigne').checked = !!f.en_ligne;
-    assistantsUI(); presenceUI();
+    assistantsUI(); presenceUI(); alphaPrincipaux(f.id);
   });
 
   function preparer(s) {
@@ -1216,6 +1262,8 @@ window.switchTab=function(targetId){
     if (v('rDate') > today) { msg.textContent = 'La date ne peut pas être dans le futur.'; return; }
     if (!v('rDebut') || !v('rFin')) { msg.textContent = 'Indiquez l\'heure de début et l\'heure de fin de la formation.'; $(v('rDebut') ? 'rFin' : 'rDebut').focus(); return; }
     if (v('rFin') <= v('rDebut')) { msg.textContent = 'L\'heure de fin doit suivre l\'heure de début.'; return; }
+    encUI();
+    if (!$('rEncWrap').hidden && !v('rEnc')) { msg.textContent = 'Choisissez le formateur encadreur qui visera les heures du Formateur Alpha.'; $('rEnc').focus(); return; }
     var cadre = v('rCadre');
     if (cadre === 'hors_jci' && !v('rCadreNom')) { msg.textContent = 'Indiquez la structure d\'accueil (hors cadre JCI).'; return; }
     if (cadre === 'etranger' && !v('rPays')) { msg.textContent = 'Indiquez le pays.'; return; }
@@ -1231,7 +1279,8 @@ window.switchTab=function(targetId){
       en_ligne: $('rEnLigne').checked,
       date_formation: v('rDate'), heure_debut: v('rDebut') || null, heure_fin: v('rFin') || null,
       nb_participants: v('rNb') ? +v('rNb') : null,
-      preuves: v('rPreuves') || null, observations: v('rObs') || null
+      preuves: v('rPreuves') || null, observations: v('rObs') || null,
+      encadreur_nif: !$('rEncWrap').hidden && v('rEnc') ? v('rEnc') : null
     };
     var attrib = null;
     if (!$('rAssistBox').hidden && ASSIST.length) {
@@ -1254,7 +1303,7 @@ window.switchTab=function(targetId){
         msg.style.color = '#166534';
         msg.textContent = '✓ Rapport de la formation transmis : ' + r.data + ' formateur(s) concerné(s)' + (presents.length ? ', ' + presents.length + ' participant(s) confirmé(s)' : '') + '. Les heures sont calculées et visées automatiquement quand la formation est conforme.';
         delete formations[fid]; var o = $('rFormation').querySelector('option[value="' + fid + '"]'); if (o) o.remove();
-        form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; $('rAssistBox').hidden = true; presenceUI(); $('rCode').readOnly = false;
+        form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; $('rAssistBox').hidden = true; presenceUI(); $('rCode').readOnly = false; ALPHA_PRINC = false; encUI();
         var nb = $('rapportCount'); if (nb) { var k = Object.keys(formations).length; nb.textContent = k; nb.hidden = !k; }
         if (window.__rechargerProfil) window.__rechargerProfil();
       });
@@ -1277,13 +1326,64 @@ window.switchTab=function(targetId){
           : '✓ Rapport transmis à la Direction de l\'INF, en attente de visa' + (d.calcul ? ' (' + d.calcul + ')' : '') + '.';
       });
       if (row.formation_id) { delete formations[row.formation_id]; $('rFormation').querySelector('option[value="' + row.formation_id + '"]').remove(); }
-      form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI(); $('rAssistBox').hidden = true;
+      form.reset(); if (fiche && fiche.ol_id) $('rOl').value = fiche.ol_id; cadreUI(); $('rAssistBox').hidden = true; encUI();
       if (window.__rechargerProfil) window.__rechargerProfil();
     });
   });
 
   document.addEventListener('jci:auth', function (e) { preparer(e.detail); });
   cadreUI();
+})();
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   VISAS D'ENCADREMENT — demandes reçues par le formateur encadreur
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function dfr(d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }
+  function hh(t) { return t ? String(t).slice(0, 5).replace(':', ' h ') : ''; }
+  var fait = false;
+  function charger() {
+    JCIAuth.client().rpc('mes_demandes_encadrement').then(function (r) {
+      var l = r.data || [], att = l.filter(function (x) { return x.statut === 'en_attente'; }).length;
+      $('btn-encadr').hidden = !l.length;
+      $('encCount').textContent = att; $('encCount').hidden = !att;
+      $('encListe').innerHTML = l.length ? l.map(function (x) {
+        var tete = '<div style="font-weight:600;color:var(--navy)">' + esc(x.formateur) + '</div>' +
+          '<div style="font-size:.8rem;color:var(--text-soft);margin:.15rem 0 .5rem">' + (x.code ? esc(x.code) + ' · ' : '') + esc(x.theme || '') +
+          ' · ' + dfr(x.date_formation) + (x.heure_debut ? ', ' + hh(x.heure_debut) + ' – ' + hh(x.heure_fin) : '') + '</div>';
+        if (x.statut === 'en_attente') {
+          return '<div style="border:1px solid rgba(196,146,42,.4);background:#FAF7F2;border-radius:10px;padding:.9rem 1rem;margin-bottom:.8rem">' + tete +
+            '<textarea data-enc-avis="' + x.id + '" rows="3" maxlength="1000" placeholder="Votre recommandation (obligatoire)" style="width:100%;font:inherit;font-size:.85rem;padding:.5rem .65rem;border:1.5px solid rgba(11,31,58,.15);border-radius:8px"></textarea>' +
+            '<div style="display:flex;gap:.5rem;margin-top:.5rem;align-items:center;flex-wrap:wrap">' +
+            '<button type="button" class="btn-primary" data-enc-ok="' + x.id + '" style="padding:.5rem 1rem;font-size:.82rem">Confirmer</button>' +
+            '<button type="button" class="btn-outline" data-enc-non="' + x.id + '" style="padding:.5rem 1rem;font-size:.82rem">Refuser</button>' +
+            '<span data-enc-msg="' + x.id + '" style="font-size:.8rem"></span></div></div>';
+        }
+        var ok = x.statut === 'confirme';
+        return '<div style="border:1px solid rgba(11,31,58,.08);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem">' + tete +
+          '<div style="font-size:.8rem"><strong style="color:' + (ok ? '#166534' : '#991B1B') + '">' + (ok ? '✓ Confirmé' : '⛔ Refusé') + '</strong>' +
+          (x.repondu_le ? ' le ' + dfr(String(x.repondu_le).slice(0, 10)) : '') + (x.avis ? ' · « ' + esc(x.avis) + ' »' : '') + '</div></div>';
+      }).join('') : '<p style="color:var(--text-soft)">Aucune demande.</p>';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-enc-ok],[data-enc-non]'); if (!b) return;
+    var ok = b.hasAttribute('data-enc-ok'), id = b.getAttribute(ok ? 'data-enc-ok' : 'data-enc-non');
+    var avis = (document.querySelector('[data-enc-avis="' + id + '"]').value || '').trim(), m = document.querySelector('[data-enc-msg="' + id + '"]');
+    m.style.color = '#B91C1C';
+    if (!avis) { m.textContent = 'Écrivez votre recommandation.'; return; }
+    if (!ok && !confirm('Refuser le visa ? Les heures de principal de ce formateur ne compteront pas.')) return;
+    b.disabled = true; m.style.color = 'var(--text-soft)'; m.textContent = 'Envoi…';
+    JCIAuth.client().rpc('repondre_encadrement', { p_id: +id, p_ok: ok, p_avis: avis }).then(function (r) {
+      if (r.error) { b.disabled = false; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
+      charger();
+    });
+  });
+  document.addEventListener('jci:auth', function (e) { var s = e.detail; if (s && s.nif && !fait) { fait = true; charger(); } });
 })();
 </script>
 <script>
@@ -1479,6 +1579,7 @@ window.switchTab=function(targetId){
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var L = [], filtre = 'tous', fait = false;
+  var AUJ = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), AN = AUJ.slice(0, 4);
   var GR = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function afficher() {
@@ -1489,22 +1590,31 @@ window.switchTab=function(targetId){
       return '<label style="display:flex;gap:.75rem;align-items:center;padding:.55rem .25rem;border-bottom:1px solid rgba(11,31,58,.06);cursor:pointer">' +
         '<input type="checkbox" data-cot="' + esc(f.nif) + '"' + (f.cotisation_a_jour ? ' checked' : '') + ' style="width:auto;transform:scale(1.2)">' +
         '<span style="flex:1"><strong>' + esc(f.nom_complet) + '</strong> <span style="font-size:.75rem;color:var(--text-soft)">NIF ' + esc(f.nif) + ' · ' + (GR[f.grade] || '') + '</span></span>' +
+        '<input type="date" data-cot-date="' + esc(f.nif) + '" value="' + esc(f.cotisation_le || '') + '" min="' + AN + '-01-01" max="' + AUJ + '" aria-label="Date du paiement" title="Date du paiement" style="width:auto;padding:.3rem .45rem;font-size:.8rem;border:1.5px solid rgba(11,31,58,.15);border-radius:6px">' +
         '<span data-cot-msg="' + esc(f.nif) + '" style="font-size:.75rem"></span></label>';
     }).join('') : '<p style="color:var(--text-soft)">Aucun formateur.</p>';
   }
   function charger() {
-    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour').eq('actif', true).order('nom_complet').then(function (r) {
+    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour, cotisation_le').eq('actif', true).order('nom_complet').then(function (r) {
       L = r.data || []; afficher();
     });
   }
+  document.addEventListener('click', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-cot-date')) e.preventDefault(); });
   document.addEventListener('change', function (e) {
-    var cb = e.target; if (!cb.hasAttribute || !cb.hasAttribute('data-cot')) return;
-    var nif = cb.getAttribute('data-cot'), m = document.querySelector('[data-cot-msg="' + nif + '"]');
-    cb.disabled = true; m.textContent = '…';
-    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: cb.checked }).then(function (r) {
-      cb.disabled = false;
-      if (r.error) { cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
-      L.forEach(function (f) { if (f.nif === nif) f.cotisation_a_jour = cb.checked; });
+    var t = e.target; if (!t.hasAttribute) return;
+    var nif = t.getAttribute('data-cot') || t.getAttribute('data-cot-date'); if (!nif) return;
+    var cb = document.querySelector('[data-cot="' + nif + '"]'), dt = document.querySelector('[data-cot-date="' + nif + '"]');
+    var m = document.querySelector('[data-cot-msg="' + nif + '"]');
+    if (t === dt) { if (!dt.value) return; cb.checked = true; }
+    if (cb.checked && !dt.value) dt.value = AUJ;
+    if (cb.checked && dt.value > AUJ) { m.style.color = '#B91C1C'; m.textContent = 'Date dans le futur'; return; }
+    var aj = cb.checked, d = aj ? dt.value : null;
+    cb.disabled = dt.disabled = true; m.textContent = '…';
+    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: aj, p_date: d }).then(function (r) {
+      cb.disabled = dt.disabled = false;
+      if (r.error) { if (t === cb) cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
+      if (!aj) dt.value = '';
+      L.forEach(function (f) { if (f.nif === nif) { f.cotisation_a_jour = aj; f.cotisation_le = d; } });
       m.style.color = '#15803D'; m.textContent = '✓ enregistré';
       $('cotResume').textContent = L.filter(function (f) { return f.cotisation_a_jour; }).length + ' à jour sur ' + L.length + '.';
       setTimeout(function () { m.textContent = ''; }, 2000);

@@ -1338,7 +1338,8 @@
       <div class="adm-section-bar">
         <div class="adm-section-bar__left"><div>
           <h1 class="adm-section-bar__title" id="cot-title">Cotisations des formateurs</h1>
-          <p class="adm-section-bar__sub">Cochez les formateurs à jour de leur cotisation — <strong id="acotResume">…</strong></p>
+          <p class="adm-section-bar__sub">Cochez les formateurs à jour de leur cotisation et indiquez la date du paiement — <strong id="acotResume">…</strong></p>
+          <p class="adm-section-bar__sub" style="margin-top:.2rem">Tous les formateurs repassent « non à jour » le 1er janvier. Une formation animée à partir du 1er avril ne compte que si la cotisation a été payée au plus tard ce jour-là.</p>
         </div></div>
         <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
           <select class="adm-select" id="acotFiltre" style="width:auto"><option value="tous">Tous</option><option value="ajour">À jour</option><option value="non">Non à jour</option></select>
@@ -1346,8 +1347,8 @@
         </div>
       </div>
       <div class="adm-card"><div class="adm-table-wrap" style="max-height:640px;overflow:auto"><table class="adm-table" aria-label="Cotisations">
-        <thead><tr><th scope="col" style="width:70px">À jour</th><th scope="col">Formateur</th><th scope="col">NIF</th><th scope="col">Grade</th><th scope="col"></th></tr></thead>
-        <tbody id="acotBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
+        <thead><tr><th scope="col" style="width:70px">À jour</th><th scope="col">Formateur</th><th scope="col">NIF</th><th scope="col">Grade</th><th scope="col">Payée le</th><th scope="col"></th></tr></thead>
+        <tbody id="acotBody"><tr><td colspan="6">Chargement…</td></tr></tbody>
       </table></div></div>
     </section>
 
@@ -3054,6 +3055,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var L = [], fait = false;
+  var AUJ = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), AN = AUJ.slice(0, 4);
   var GR = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function resume() { $('acotResume').textContent = L.filter(function (f) { return f.cotisation_a_jour; }).length + ' à jour sur ' + L.length; }
@@ -3063,20 +3065,29 @@
     resume();
     $('acotBody').innerHTML = l.length ? l.map(function (f) {
       return '<tr><td><input type="checkbox" data-acot="' + esc(f.nif) + '"' + (f.cotisation_a_jour ? ' checked' : '') + ' style="width:18px;height:18px" aria-label="Cotisation à jour"></td>' +
-        '<td><strong>' + esc(f.nom_complet) + '</strong></td><td>' + esc(f.nif) + '</td><td>' + (GR[f.grade] || '—') + '</td><td data-acot-msg="' + esc(f.nif) + '" style="font-size:.75rem"></td></tr>';
-    }).join('') : '<tr><td colspan="5" style="color:var(--text-soft)">Aucun formateur.</td></tr>';
+        '<td><strong>' + esc(f.nom_complet) + '</strong></td><td>' + esc(f.nif) + '</td><td>' + (GR[f.grade] || '—') + '</td>' +
+        '<td><input type="date" class="adm-select" data-acot-date="' + esc(f.nif) + '" value="' + esc(f.cotisation_le || '') + '" min="' + AN + '-01-01" max="' + AUJ + '" style="width:auto;padding:.3rem .5rem" aria-label="Date du paiement"></td>' +
+        '<td data-acot-msg="' + esc(f.nif) + '" style="font-size:.75rem"></td></tr>';
+    }).join('') : '<tr><td colspan="6" style="color:var(--text-soft)">Aucun formateur.</td></tr>';
   }
   function charger() {
-    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour').eq('actif', true).order('nom_complet').then(function (r) { L = r.data || []; afficher(); });
+    JCIAuth.client().from('formateurs').select('nif, nom_complet, grade, cotisation_a_jour, cotisation_le').eq('actif', true).order('nom_complet').then(function (r) { L = r.data || []; afficher(); });
   }
   document.addEventListener('change', function (e) {
-    var cb = e.target; if (!cb.hasAttribute || !cb.hasAttribute('data-acot')) return;
-    var nif = cb.getAttribute('data-acot'), m = document.querySelector('[data-acot-msg="' + nif + '"]');
-    cb.disabled = true; m.textContent = '…';
-    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: cb.checked }).then(function (r) {
-      cb.disabled = false;
-      if (r.error) { cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
-      L.forEach(function (f) { if (f.nif === nif) f.cotisation_a_jour = cb.checked; });
+    var t = e.target; if (!t.hasAttribute) return;
+    var nif = t.getAttribute('data-acot') || t.getAttribute('data-acot-date'); if (!nif) return;
+    var cb = document.querySelector('[data-acot="' + nif + '"]'), dt = document.querySelector('[data-acot-date="' + nif + '"]');
+    var m = document.querySelector('[data-acot-msg="' + nif + '"]');
+    if (t === dt) { if (!dt.value) return; cb.checked = true; }
+    if (cb.checked && !dt.value) dt.value = AUJ;
+    if (cb.checked && dt.value > AUJ) { m.style.color = '#B91C1C'; m.textContent = 'Date dans le futur'; return; }
+    var aj = cb.checked, d = aj ? dt.value : null;
+    cb.disabled = dt.disabled = true; m.textContent = '…';
+    JCIAuth.client().rpc('maj_cotisation', { p_nif: nif, p_a_jour: aj, p_date: d }).then(function (r) {
+      cb.disabled = dt.disabled = false;
+      if (r.error) { if (t === cb) cb.checked = !cb.checked; m.style.color = '#B91C1C'; m.textContent = r.error.message; return; }
+      if (!aj) dt.value = '';
+      L.forEach(function (f) { if (f.nif === nif) { f.cotisation_a_jour = aj; f.cotisation_le = d; } });
       m.style.color = '#15803D'; m.textContent = '✓ enregistré'; resume();
       setTimeout(function () { m.textContent = ''; }, 2000);
     });
