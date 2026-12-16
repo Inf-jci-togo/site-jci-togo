@@ -1181,7 +1181,7 @@
 
       <!-- Président et membres de l'OL -->
       <div class="adm-card">
-        <div class="adm-card__head"><span class="adm-card__title">Président(e) de l'OL <span id="eolNom" style="color:var(--text-soft);font-weight:500"></span></span></div>
+        <div class="adm-card__head"><span class="adm-card__title"><span id="eolPresTitre">Président(e) de l'OL</span> <span id="eolNom" style="color:var(--text-soft);font-weight:500"></span></span></div>
         <div class="adm-card__body--pad">
           <div id="eolPresActuel" class="eol-pres">—</div>
           <div id="eolPresEdit" class="eol-propose" hidden style="margin-top:1rem">
@@ -1680,7 +1680,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var S = null, OLS = {}, NOMS = {}, charge = false;
   var NIVEAUX = { 0: 'Visiteur', 1: 'Membre', 2: 'Formateur', 3: 'Coordinateur', 4: 'Admin contenu', 5: 'Admin national' };
-  var FONC_LIB = { president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice) d\'OL', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'Secrétaire Général(e) de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF', responsable_cercle: 'Responsable de cercle' };
+  var FONC_LIB = { responsable_inf: 'Responsable des formations INF', president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice) d\'OL', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'Secrétaire Général(e) de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF', responsable_cercle: 'Responsable de cercle' };
   var FONCTIONS = [['visiteur', 'Visiteur'], ['membre', 'Membre'], ['formateur', 'Formateur'], ['president_ol', 'Président(e) d\'OL'], ['responsable_cercle', 'Responsable de cercle'],
     ['commission', 'Commission de certification'], ['admin_contenu', 'Administrateur de contenu'], ['sg_inf', 'SG de l\'INF'], ['admin_inf', 'Direction de l\'INF']];
   var GRADES = { alpha: 'Fα', local: 'FLα', national: 'FNα', fij: 'FIJ', fis: 'FIS' };
@@ -2352,11 +2352,32 @@
         '<td>' + (m.a_compte ? '<span class="pill pill--green">Oui</span> <span style="font-size:.72rem;color:var(--text-soft)">' + (NIVX[m.niveau] || '') + '</span>' : '<span style="color:var(--text-soft);font-size:.8rem">Pas encore</span>') + '</td></tr>';
     }).join('') : '<tr><td colspan="4" style="color:var(--text-soft)">Aucun membre.</td></tr>';
   }
+  function estInf() { var o = OLS.filter(function (x) { return x.id === olId(); })[0]; return !!(o && o.est_inf); }
+  function carteResponsableInf() {
+    var o = OLS.filter(function (x) { return x.id === olId(); })[0] || {};
+    $('eolPresActuel').innerHTML = o.president_nom ? '<strong>' + esc(o.president_nom) + '</strong>' + (o.president_nif ? ' · NIF ' + esc(o.president_nif) : '')
+      : '<span style="color:var(--text-soft)">Aucun responsable désigné — les formations INF sont gérées par le DINF et les niveaux 4.</span>';
+    if (S.role < 4) { $('eolPresEdit').hidden = true; $('eolPresNote').textContent = 'Le responsable des formations INF est désigné par la Direction de l\'INF (niveaux 4 et 5).'; return; }
+    $('eolPresEdit').hidden = false; $('eolPresSel').innerHTML = '<option value="">Chargement…</option>';
+    c().rpc('candidats_responsable_inf').then(function (r) {
+      var l = r.data || [];
+      $('eolPresSel').innerHTML = l.length ? '<option value="">— Choisir un formateur —</option>' + l.map(function (m) {
+        return '<option value="' + m.user_id + '"' + (m.est_responsable ? ' selected' : '') + '>' + esc(m.nom) + ' — ' + (GRADES[m.grade] || '') + ' ' + esc(m.nif) + (m.ol ? ' (JCI ' + esc(m.ol) + ')' : '') + '</option>';
+      }).join('') : '<option value="">Aucun formateur disponible</option>';
+      $('eolPresOk').disabled = !l.length;
+    });
+    $('eolPresNote').textContent = 'Choisissez un formateur ayant un compte, de n\'importe quelle OL. Il passe au niveau 3 et peut programmer et gérer les formations INF (inscrits, positionnements), sans aucun droit sur son OL d\'appartenance. À son retrait, il redevient formateur (niveau 2).';
+  }
   function chargerMembres() {
+    var inf = estInf();
+    $('eolPresTitre').textContent = inf ? 'Responsable des formations INF' : 'Président(e) de l\'OL';
+    $('eolPresOk').textContent = inf ? 'Désigner le responsable' : 'Désigner';
+    $('eolPresRetirer').textContent = inf ? 'Retirer le responsable' : 'Retirer le président';
     $('eolMbBody').innerHTML = '<tr><td colspan="4">Chargement…</td></tr>'; $('eolPresActuel').textContent = '…';
     c().rpc('membres_ol', { p_ol: olId() }).then(function (r) {
       if (r.error) { $('eolMbBody').innerHTML = '<tr><td colspan="4">' + esc(erreur(r)) + '</td></tr>'; return; }
       MEMBRES = r.data || [];
+      if (estInf()) { carteResponsableInf(); afficherMembres(); return; }
       var pres = MEMBRES.filter(function (m) { return m.est_president; })[0];
       if (!pres) { var o = OLS.filter(function (x) { return x.id === olId(); })[0]; if (o && o.president_nom) pres = { nom: o.president_nom, nif: o.president_nif }; }
       $('eolPresActuel').innerHTML = presHtml(pres);
@@ -2377,19 +2398,27 @@
   }
   function designer(uid) {
     $('eolPresMsg').style.color = ''; $('eolPresMsg').textContent = '';
-    c().rpc('designer_president', { p_ol: olId(), p_user: uid }).then(function (r) {
-      if (r.error) { $('eolPresMsg').textContent = erreur(r); return; }
+    var inf = estInf();
+    c().rpc(inf ? 'designer_responsable_inf' : 'designer_president', inf ? { p_user: uid } : { p_ol: olId(), p_user: uid }).then(function (r) {
+      if (r.error) { $('eolPresMsg').textContent = /responsable des formations|Choisissez un formateur/.test(r.error.message || '') ? r.error.message : erreur(r); return; }
       var o = OLS.filter(function (x) { return x.id === olId(); })[0];
-      var m = MEMBRES.filter(function (x) { return x.user_id === uid; })[0];
-      if (o) { o.president_nom = m ? m.nom : null; o.president_nif = m ? m.nif : null; }
+      if (inf) {
+        var opt = $('eolPresSel').selectedOptions[0];
+        if (o) { o.president_nom = uid && opt ? opt.textContent.split(' — ')[0] : null; o.president_nif = uid && opt ? (opt.textContent.match(/(\d{7})/) || [])[1] || null : null; }
+      } else {
+        var m = MEMBRES.filter(function (x) { return x.user_id === uid; })[0];
+        if (o) { o.president_nom = m ? m.nom : null; o.president_nif = m ? m.nif : null; }
+      }
       chargerMembres();
-      setTimeout(function () { $('eolPresMsg').style.color = 'var(--adm-success)'; $('eolPresMsg').textContent = uid ? '✓ Président désigné' : '✓ Président retiré'; }, 300);
+      setTimeout(function () { $('eolPresMsg').style.color = 'var(--adm-success)'; $('eolPresMsg').textContent = inf ? (uid ? '✓ Responsable désigné' : '✓ Responsable retiré') : (uid ? '✓ Président désigné' : '✓ Président retiré'); }, 300);
     });
   }
   $('eolPresOk').addEventListener('click', function () {
     var v = $('eolPresSel').value; if (!v) { $('eolPresMsg').textContent = 'Choisissez un membre.'; return; } designer(v);
   });
-  $('eolPresRetirer').addEventListener('click', function () { if (confirm('Retirer le président de cette OL ? Il perdra son accès de coordinateur (niveau 3).')) designer(null); });
+  $('eolPresRetirer').addEventListener('click', function () {
+    if (confirm(estInf() ? 'Retirer le responsable des formations INF ? Il redeviendra formateur (niveau 2).' : 'Retirer le président de cette OL ? Il perdra son accès de coordinateur (niveau 3).')) designer(null);
+  });
   $('eolMbSearch').addEventListener('input', afficherMembres);
   var THEMES_FP = ['Connaissance du mouvement JCI', 'Les domaines d\u2019opportunité et plan de carrière', 'Droits et devoirs du membre',
     'Identité corporative de la JCI', 'Rédaction administrative', 'Le code de protocole JCI', 'Procédure parlementaire',
@@ -2461,7 +2490,7 @@
       document.querySelectorAll('.adm-nav__item[data-sec]').forEach(function (n) { if (n.getAttribute('data-sec') !== 'espaceol') n.hidden = true; });
       document.querySelectorAll('.adm-nav__section').forEach(function (n) { n.hidden = true; });
       var b = $('admNiveauBadge'); if (b) b.textContent = 'Niveau 3';
-      var t = $('admNiveauTxt'); if (t) t.textContent = 'Niveau 3 — ' + (S.fonction === 'president_ol' ? 'Président(e) d\'OL' : 'Coordinateur(rice) d\'OL');
+      var t = $('admNiveauTxt'); if (t) t.textContent = 'Niveau 3 — ' + (S.fonction === 'president_ol' ? 'Président(e) d\'OL' : S.fonction === 'responsable_inf' ? 'Responsable des formations INF' : 'Coordinateur(rice) d\'OL');
       showSection('espaceol');
     }
     Promise.all([
@@ -2473,17 +2502,19 @@
       $('epListe').innerHTML = (rr[1].data || []).filter(function (f) { return f.actif !== false; }).map(function (f) {
         return '<option value="' + esc(f.nom_complet) + ' — ' + esc(f.nif) + '">' + (GRADES[f.grade] || '') + '</option>';
       }).join('');
-      var liste = S.role >= 4 ? OLS : OLS.filter(function (o) { return o.id === S.olId; });
+      var respInf = S.role === 3 && S.fonction === 'responsable_inf';
+      var liste = S.role >= 4 ? OLS : OLS.filter(function (o) { return respInf ? o.est_inf : o.id === S.olId; });
       if (!liste.length) {
         $('eolBody').innerHTML = '<tr><td colspan="6">Votre compte n\'est rattaché à aucune OL. Demandez au DINF de vous en attribuer une.</td></tr>';
         $('eolOl').disabled = true; $('eolNouvelle').disabled = true; return;
       }
-      $('eolOl').innerHTML = '<optgroup label="Organisations locales">' + liste.filter(function (o) { return !o.est_inf; }).map(function (o) { return '<option value="' + o.id + '">JCI ' + esc(o.nom) + '</option>'; }).join('') + '</optgroup>' +
+      $('eolOl').innerHTML = respInf ? liste.map(function (o) { return '<option value="' + o.id + '">INF — formations</option>'; }).join('') : '<optgroup label="Organisations locales">' + liste.filter(function (o) { return !o.est_inf; }).map(function (o) { return '<option value="' + o.id + '">JCI ' + esc(o.nom) + '</option>'; }).join('') + '</optgroup>' +
         (S.role >= 4 ? '<optgroup label="Organes nationaux"><option value="org:inf">Institut National de Formation (Bureau)</option><option value="org:cdn">Comité Directeur National (CDN)</option><option value="org:commission">Commission Nationale de Certification</option>' +
           liste.filter(function (o) { return o.est_inf; }).map(function (o) { return '<option value="' + o.id + '">INF — formations</option>'; }).join('') + '</optgroup>' : '');
       $('eolOl').disabled = S.role < 4;
       var monOl = liste.filter(function (o) { return o.id === S.olId; })[0];
-      if (monOl && monOl.est_inf && S.role >= 4) $('eolOl').value = 'org:inf';
+      if (respInf) $('eolOl').value = liste[0].id;
+      else if (monOl && monOl.est_inf && S.role >= 4) $('eolOl').value = 'org:inf';
       else if (monOl) $('eolOl').value = S.olId;
       chargerOL(); chargerAdhesions();
     });
@@ -2808,7 +2839,7 @@
   var O = window.JCIOrganes, S = null, CPT = [], OLS = [], COMPO = {}, charge = false;
   function c() { return JCIAuth.client(); }
   var esc = O.esc;
-  var LIB = { president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice)', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'SG de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF' };
+  var LIB = { responsable_inf: 'Responsable des formations INF', president_ol: 'Président(e) d\'OL', coordinateur: 'Coordinateur(rice)', admin_contenu: 'Administrateur(rice) de contenu', secretaire_inf: 'SG de l\'INF', president_national: 'Président(e) National(e)', admin_inf: 'Direction de l\'INF' };
   function compte(uid) { return CPT.filter(function (x) { return x.user_id === uid; })[0]; }
   function nomCpt(x) { return '<span class="cpt-av" style="width:28px;height:28px;font-size:.65rem">' + (x.photo_url ? '<img src="' + esc(x.photo_url) + '" alt="">' : esc(O.initiales(x.nom_complet))) + '</span> ' + esc(x.nom_complet || '—'); }
   function msg(t) { $('admMsg').textContent = t || ''; }
