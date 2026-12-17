@@ -951,13 +951,14 @@
                   <th scope="col">Formateur</th>
                   <th scope="col">Grade</th>
                   <th scope="col">Organisation Locale</th>
-                  <th scope="col">Heures validées 2026</th>
+                  <th scope="col">Heures validées <span id="usersAnnee">2026</span></th>
+                  <th scope="col" title="Rapports visés depuis la date d'obtention du grade actuel">Depuis le grade actuel</th>
                   <th scope="col">Statut</th>
                   <th scope="col">Actions</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td colspan="6" style="padding:1.25rem;color:var(--text-soft);font-size:.85rem">Connectez-vous en tant qu'administrateur pour afficher la liste.</td></tr>
+                <tr><td colspan="7" style="padding:1.25rem;color:var(--text-soft);font-size:.85rem">Connectez-vous en tant qu'administrateur pour afficher la liste.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1666,7 +1667,7 @@
     local:    ['Local Alpha (FLα)',     'grade--alpha',    '#C4922A', 3],
     alpha:    ['Alpha (Fα)',            'grade--associe',  '#1D4ED8', 4]
   };
-  var ANNEE = 2026, loaded = false;
+  var ANNEE = new Date().getFullYear(), loaded = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function initiales(nom) {
     var p = String(nom || '').trim().split(/\s+/);
@@ -1674,23 +1675,30 @@
   }
   function message(txt) {
     var tb = document.querySelector('#usersTable tbody');
-    if (tb) tb.innerHTML = '<tr><td colspan="6" style="padding:1.25rem;color:var(--text-soft);font-size:.85rem">' + esc(txt) + '</td></tr>';
+    if (tb) tb.innerHTML = '<tr><td colspan="7" style="padding:1.25rem;color:var(--text-soft);font-size:.85rem">' + esc(txt) + '</td></tr>';
   }
   function charger() {
     var c = window.JCIAuth && JCIAuth.client();
     if (!c) { message('Base de données injoignable (connexion Internet ?).'); return; }
     message('Chargement des formateurs…');
     Promise.all([
-      c.from('formateurs').select('nif, nom_complet, grade, actif, cotisation_a_jour, ol_id'),
+      c.from('formateurs').select('nif, nom_complet, grade, grade_depuis, actif, cotisation_a_jour, ol_id'),
       c.from('organisations_locales').select('id, nom'),
-      c.from('rapports').select('formateur_nif, heures_retenues, date_formation').eq('visa', 'vise')
-        .gte('date_formation', ANNEE + '-01-01').lte('date_formation', ANNEE + '-12-31')
+      c.from('rapports').select('formateur_nif, heures_retenues, date_formation').eq('visa', 'vise').limit(10000)
     ]).then(function (r) {
+      var lab = document.getElementById('usersAnnee'); if (lab) lab.textContent = ANNEE;
       var err = r[0].error || r[1].error || r[2].error;
       if (err) { message('Erreur : ' + err.message); return; }
       var ols = {}; (r[1].data || []).forEach(function (o) { ols[o.id] = o.nom; });
-      var h = {}; (r[2].data || []).forEach(function (x) { h[x.formateur_nif] = (h[x.formateur_nif] || 0) + (Number(x.heures_retenues) || 0); });
       var rows = (r[0].data || []).filter(function (f) { return f.grade; });
+      var depuis = {}; rows.forEach(function (f) { depuis[f.nif] = f.grade_depuis || ''; });
+      var h = {}, hg = {}, debut = ANNEE + '-01-01', fin = ANNEE + '-12-31';
+      (r[2].data || []).forEach(function (x) {
+        var v = Number(x.heures_retenues) || 0, d = x.date_formation || '';
+        if (d >= debut && d <= fin) h[x.formateur_nif] = (h[x.formateur_nif] || 0) + v;
+        if (!depuis[x.formateur_nif] || d >= depuis[x.formateur_nif]) hg[x.formateur_nif] = (hg[x.formateur_nif] || 0) + v;
+      });
+      function hh(v) { return v ? '<strong>' + String(Math.round(v * 10) / 10).replace('.', ',') + ' h</strong>' : '<span style="color:#9CA3AF">—</span>'; }
       rows.sort(function (a, b) {
         var ga = GR[a.grade] ? GR[a.grade][3] : 9, gb = GR[b.grade] ? GR[b.grade][3] : 9;
         return ga - gb || a.nom_complet.localeCompare(b.nom_complet, 'fr');
@@ -1698,7 +1706,8 @@
       var tb = document.querySelector('#usersTable tbody');
       tb.innerHTML = rows.map(function (f) {
         var g = GR[f.grade] || ['—', '', '#6B7280', 9];
-        var heures = h[f.nif] ? '<strong>' + String(Math.round(h[f.nif] * 10) / 10).replace('.', ',') + ' h</strong>' : '<span style="color:#9CA3AF">—</span>';
+        var heures = hh(h[f.nif]);
+        var heuresG = hh(hg[f.nif]) + '<div class="adm-table__sub">' + (f.grade_depuis ? 'depuis le ' + new Date(f.grade_depuis + 'T00:00:00').toLocaleDateString('fr-FR') : '<span title="Renseignez « Grade depuis » dans la fiche">date du grade non renseignée</span>') + '</div>';
         var ol = f.ol_id && ols[f.ol_id] ? (ols[f.ol_id] === 'INF' ? 'INF' : 'JCI ' + ols[f.ol_id]) : '—';
         return '<tr data-grade="' + esc(f.grade) + '" data-status="' + (f.actif ? 'active' : 'inactive') + '" data-tg="' + (f.cotisation_a_jour ? 'ajour' : 'nonajour') + '">' +
           '<td><div style="display:flex;align-items:center"><span class="adm-table__avatar" style="background:' + g[2] + '">' + esc(initiales(f.nom_complet)) + '</span>' +
@@ -1706,10 +1715,11 @@
           '<td><span class="grade ' + g[1] + '">' + g[0] + '</span></td>' +
           '<td>' + esc(ol) + '</td>' +
           '<td>' + heures + '</td>' +
+          '<td>' + heuresG + '</td>' +
           '<td>' + (f.actif ? '<span class="pill pill--green">Actif</span>' : '<span class="pill pill--red">Inactif</span>') +
             (f.cotisation_a_jour ? '<span class="pill pill--green" style="margin-left:.25rem">TG à jour</span>' : '<span class="pill pill--yellow" style="margin-left:.25rem">TG non à jour</span>') + '</td>' +
           '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--ghost" type="button" data-fiche="' + esc(f.nif) + '"' + (ROLE5 ? '' : ' disabled title="Réservé à la Direction de l\'INF"') + '>Modifier</button></div></td></tr>';
-      }).join('') || '<tr><td colspan="6" style="padding:1.25rem">Aucun formateur.</td></tr>';
+      }).join('') || '<tr><td colspan="7" style="padding:1.25rem">Aucun formateur.</td></tr>';
       var n = document.getElementById('usersCount'); if (n) n.textContent = rows.length;
       var s = document.getElementById('userSearch'); if (s) s.dispatchEvent(new Event('input'));
     });
