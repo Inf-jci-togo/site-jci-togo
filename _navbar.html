@@ -14,7 +14,7 @@
   <div class="navbar__inner container">
 
     <!-- ── LOGO ──────────────────────────────────────────────── -->
-    <a href="index.html" class="navbar__logo" aria-label="JCI TOGO Institut National de Formation — Accueil">
+    <a href="inf.html" class="navbar__logo" aria-label="Institut National de Formation — Accueil de l'espace INF">
       <div class="navbar__logo-badge" aria-hidden="true"><img src="assets/img/logo-inf-blanc.png" alt="" width="68" height="42"></div>
       <div class="navbar__logo-text">
         <span class="navbar__logo-name">JCI TOGO</span>
@@ -26,18 +26,13 @@
     <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
       <ul class="navbar__links" role="list">
         <li>
-          <a href="index.html"         class="navbar__link" data-page="index">
-            Accueil
+          <a href="inf.html" class="navbar__link" data-page="inf">
+            Accueil INF
           </a>
         </li>
         <li>
-          <a href="formations.html"    class="navbar__link" data-page="formations">
+          <a href="formations.html" class="navbar__link" data-page="formations">
             Formations
-          </a>
-        </li>
-        <li>
-          <a href="ol.html"            class="navbar__link" data-page="ol">
-            Organisation Locale
           </a>
         </li>
         <li data-auth-min-role="2" hidden>
@@ -46,18 +41,13 @@
           </a>
         </li>
         <li data-auth-min-role="1" hidden>
-          <a href="ressources.html"    class="navbar__link" data-page="ressources">
+          <a href="ressources.html" class="navbar__link" data-page="ressources">
             Ressources
           </a>
         </li>
-        <li>
-          <a href="apropos.html"       class="navbar__link" data-page="apropos">
-            À propos
-          </a>
-        </li>
-        <li>
-          <a href="partenaires.html"   class="navbar__link" data-page="partenaires">
-            Partenaires
+        <li data-auth-min-role="2" hidden>
+          <a href="modules.html" class="navbar__link" data-page="modules">
+            Modules
           </a>
         </li>
       </ul>
@@ -65,6 +55,7 @@
 
     <!-- ── ACTIONS (connexion + burger) ─────────────────────── -->
     <div class="navbar__actions">
+      <div class="navbar__espaces" role="navigation" aria-label="Espaces du site"><a href="index.html" class="navbar__espace">JCI Togo</a><a href="inf.html" class="navbar__espace is-active" aria-current="true">INF</a></div>
       <!-- Bouton connexion desktop -->
       <a href="profil.html"
          class="navbar__btn-login"
@@ -105,21 +96,15 @@
     <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
       <ul class="navbar__drawer-links" role="list">
         <li>
-          <a href="index.html"         class="navbar__drawer-link" data-page="index">
+          <a href="inf.html" class="navbar__drawer-link" data-page="inf">
             <span class="navbar__drawer-icon" aria-hidden="true">⌂</span>
-            Accueil
+            Accueil INF
           </a>
         </li>
         <li>
-          <a href="formations.html"    class="navbar__drawer-link" data-page="formations">
+          <a href="formations.html" class="navbar__drawer-link" data-page="formations">
             <span class="navbar__drawer-icon" aria-hidden="true">◈</span>
             Formations
-          </a>
-        </li>
-        <li>
-          <a href="ol.html"            class="navbar__drawer-link" data-page="ol">
-            <span class="navbar__drawer-icon" aria-hidden="true">◉</span>
-            Organisation Locale
           </a>
         </li>
         <li data-auth-min-role="2" hidden>
@@ -129,21 +114,21 @@
           </a>
         </li>
         <li data-auth-min-role="1" hidden>
-          <a href="ressources.html"    class="navbar__drawer-link" data-page="ressources">
+          <a href="ressources.html" class="navbar__drawer-link" data-page="ressources">
             <span class="navbar__drawer-icon" aria-hidden="true">⊞</span>
             Ressources
           </a>
         </li>
-        <li>
-          <a href="apropos.html"       class="navbar__drawer-link" data-page="apropos">
-            <span class="navbar__drawer-icon" aria-hidden="true">ℹ</span>
-            À propos
+        <li data-auth-min-role="2" hidden>
+          <a href="modules.html" class="navbar__drawer-link" data-page="modules">
+            <span class="navbar__drawer-icon" aria-hidden="true">▤</span>
+            Modules
           </a>
         </li>
         <li>
-          <a href="partenaires.html"   class="navbar__drawer-link" data-page="partenaires">
-            <span class="navbar__drawer-icon" aria-hidden="true">❋</span>
-            Partenaires
+          <a href="index.html" class="navbar__drawer-link" data-page="index">
+            <span class="navbar__drawer-icon" aria-hidden="true">↩</span>
+            JCI Togo
           </a>
         </li>
       </ul>

@@ -947,3 +947,29 @@ body.nav-open {
    § 3.11 Skeleton loaders (cards, tables, profil)
 
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Sélecteur d'espaces : JCI Togo | INF ─────────────────────── */
+.navbar__espaces {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  margin-right: 0.6rem;
+  flex-shrink: 0;
+}
+.navbar__espace {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.75);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+}
+.navbar__espace:hover { color: #fff; text-decoration: none; }
+.navbar__espace.is-active { background: var(--gold, #C4922A); color: #fff; }
+@media (max-width: 1100px) { .navbar__espace { padding: 0.28rem 0.55rem; font-size: 11px; } }
+@media (max-width: 420px)  { .navbar__espaces { display: none; } }
