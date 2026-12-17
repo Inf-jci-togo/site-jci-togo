@@ -56,11 +56,8 @@
       display: flex; align-items: center; justify-content: center;
       gap: .75rem; margin-bottom: 1rem;
     }
-    .login-logo__badge {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: var(--gold); display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0;
-    }
+    .login-logo__badge { height: 56px; display: flex; align-items: center; flex-shrink: 0; }
+    .login-logo__badge img { height: 100%; width: auto; display: block; }
     .login-logo__text { text-align: left; }
     .login-logo__name { display: block; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: #fff; }
     .login-logo__sub  { display: block; font-size: .7rem; color: rgba(255,255,255,.6); letter-spacing: .05em; }
@@ -194,9 +191,7 @@
     <!-- En-tête -->
     <div class="login-card__head">
       <div class="login-logo">
-        <div class="login-logo__badge" aria-hidden="true">
-          <svg viewBox="0 0 38 38" fill="none" width="32" height="32"><circle cx="19" cy="19" r="19" fill="#fff"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11" font-weight="700" fill="#C4922A">JCI</text></svg>
-        </div>
+        <div class="login-logo__badge" aria-hidden="true"><img src="assets/img/logo-inf-blanc.png" alt="" width="90" height="56"></div>
         <div class="login-logo__text">
           <span class="login-logo__name">JCI TOGO</span>
           <span class="login-logo__sub">Institut National de Formation</span>

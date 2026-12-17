@@ -79,23 +79,16 @@
 }
 .navbar__logo:hover { opacity: 0.88; text-decoration: none; }
 
-/* Cercle or avec le monogramme SVG */
+/* Logo officiel de l'INF (version blanche, pour fond marine) */
 .navbar__logo-badge {
-  width       : 38px;
-  height      : 38px;
+  height      : 42px;
   flex-shrink : 0;
-  border-radius: 50%;
-  overflow    : hidden;
-  /* Ombre dorée subtile */
-  box-shadow  : 0 0 0 2px rgba(196,146,42,0.30);
-  transition  : box-shadow var(--transition);
+  display     : flex;
+  align-items : center;
 }
-.navbar__logo:hover .navbar__logo-badge {
-  box-shadow: 0 0 0 3px rgba(196,146,42,0.60);
-}
-.navbar__logo-badge svg {
-  width : 100%;
-  height: 100%;
+.navbar__logo-badge img, .navbar__logo-badge svg {
+  height : 100%;
+  width  : auto;
   display: block;
 }
 
@@ -516,7 +509,7 @@ body.nav-open {
 @media (min-width: 769px) and (max-width: 1100px) {
   .navbar__logo-sub  { display: none; }
   .navbar__logo-name { font-size: 14px; }
-  .navbar__logo-badge{ width: 34px; height: 34px; }
+  .navbar__logo-badge{ height: 38px; }
 
   .navbar__link {
     font-size: 11.5px;
@@ -542,7 +535,7 @@ body.nav-open {
 @media (max-width: 360px) {
   .navbar__logo-name { font-size: 12px; }
   .navbar__logo-sub  { display: none; }
-  .navbar__logo-badge { width: 32px; height: 32px; }
+  .navbar__logo-badge { height: 36px; }
 }
 
 
@@ -616,22 +609,14 @@ body.nav-open {
 .footer__logo:hover { opacity: 0.85; text-decoration: none; }
 
 .footer__logo-badge {
-  width        : 42px;
-  height       : 42px;
-  border-radius: 50%;
-  overflow     : hidden;
+  height       : 68px;
   flex-shrink  : 0;
-  box-shadow   : 0 0 0 2px rgba(196,146,42,0.25),
-                 0 4px 16px rgba(196,146,42,0.20);
-  transition   : box-shadow var(--transition);
+  display      : flex;
+  align-items  : center;
 }
-.footer__logo:hover .footer__logo-badge {
-  box-shadow: 0 0 0 3px rgba(196,146,42,0.50),
-              0 4px 20px rgba(196,146,42,0.30);
-}
-.footer__logo-badge svg {
-  width : 100%;
-  height: 100%;
+.footer__logo-badge img, .footer__logo-badge svg {
+  height : 100%;
+  width  : auto;
   display: block;
 }
 
