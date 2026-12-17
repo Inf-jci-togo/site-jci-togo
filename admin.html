@@ -1897,9 +1897,17 @@
         '<td><strong>' + esc(f.titre || '—') + '</strong><br><span style="font-size:.74rem;color:var(--text-soft)">' + esc(f.code || '') + (f.lieu ? ' · ' + esc(f.lieu) : '') + '</span></td>' +
         '<td>' + esc(olNom(f.ol_id)) + '</td>' +
         '<td style="font-size:.78rem">' + (ret.join(', ') || '<span style="color:var(--text-soft)">aucun retenu</span>') + (f.rapport ? '<br><span class="pill pill--green">rapport reçu</span>' : '') + '</td>' +
-        '<td>' + (dinf ? '<select class="adm-select" data-statut="' + f.id + '">' + Object.keys(STATUTS).map(function (k) { return '<option value="' + k + '"' + (f.statut === k ? ' selected' : '') + '>' + STATUTS[k] + '</option>'; }).join('') + '</select>' : esc(STATUTS[f.statut] || f.statut)) + '</td></tr>';
+        '<td>' + (dinf ? '<select class="adm-select" data-statut="' + f.id + '">' + Object.keys(STATUTS).map(function (k) { return '<option value="' + k + '"' + (f.statut === k ? ' selected' : '') + '>' + STATUTS[k] + '</option>'; }).join('') + '</select>' +
+          '<div class="adm-btn-grp" style="margin-top:.35rem">' + (f.statut !== 'annulee' && f.statut !== 'realisee' ? '<button class="adm-btn adm-btn--ghost" type="button" data-faction="annuler" data-id="' + f.id + '" style="padding:.25rem .6rem">Annuler</button>' : '') +
+          '<button class="adm-btn adm-btn--danger" type="button" data-faction="supprimer" data-id="' + f.id + '" style="padding:.25rem .6rem">Supprimer</button></div>' : esc(STATUTS[f.statut] || f.statut)) + '</td></tr>';
     }).join('') : '<tr><td colspan="5" style="padding:1rem;color:var(--text-soft)">Aucune formation.</td></tr>';
   }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-faction]'); if (!t) return;
+    var id = +t.getAttribute('data-id'), f = formations.filter(function (x) { return x.id === id; })[0]; if (!f) return;
+    window.JCI_ACTION_FORMATION(t.getAttribute('data-faction'), f, chargerFormations);
+  });
 
   /* ── Certifications ──────────────────────────────────────── */
   function chargerCertifs() {
@@ -2346,6 +2354,8 @@
       var act = '<button class="adm-btn adm-btn--ghost" type="button" data-eol="voir" data-id="' + f.id + '">Formateurs & inscrits</button>';
       if (modifiable(f)) act = '<button class="adm-btn adm-btn--ghost" type="button" data-eol="modif" data-id="' + f.id + '">Modifier</button>' + act;
       if (f.statut === 'programmee') act += '<button class="adm-btn adm-btn--success" type="button" data-eol="ouvrir" data-id="' + f.id + '" title="Les formateurs pourront se positionner">Ouvrir le positionnement</button>';
+      if (f.statut !== 'annulee' && f.statut !== 'realisee') act += '<button class="adm-btn adm-btn--ghost" type="button" data-eol="annuler" data-id="' + f.id + '" title="La formation reste dans l\'historique avec la mention Annulée">Annuler</button>';
+      act += '<button class="adm-btn adm-btn--danger" type="button" data-eol="supprimer" data-id="' + f.id + '" title="Pour une formation programmée par erreur">Supprimer</button>';
       return '<tr><td style="white-space:nowrap">' + dateFr(f.date_prevue) + (f.heure_prevue ? '<br><span style="font-size:.75rem;color:var(--text-soft)">' + f.heure_prevue.slice(0, 5) + '</span>' : '') + '</td>' +
         '<td><strong>' + esc(f.titre) + '</strong><br><span style="font-size:.75rem;color:var(--text-soft)">' + esc(f.code || 'sans code') + ' · ' + (TYPES[f.type] || esc(f.type || '')) + (f.en_ligne ? ' · en ligne' : f.lieu ? ' · ' + esc(f.lieu) : '') + (/^https?:\/\//.test(f.lien || '') ? ' · <a href="' + esc(f.lien) + '" target="_blank" rel="noopener">' + (f.en_ligne ? 'lien de connexion' : 'localisation') + '</a>' : '') + '</span></td>' +
         '<td><span class="pill pill--' + st[1] + '">' + st[0] + '</span></td>' +
@@ -2389,6 +2399,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-eol]'); if (!t) return;
     var a = t.getAttribute('data-eol'), id = +t.getAttribute('data-id');
+    if (a === 'annuler' || a === 'supprimer') { window.JCI_ACTION_FORMATION(a, trouver(id), chargerFormations); return; }
     if (a === 'modif') ouvrirForm(trouver(id));
     else if (a === 'voir') ouvrirPanneau(trouver(id));
     else if (a === 'ouvrir') {
@@ -3086,6 +3097,27 @@
   });
   window.__rechargerAdmins = function () { if (S) toutCharger(); };
 })();
+</script>
+<script>
+/* ── Supprimer / annuler une formation (Espace OL et Administration) ── */
+window.JCI_ACTION_FORMATION = function (action, f, apres) {
+  var c = JCIAuth.client(), nom = '« ' + (f.titre || 'formation') + ' »' + (f.code ? ' (' + f.code + ')' : '');
+  function fin(r) { if (r.error) { alert(r.error.message); return false; } if (apres) apres(); return true; }
+  if (action === 'annuler') {
+    var motif = prompt('Annuler la formation ' + nom + ' ?\n\nElle restera dans l\'historique avec la mention « Annulée » et disparaîtra du programme.\n\nMotif de l\'annulation :');
+    if (motif === null) return;
+    if (motif.trim().length < 3) { alert('Le motif de l\'annulation est obligatoire.'); return; }
+    c.rpc('annuler_formation', { p_id: f.id, p_motif: motif.trim() }).then(fin);
+    return;
+  }
+  if (!confirm('Supprimer définitivement la formation ' + nom + ' ?\n\nÀ utiliser pour une formation programmée par erreur. Les positionnements des formateurs sont supprimés avec elle. Son code ne sera pas réutilisé.\n\nCette action est irréversible.')) return;
+  c.rpc('supprimer_formation', { p_id: f.id }).then(function (r) {
+    var m = r.error && /RAPPORTS:(\d+)/.exec(r.error.message);
+    if (!m) { fin(r); return; }
+    if (!confirm(m[1] + ' rapport(s) ont été déposés pour cette formation.\n\nLes supprimer aussi ? Les heures correspondantes seront retirées aux formateurs et des dossiers de certification.')) return;
+    c.rpc('supprimer_formation', { p_id: f.id, p_forcer: true }).then(fin);
+  });
+};
 </script>
 <script>
 /* ── Page À propos : éditeur des textes, chiffres et grandes dates (niveau 4+) ── */
