@@ -744,7 +744,7 @@
     panel.setAttribute('aria-label', 'Notifications');
     panel.setAttribute('aria-modal', 'false');
     panel.style.cssText = [
-      'position:fixed', 'top:calc(64px + 36px + .5rem)', 'right:1rem',
+      'position:fixed', 'top:calc(72px + 36px + .5rem)', 'right:1rem',
       'width:340px', 'max-height:480px',
       'background:#fff', 'border:1px solid #E2E8F0',
       'border-radius:14px', 'box-shadow:0 8px 32px rgba(0,0,0,.15)',
