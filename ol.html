@@ -14,7 +14,7 @@
   <meta name="description" content="Découvrez les 13 Organisations Locales de la JCI Togo réparties sur tout le territoire national, leurs présidents, projets et formateurs INF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -31,13 +31,13 @@
 
   /* ── PAGE HEADER ─────────────────────────────────────────── */
   .ol-header {
-    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #1B1840 60%, #1F3568 100%);
     padding: clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);
     position: relative; overflow: hidden;
   }
   .ol-header::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 55% 75% at 85% 50%, rgba(196,146,42,.09), transparent);
+    background: radial-gradient(ellipse 55% 75% at 85% 50%, rgba(0,151,215,.09), transparent);
     pointer-events: none;
   }
   .breadcrumb { display:flex; align-items:center; gap:.4rem; font-size:.8rem; color:rgba(255,255,255,.5); margin-bottom:1rem; }
@@ -49,14 +49,14 @@
   .ol-header h1 { font-family:var(--font-serif); font-size:clamp(1.9rem,4vw,2.8rem); font-weight:700; color:#fff; margin:0 0 .75rem; line-height:1.15; }
   .ol-header__desc { font-size:clamp(.9rem,1.8vw,1rem); color:rgba(255,255,255,.7); max-width:600px; line-height:1.65; margin:0 0 1.75rem; }
   .ol-kpis { display:flex; flex-wrap:wrap; gap:.75rem; }
-  .ol-kpi { display:flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:rgba(250,247,242,.78); backdrop-filter:blur(4px); }
+  .ol-kpi { display:flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:50px; padding:.45rem 1rem; font-size:.82rem; color:rgba(255,255,255,.78); backdrop-filter:blur(4px); }
   .ol-kpi__dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
   .ol-kpi strong { color:#fff; font-weight:600; }
 
   /* ── FILTER BAR ──────────────────────────────────────────── */
   .filter-bar {
     background: #fff; border-bottom: 1px solid var(--border);
-    padding: .85rem 0; position: sticky; top: 64px; z-index: 90;
+    padding: .85rem 0; position: sticky; top: 72px; z-index: 90;
     box-shadow: 0 2px 12px rgba(0,0,0,.06);
   }
   .filter-bar__inner { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
@@ -146,8 +146,8 @@
 
   .olcard__siege {
     font-size: .65rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-    background: rgba(196,146,42,.12); color: var(--gold-dark);
-    border: 1px solid rgba(196,146,42,.25); border-radius: 5px;
+    background: rgba(0,151,215,.12); color: var(--gold-dark);
+    border: 1px solid rgba(0,151,215,.25); border-radius: 5px;
     padding: .15rem .5rem; margin-left: auto; flex-shrink: 0;
   }
 
@@ -163,7 +163,7 @@
     width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-serif); font-size: .7rem; font-weight: 700;
-    color: #fff; border: 2px solid rgba(196,146,42,.3);
+    color: #fff; border: 2px solid rgba(0,151,215,.3);
   }
   .olcard__president-lbl { font-size: .7rem; color: var(--text-soft); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
   .olcard__president-name { font-size: .85rem; font-weight: 700; color: var(--navy); }
@@ -237,11 +237,11 @@
 
   /* ── CTA REJOINDRE ───────────────────────────────────────── */
   .join-cta {
-    background: linear-gradient(160deg, var(--navy-dark) 0%, #0E2544 60%, #132C52 100%);
+    background: linear-gradient(160deg, var(--navy-dark) 0%, #1B1840 60%, #1F3568 100%);
     padding: clamp(3rem,6vw,5rem) 0;
     position: relative; overflow: hidden;
   }
-  .join-cta::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 70% at 80% 50%, rgba(196,146,42,.1), transparent); pointer-events:none; }
+  .join-cta::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 70% at 80% 50%, rgba(0,151,215,.1), transparent); pointer-events:none; }
   .join-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); align-items: center; position: relative; }
   @media(max-width:860px){ .join-inner { grid-template-columns: 1fr; } }
   .join-cta h2 { font-family: var(--font-serif); font-size: clamp(1.6rem,3.5vw,2.2rem); font-weight: 700; color: #fff; margin: 0 0 .5rem; }
@@ -265,8 +265,8 @@
     width: 100%; box-sizing: border-box;
   }
   .jf-input::placeholder { color: rgba(255,255,255,.35); }
-  .jf-input:focus, .jf-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,146,42,.15); }
-  .jf-select option { background: #1a3a6e; color: #fff; }
+  .jf-input:focus, .jf-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(0,151,215,.15); }
+  .jf-select option { background: #1F4789; color: #fff; }
   .jf-btn {
     width: 100%; padding: .85rem; background: var(--gold); color: #fff;
     border: none; border-radius: 10px; font-size: .92rem; font-weight: 600;
@@ -288,91 +288,49 @@
   .olcard__btn.olcard__btn--cdl:hover{background:var(--navy);color:#fff}
   #cdlModal[hidden]{display:none!important}
 </style>
+  <link rel="stylesheet" href="css/charte.css">
 </head>
 <body>
 
 <!-- ── NAVBAR ─────────────────────────────────────────────── -->
 <header class="navbar" id="navbar" role="banner">
   <div class="navbar__inner container">
-    <a href="index.html" class="navbar__logo" aria-label="JCI Togo — Accueil">
-      <div class="navbar__logo-badge" aria-hidden="true"><img src="assets/img/logo-jci-togo-blanc.png" alt="" width="86" height="42"></div>
-      <div class="navbar__logo-text"><span class="navbar__logo-name">JCI TOGO</span>
-        <span class="navbar__logo-sub">Jeune Chambre Internationale du Togo</span></div>
-    </a>
+    <a href="index.html" class="navbar__logo" aria-label="JCI Togo, accueil"><img class="navbar__logo-img" src="assets/img/logo-jci-togo.png" alt="" width="95" height="46"></a>
     <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
       <ul class="navbar__links" role="list">
-        <li>
-          <a href="index.html" class="navbar__link" data-page="index">
-            Accueil
-          </a>
-        </li>
-        <li>
-          <a href="apropos.html" class="navbar__link" data-page="apropos">
-            À propos
-          </a>
-        </li>
-        <li>
-          <a href="ol.html" class="navbar__link" data-page="ol">
-            Organisations Locales
-          </a>
-        </li>
-        <li>
-          <a href="partenaires.html" class="navbar__link" data-page="partenaires">
-            Partenaires
-          </a>
-        </li>
+        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="ol.html" class="navbar__link" data-page="ol">Organisations Locales</a></li>
+        <li><a href="evenements.html" class="navbar__link" data-page="evenements">Événements</a></li>
+        <li><a href="actualites.html" class="navbar__link" data-page="actualites">Actualités</a></li>
+        <li><a href="formations.html" class="navbar__link" data-page="formations">Formations</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
       </ul>
     </nav>
     <div class="navbar__actions">
-      <div class="navbar__espaces" role="navigation" aria-label="Espaces du site"><a href="index.html" class="navbar__espace is-active" aria-current="true">JCI Togo</a><a href="inf.html" class="navbar__espace">INF</a></div>
-      <a href="profil.html" class="navbar__btn-login" aria-label="Espace formateur">
-        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
-        Se connecter
-      </a>
+      <a href="inf.html" class="navbar__espace-lien" data-auth-min-role="2" hidden>Espace INF</a>
+      <a href="login.html" class="navbar__btn-login" aria-label="Se connecter">Se connecter</a>
       <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
-        <span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span><span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
+        <span class="navbar__hamburger-line" aria-hidden="true"></span>
       </button>
     </div>
   </div>
-  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu mobile">
     <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
       <ul class="navbar__drawer-links" role="list">
-        <li>
-          <a href="index.html" class="navbar__drawer-link" data-page="index">
-            <span class="navbar__drawer-icon" aria-hidden="true">⌂</span>
-            Accueil
-          </a>
-        </li>
-        <li>
-          <a href="apropos.html" class="navbar__drawer-link" data-page="apropos">
-            <span class="navbar__drawer-icon" aria-hidden="true">ℹ</span>
-            À propos
-          </a>
-        </li>
-        <li>
-          <a href="ol.html" class="navbar__drawer-link" data-page="ol">
-            <span class="navbar__drawer-icon" aria-hidden="true">◉</span>
-            Organisations Locales
-          </a>
-        </li>
-        <li>
-          <a href="partenaires.html" class="navbar__drawer-link" data-page="partenaires">
-            <span class="navbar__drawer-icon" aria-hidden="true">❋</span>
-            Partenaires
-          </a>
-        </li>
-        <li>
-          <a href="inf.html" class="navbar__drawer-link" data-page="inf">
-            <span class="navbar__drawer-icon" aria-hidden="true">◈</span>
-            INF — Formations
-          </a>
-        </li>
+        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
+        <li><a href="ol.html" class="navbar__drawer-link" data-page="ol">Organisations Locales</a></li>
+        <li><a href="evenements.html" class="navbar__drawer-link" data-page="evenements">Événements</a></li>
+        <li><a href="actualites.html" class="navbar__drawer-link" data-page="actualites">Actualités</a></li>
+        <li><a href="formations.html" class="navbar__drawer-link" data-page="formations">Formations</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__drawer-link" data-page="ressources">Ressources</a></li>
+        <li><a href="contact.html" class="navbar__drawer-link" data-page="contact">Contact</a></li>
+        <li data-auth-min-role="2" hidden><a href="inf.html" class="navbar__drawer-link">Espace INF</a></li>
       </ul>
     </nav>
-    <div class="navbar__drawer-footer">
-      <a href="profil.html" class="navbar__drawer-cta"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>Se connecter à la plateforme</a>
-      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
-    </div>
+    <div class="navbar__drawer-footer"><a href="profil.html" class="navbar__drawer-cta"><svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg> Mon espace</a></div>
   </div>
 </header>
 <div class="navbar-spacer" aria-hidden="true"></div>
@@ -1069,7 +1027,7 @@
       </div>
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
-            <li><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+            <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
   </div></div></div>
@@ -1177,10 +1135,10 @@
 <script src="js/auth.js"></script>
 <script src="js/stats.js"></script>
 <script src="js/organes.js"></script>
-<div id="cdlModal" hidden role="dialog" aria-modal="true" aria-labelledby="cdlTitre" style="position:fixed;inset:0;background:rgba(11,31,58,.6);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:5vh 1rem;overflow:auto">
-  <div style="background:#FAF7F2;border-radius:14px;max-width:900px;width:100%;padding:1.5rem 1.75rem;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+<div id="cdlModal" hidden role="dialog" aria-modal="true" aria-labelledby="cdlTitre" style="position:fixed;inset:0;background:rgba(19,15,45,.6);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:5vh 1rem;overflow:auto">
+  <div style="background:#F5FAFD;border-radius:14px;max-width:900px;width:100%;padding:1.5rem 1.75rem;box-shadow:0 20px 60px rgba(0,0,0,.3)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:1rem">
-      <h2 id="cdlTitre" style="margin:0;font-family:var(--font-serif,'Cormorant Garamond',serif);color:#0B1F3A;font-size:1.5rem">Comité Directeur Local</h2>
+      <h2 id="cdlTitre" style="margin:0;font-family:var(--font-serif);color:#130F2D;font-size:1.5rem">Comité Directeur Local</h2>
       <button type="button" data-cdl-fermer aria-label="Fermer" style="border:0;background:none;font-size:1.8rem;line-height:1;cursor:pointer;color:#6B7280">×</button>
     </div>
     <div id="cdlCorps"></div>

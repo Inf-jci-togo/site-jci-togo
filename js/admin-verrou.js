@@ -15,19 +15,19 @@
   var css = document.createElement('style');
   css.textContent =
     'body.adm-verrouille > *:not(.adm-verrou){visibility:hidden!important}' +
-    '.adm-verrou{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,31,58,.92)}' +
+    '.adm-verrou{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(19,15,45,.92)}' +
     '.adm-verrou[hidden]{display:none}' +
-    '.adm-verrou__box{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:1.6rem 1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--font-sans,"DM Sans",sans-serif);color:#0B1F3A}' +
-    '.adm-verrou__titre{font-family:var(--font-serif,"Cormorant Garamond",serif);font-size:1.5rem;font-weight:700;margin:0 0 .35rem}' +
+    '.adm-verrou__box{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:1.6rem 1.5rem;box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--font-sans,"DM Sans",sans-serif);color:#130F2D}' +
+    '.adm-verrou__titre{font-family:var(--font-serif);font-size:1.5rem;font-weight:700;margin:0 0 .35rem}' +
     '.adm-verrou__txt{font-size:.85rem;color:#5b6475;margin:0 0 1rem;line-height:1.5}' +
-    '.adm-verrou input{width:100%;box-sizing:border-box;padding:.65rem .8rem;border:1.5px solid rgba(11,31,58,.2);border-radius:8px;font:inherit;font-size:.95rem;margin-bottom:.6rem}' +
-    '.adm-verrou input:focus{outline:none;border-color:#C4922A}' +
+    '.adm-verrou input{width:100%;box-sizing:border-box;padding:.65rem .8rem;border:1.5px solid rgba(19,15,45,.2);border-radius:8px;font:inherit;font-size:.95rem;margin-bottom:.6rem}' +
+    '.adm-verrou input:focus{outline:none;border-color:#0097D7}' +
     '.adm-verrou__actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}' +
-    '.adm-verrou__btn{flex:1;padding:.65rem 1rem;border-radius:8px;border:0;font:inherit;font-weight:600;cursor:pointer;background:#0B1F3A;color:#fff}' +
-    '.adm-verrou__btn--ghost{background:#FAF7F2;color:#0B1F3A;border:1px solid rgba(11,31,58,.15)}' +
+    '.adm-verrou__btn{flex:1;padding:.65rem 1rem;border-radius:8px;border:0;font:inherit;font-weight:600;cursor:pointer;background:#130F2D;color:#fff}' +
+    '.adm-verrou__btn--ghost{background:#F5FAFD;color:#130F2D;border:1px solid rgba(19,15,45,.15)}' +
     '.adm-verrou__err{min-height:1.2em;font-size:.8rem;color:#B91C1C;margin:.2rem 0 0}' +
-    '.adm-verrou__lien{display:inline-block;margin-top:.8rem;font-size:.78rem;color:#C4922A}' +
-    '.adm-verrou__compte{font-size:2.6rem;font-weight:700;color:#C4922A;text-align:center;margin:.2rem 0 .8rem;font-variant-numeric:tabular-nums}';
+    '.adm-verrou__lien{display:inline-block;margin-top:.8rem;font-size:.78rem;color:#0097D7}' +
+    '.adm-verrou__compte{font-size:2.6rem;font-weight:700;color:#0097D7;text-align:center;margin:.2rem 0 .8rem;font-variant-numeric:tabular-nums}';
   document.head.appendChild(css);
 
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }

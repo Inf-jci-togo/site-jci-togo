@@ -56,7 +56,7 @@
   /* Conditions du grade visé et niveau de remplissage (même calcul que la page Certification) */
   function barre(v, min) {
     var pc = min ? Math.min(100, Math.round((v / min) * 100)) : 100, ok = v >= min;
-    return '<div class="com-barre"><span style="width:' + pc + '%;background:' + (ok ? '#16A34A' : '#C4922A') + '"></span></div>';
+    return '<div class="com-barre"><span style="width:' + pc + '%;background:' + (ok ? '#16A34A' : '#0097D7') + '"></span></div>';
   }
   function ligneCond(ok, libelle, detail, barreHtml) {
     var ic = ok === true ? '<span class="com-ic com-ic--ok" title="Remplie">✓</span>' : ok === false ? '<span class="com-ic com-ic--non" title="Non remplie">✕</span>' : '<span class="com-ic com-ic--av" title="À vérifier">?</span>';

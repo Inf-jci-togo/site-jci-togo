@@ -756,8 +756,8 @@
     var header = document.createElement('div');
     header.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-bottom:1px solid #E2E8F0';
     header.innerHTML =
-      '<strong style="font-size:.88rem;color:#0B1F3A">Notifications</strong>' +
-      '<button id="notifMarkAll" style="font-size:.72rem;color:#C4922A;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600">Tout marquer lu</button>';
+      '<strong style="font-size:.88rem;color:#130F2D">Notifications</strong>' +
+      '<button id="notifMarkAll" style="font-size:.72rem;color:#0097D7;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600">Tout marquer lu</button>';
     panel.appendChild(header);
 
     /* Liste */
@@ -774,7 +774,7 @@
           'border-bottom:1px solid #F1F5F9',
           'cursor:pointer',
           'transition:background .12s',
-          n.lu ? 'opacity:.6' : 'background:rgba(196,146,42,.04)'
+          n.lu ? 'opacity:.6' : 'background:rgba(0,151,215,.04)'
         ].join(';');
 
         var dotColor = { success:'#16A34A', error:'#DC2626', warning:'#D97706', info:'#3B82F6' }[n.type] || '#3B82F6';
@@ -782,14 +782,14 @@
           '<div style="display:flex;align-items:flex-start;gap:.6rem">' +
             (!n.lu ? '<span style="width:8px;height:8px;border-radius:50%;background:' + dotColor + ';flex-shrink:0;margin-top:.35rem" aria-hidden="true"></span>' : '<span style="width:8px;flex-shrink:0"></span>') +
             '<div>' +
-              '<div style="font-size:.8rem;font-weight:600;color:#0B1F3A;margin-bottom:.15rem">' + n.titre + '</div>' +
+              '<div style="font-size:.8rem;font-weight:600;color:#130F2D;margin-bottom:.15rem">' + n.titre + '</div>' +
               '<div style="font-size:.76rem;color:#475569;line-height:1.4">' + n.message + '</div>' +
               '<div style="font-size:.68rem;color:#94A3B8;margin-top:.25rem">' + _formatDate(n.date) + '</div>' +
             '</div>' +
           '</div>';
 
         li.addEventListener('mouseenter', function () { li.style.background = '#F8FAFC'; });
-        li.addEventListener('mouseleave', function () { li.style.background = n.lu ? '' : 'rgba(196,146,42,.04)'; });
+        li.addEventListener('mouseleave', function () { li.style.background = n.lu ? '' : 'rgba(0,151,215,.04)'; });
         li.addEventListener('click', function () {
           _api('PUT', '/notifications/' + n.id + '/read');
           n.lu = true;
@@ -927,7 +927,7 @@
       ].join(';');
       notifBtn.innerHTML =
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>' +
-        '<span data-notif-badge hidden style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;background:#DC2626;border-radius:50px;font-size:.58rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid #0B1F3A"></span>';
+        '<span data-notif-badge hidden style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;background:#DC2626;border-radius:50px;font-size:.58rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid #130F2D"></span>';
       notifBtn.addEventListener('mouseenter', function () { notifBtn.style.color = '#fff'; });
       notifBtn.addEventListener('mouseleave', function () { notifBtn.style.color = 'rgba(255,255,255,.7)'; });
       notifBtn.addEventListener('click', toggleNotifPanel);

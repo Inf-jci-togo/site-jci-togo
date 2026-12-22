@@ -48,7 +48,7 @@
    */
   var GRADES = Object.freeze({
     ALPHA     : { key: 'alpha',    label: 'Formateur Alpha (Fα)',                 hours: 0,  color: '#1D4ED8' },
-    LOCAL     : { key: 'local',    label: 'Formateur Local Alpha (FLα)',          hours: 25, color: '#C4922A' },
+    LOCAL     : { key: 'local',    label: 'Formateur Local Alpha (FLα)',          hours: 25, color: '#0097D7' },
     NATIONAL  : { key: 'national', label: 'Formateur National Alpha (FNα)',       hours: 30, color: '#7C3AED' },
     FIJ       : { key: 'fij',      label: 'Formateur International Junior (FIJ)', hours: 30, color: '#EA580C' },
     FIS       : { key: 'fis',      label: 'Formateur International Sénior (FIS)', hours: 40, color: '#C2410C' }
@@ -143,6 +143,8 @@
       'ressources.html'   : ROLES.MEMBRE,
       'certification.html': ROLES.FORMATEUR,
       'commission.html'   : ROLES.FORMATEUR,
+      'inf.html'          : ROLES.FORMATEUR,
+      'modules.html'      : ROLES.FORMATEUR,
       'admin.html'        : ROLES.COORDINATEUR
     }
   });

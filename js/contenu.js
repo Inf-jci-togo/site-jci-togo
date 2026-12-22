@@ -226,7 +226,52 @@
   "texte": "La présente plateforme web est mise en ligne, permettant aux formateurs de gérer leur profil, leurs formations et leur certification entièrement en ligne."
  }
 ];
-  var DEFAUTS = {}; GROUPES.forEach(function (g) { g.champs.forEach(function (c) { DEFAUTS[c.cle] = c.defaut; }); });
+  /* Page d'accueil : textes et photos (Administration → Contenu du site → Page d'accueil) */
+  var ACCUEIL = [
+ {
+  "cle": "accueil.titre",
+  "libelle": "Titre sur la photo",
+  "type": "court",
+  "defaut": "Des jeunes citoyens actifs au service du Togo",
+  "max": 90
+ },
+ {
+  "cle": "accueil.phrase",
+  "libelle": "Phrase sous le titre",
+  "type": "long",
+  "defaut": "La JCI Togo offre aux jeunes de 18 à 40 ans des opportunités de développer leur leadership et de créer des changements positifs.",
+  "max": 300
+ },
+ {
+  "cle": "accueil.citation",
+  "libelle": "Citation du Président (sans guillemets)",
+  "type": "long",
+  "defaut": "Un leader ne se mesure pas seulement à ce qu'il accomplit, mais aux valeurs qui guident chacun de ses choix.",
+  "max": 400
+ },
+ {
+  "cle": "accueil.president",
+  "libelle": "Nom du Président",
+  "type": "court",
+  "defaut": "Hodabalo AKATITO",
+  "max": 80
+ },
+ {
+  "cle": "accueil.fonction",
+  "libelle": "Fonction",
+  "type": "court",
+  "defaut": "Président National 2027",
+  "max": 80
+ },
+ {
+  "cle": "accueil.mot",
+  "libelle": "Mot du Président (texte complet, une ligne vide entre deux paragraphes)",
+  "type": "paragraphes",
+  "defaut": "Chers membres, formateurs et partenaires, c'est avec fierté que je vous accueille sur la plateforme de l'Institut National de Formation de la Jeune Chambre Internationale Togo, en ce début de mandat 2027.\n\nNotre thème, « Guider par nos valeurs », nous rappelle que la foi, la fraternité, le service à l'humanité et le respect de la personne ne sont pas que des mots de notre Credo : ils doivent orienter notre manière de diriger, de former et de servir nos communautés.\n\nL'INF, sous la direction de Kokou Jean-Pierre AGONGLOVI, en est le premier relais. Avec nos 148 formateurs actifs répartis dans les 13 Organisations Locales, nous voulons offrir à chaque membre un parcours de formation exigeant, accessible et fidèle à ces valeurs.",
+  "max": 8000
+ }
+];
+  var DEFAUTS = {}; ACCUEIL.forEach(function (c) { DEFAUTS[c.cle] = c.defaut; }); GROUPES.forEach(function (g) { g.champs.forEach(function (c) { DEFAUTS[c.cle] = c.defaut; }); });
   DEFAUTS['apropos.dates'] = JSON.stringify(DATES);
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -241,6 +286,8 @@
         var s2 = st; if (ps.length > 1 && i < ps.length - 1 && /margin:0(;|$)/.test(st)) s2 = st.replace(/margin:0(;|$)/, 'margin:0 0 1rem$1');
         return '<p' + (cls ? ' class="' + esc(cls) + '"' : '') + (s2 ? ' style="' + esc(s2) + '"' : '') + '>' + gras(x).replace(/\n/g, '<br>') + '</p>';
       }).join('');
+    } else if (f === 'image') {
+      if (/^https:\/\//.test(v)) { el.src = v; el.hidden = false; }
     } else if (f === 'lignes') {
       el.innerHTML = String(v).split('\n').map(function (x) { return gras(x.trim()); }).filter(Boolean).join('<br>');
     } else if (f === 'valeurs') {
@@ -268,7 +315,7 @@
     });
   }
 
-  global.JCI_CONTENU = { GROUPES: GROUPES, DATES: DATES, DEFAUTS: DEFAUTS };
+  global.JCI_CONTENU = { ACCUEIL: ACCUEIL, GROUPES: GROUPES, DATES: DATES, DEFAUTS: DEFAUTS };
 
   if (document.querySelector('[data-contenu]')) {
     var essai = 0;

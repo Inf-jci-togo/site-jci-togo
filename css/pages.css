@@ -30,8 +30,8 @@
 ::-webkit-scrollbar-thumb:hover  { background: #94A3B8; }
 
 /* ── Sélection de texte ────────────────────────────────────── */
-::selection      { background: rgba(196, 146, 42, .22); color: inherit; }
-::-moz-selection { background: rgba(196, 146, 42, .22); color: inherit; }
+::selection      { background: rgba(0,151,215, .22); color: inherit; }
+::-moz-selection { background: rgba(0,151,215, .22); color: inherit; }
 
 /* ── Focus visible (accessibilité clavier) ─────────────────── */
 :focus-visible {
@@ -162,11 +162,11 @@ blockquote.stylized cite {
 code:not([class]) {
   font-family: 'Courier New', Courier, monospace;
   font-size: .82em;
-  background: rgba(196, 146, 42, .1);
+  background: rgba(0,151,215, .1);
   color: var(--gold-dark);
   padding: .1em .4em;
   border-radius: 4px;
-  border: 1px solid rgba(196, 146, 42, .2);
+  border: 1px solid rgba(0,151,215, .2);
 }
 
 /* ── Listes stylisées (class .list--check) ─────────────────── */
@@ -191,7 +191,7 @@ code:not([class]) {
   flex-shrink: 0;
   width: 18px; height: 18px;
   border-radius: 50%;
-  background: rgba(22, 163, 74, .12);
+  background: rgba(22,163,74, .12);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
   background-size: 11px;
   background-repeat: no-repeat;
@@ -211,7 +211,7 @@ code:not([class]) {
 
 /* ── Surbrillance de terme ──────────────────────────────────── */
 mark.highlight {
-  background: rgba(196, 146, 42, .18);
+  background: rgba(0,151,215, .18);
   color: var(--navy-dark);
   padding: .05em .3em;
   border-radius: 3px;
@@ -287,12 +287,12 @@ mark.highlight {
   border-radius: 50px;
   vertical-align: middle;
   margin-left: .4rem;
-  box-shadow: 0 2px 6px rgba(196,146,42,.4);
+  box-shadow: 0 2px 6px rgba(0,151,215,.4);
   animation: badgePulse 2s ease infinite;
 }
 @keyframes badgePulse {
-  0%, 100% { box-shadow: 0 2px 6px rgba(196,146,42,.4); }
-  50%       { box-shadow: 0 2px 12px rgba(196,146,42,.7); }
+  0%, 100% { box-shadow: 0 2px 6px rgba(0,151,215,.4); }
+  50%       { box-shadow: 0 2px 12px rgba(0,151,215,.7); }
 }
 
 /* ── Bouton "Retour en haut" ────────────────────────────────── */
@@ -309,7 +309,7 @@ mark.highlight {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(11,31,58,.35);
+  box-shadow: 0 4px 16px rgba(19,15,45,.35);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity .25s, transform .25s, background .15s;
@@ -351,8 +351,8 @@ mark.highlight {
   color: var(--text-soft);
   white-space: nowrap;
 }
-.tag--gold    { background: rgba(196,146,42,.1); border-color: rgba(196,146,42,.25); color: var(--gold-dark); }
-.tag--navy    { background: rgba(11,31,58,.07);  border-color: rgba(11,31,58,.15);   color: var(--navy); }
+.tag--gold    { background: rgba(0,151,215,.1); border-color: rgba(0,151,215,.25); color: var(--gold-dark); }
+.tag--navy    { background: rgba(19,15,45,.07);  border-color: rgba(19,15,45,.15);   color: var(--navy); }
 .tag--green   { background: rgba(22,163,74,.1);  border-color: rgba(22,163,74,.2);   color: #15803D; }
 .tag--red     { background: rgba(220,38,38,.1);  border-color: rgba(220,38,38,.2);   color: #B91C1C; }
 
@@ -412,7 +412,7 @@ mark.highlight {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(196,146,42,.04), transparent);
+  background: linear-gradient(135deg, rgba(0,151,215,.04), transparent);
   opacity: 0;
   transition: opacity .25s;
   pointer-events: none;
@@ -426,7 +426,7 @@ mark.highlight {
 }
 .fcard:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 32px rgba(11,31,58,.12);
+  box-shadow: 0 12px 32px rgba(19,15,45,.12);
 }
 .fcard:hover .fcard__title {
   color: var(--gold-dark);
@@ -441,7 +441,7 @@ mark.highlight {
 .fcard[data-theme="leadership"]      .fcard__theme-bar { background: linear-gradient(90deg,#1D4ED8,#60A5FA); }
 .fcard[data-theme="communication"]   .fcard__theme-bar { background: linear-gradient(90deg,#7C3AED,#A78BFA); }
 .fcard[data-theme="entrepreneuriat"] .fcard__theme-bar { background: linear-gradient(90deg,#D97706,#FBBf24); }
-.fcard[data-theme="management"]      .fcard__theme-bar { background: linear-gradient(90deg,#0B1F3A,#3B82F6); }
+.fcard[data-theme="management"]      .fcard__theme-bar { background: linear-gradient(90deg,#130F2D,#3B82F6); }
 .fcard[data-theme="developpement"]   .fcard__theme-bar { background: linear-gradient(90deg,#059669,#34D399); }
 .fcard[data-theme="pedagogie"]       .fcard__theme-bar { background: linear-gradient(90deg,#0891B2,#38BDF8); }
 
@@ -530,7 +530,7 @@ mark.highlight {
 }
 .grade-badge--associe  { color: #1D4ED8; background: rgba(29,78,216,.08); }
 .grade-badge--actif    { color: #059669; background: rgba(5,150,105,.08); }
-.grade-badge--alpha    { color: var(--gold-dark); background: rgba(196,146,42,.1); }
+.grade-badge--alpha    { color: var(--gold-dark); background: rgba(0,151,215,.1); }
 .grade-badge--national { color: #7C3AED; background: rgba(124,58,237,.08); }
 .grade-badge--intl     { color: #C2410C; background: rgba(194,65,12,.08); }
 
@@ -557,8 +557,8 @@ mark.highlight {
 
 /* ── Certificat (carte de grade obtenu) ─────────────────────── */
 .cert-card {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, #1a3a6e 100%);
-  border: 1px solid rgba(196,146,42,.3);
+  background: linear-gradient(135deg, var(--navy-dark) 0%, #1F4789 100%);
+  border: 1px solid rgba(0,151,215,.3);
   border-radius: 16px;
   padding: 1.5rem;
   position: relative;
@@ -572,13 +572,13 @@ mark.highlight {
   right: -20%;
   width: 200px; height: 200px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(196,146,42,.12), transparent 70%);
+  background: radial-gradient(circle, rgba(0,151,215,.12), transparent 70%);
   pointer-events: none;
 }
 .cert-card__seal {
   width: 56px; height: 56px;
   border-radius: 50%;
-  background: rgba(196,146,42,.15);
+  background: rgba(0,151,215,.15);
   border: 2px solid var(--gold);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 1rem;
@@ -596,7 +596,7 @@ mark.highlight {
 }
 
 /* ── Historique de sessions (tableau profil) ─────────────────── */
-.session-row:hover td { background: rgba(196,146,42,.04); }
+.session-row:hover td { background: rgba(0,151,215,.04); }
 .session-hours {
   font-family: var(--font-serif);
   font-size: 1.1rem;

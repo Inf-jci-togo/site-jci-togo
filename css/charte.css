@@ -1,0 +1,107 @@
+/* ===================================================================
+   JCI TOGO : charte graphique appliquée à toutes les pages
+   Bleu JCI #0097D7, bleu nuit #130F2D, marine #1F4789, turquoise #57BCBC
+   Chargée en dernier sur chaque page.
+   =================================================================== */
+body:has(.navbar) { background: #fff; }
+.navbar { height: 72px; background-color: #fff; border-bottom: 1px solid #E3EBEF; }
+.navbar::after, .footer::before { display: none; }
+.navbar--scrolled { box-shadow: 0 2px 14px rgba(19,15,45,.08); }
+.navbar-spacer { height: 72px; }
+.navbar__inner { gap: clamp(1rem, 2vw, 1.9rem); }
+.navbar__logo-img { display: block; height: 46px; width: auto; }
+.navbar__nav { justify-content: flex-start; }
+.navbar__links { gap: clamp(.9rem, 1.7vw, 1.5rem); }
+.navbar__link, .navbar__link:hover { padding: .6rem 0; background: none; color: #130F2D; font: 500 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.navbar__link:hover, .navbar__link.is-active { color: #1F4789; }
+.navbar__link::after { left: 0; right: auto; bottom: 0; width: 100%; height: 2px; background: #0097D7; transform: scaleX(0); transform-origin: left; }
+.navbar__link:hover::after, .navbar__link.is-active::after { width: 100%; left: 0; transform: scaleX(1); }
+.navbar__espace-lien { display: inline-flex; align-items: center; min-height: 42px; padding: 0 1.05rem; box-sizing: border-box; border: 1px solid #0097D7; border-radius: 6px; color: #1F4789; font: 600 15px/1 var(--font-body); text-decoration: none; white-space: nowrap; }
+.navbar__espace-lien:hover { background: #EAF6FC; text-decoration: none; }
+.navbar__espace-lien[hidden] { display: none; }
+.navbar__btn-login, .navbar__btn-login:hover { min-height: 42px; padding: 0 1.1rem; box-sizing: border-box; border: 0; border-radius: 6px; background: #0097D7; color: #130F2D; font: 600 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; transform: none; box-shadow: none; }
+.navbar__btn-login:hover { background: #33ACDF; }
+.navbar__hamburger { width: 44px; height: 44px; }
+.navbar__hamburger:hover { background: #F3F9FC; }
+.navbar__hamburger-line, .navbar__hamburger.is-open .navbar__hamburger-line { background-color: #130F2D; }
+.navbar__drawer { top: 72px; background-color: #fff; border-top-color: #E3EBEF; }
+.navbar__drawer.is-open { box-shadow: 0 16px 32px rgba(19,15,45,.14); }
+.navbar__drawer-link { color: #130F2D; border-color: #E3EBEF; }
+.navbar__drawer-link:hover, .navbar__drawer-link.is-active { color: #1F4789; background: #F3F9FC; }
+.navbar__drawer-cta, .navbar__drawer-cta:hover { background: #0097D7; color: #130F2D; border-radius: 6px; }
+@media (max-width: 1180px) {
+  .navbar__nav { display: none; }
+  .navbar__hamburger { display: flex; }
+  .navbar__actions { margin-left: auto; }
+}
+@media (max-width: 768px) { .navbar__actions .navbar__espace-lien { display: none; } }
+
+.btn-primary, .btn-outline { border-radius: 6px; }
+.btn-primary, .btn-primary:hover { color: #130F2D; }
+
+/* ── Accueils (JCI Togo et INF) ───────────────────────────────── */
+.hero { background: #F3F9FC; min-height: 0; display: block; }
+.hero::before, .hero::after { display: none; }
+.hero__body { display: block; min-height: 0; padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); text-align: center; }
+.hero__content { max-width: 760px; margin: 0 auto; }
+.hero__title { color: var(--navy); font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.12; }
+.hero__title em { color: inherit; font-style: normal; font-weight: inherit; }
+.hero__subtitle { color: var(--text-soft); max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero__actions { justify-content: center; }
+.hero__stats { background: #fff; border: 0; border-bottom: 1px solid rgba(19,15,45,.07); }
+.hero__stat + .hero__stat::before { background: rgba(19,15,45,.1); }
+.hero__stat-number { color: var(--navy); }
+.hero__stat-label { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .92rem; }
+
+/* ── Sections ─────────────────────────────────────────────────── */
+.section { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.btn-primary::before { display: none; }
+.btn-primary:hover, .btn-outline:hover { transform: none; box-shadow: none; }
+.btn-primary:hover { background: var(--gold-dark); }
+
+.hero__deco, .hero__scroll { display: none; }
+.hero__quote, .hero blockquote { border: 0; padding: 0; margin-left: auto; margin-right: auto; color: #1F4789; }
+.hero__theme { justify-content: center; border: 0; padding: 0; }
+.hero__theme-label { display: none; }
+.hero__theme-text { color: #1F4789; font-style: normal; font-weight: 600; }
+.hero__eyebrow { background: #DDF1FA; border-color: #BFE5F5; color: #1F4789; }
+.hero .btn-outline--light, .hero .btn-outline--light:hover { border-color: #B9C6CE; color: #130F2D; background: #fff; }
+.status-chips { flex-wrap: wrap; }
+@media (max-width: 768px) { .status-chips { flex: 1 1 100%; min-width: 0; } }
+
+/* ── En-têtes des autres pages ────────────────────────────────── */
+.ap-header, .ol-header, .part-header, .page-header, .cert-header, .res-header, .mod-header {
+  background: #F3F9FC; color: var(--text);
+  padding: clamp(2rem, 4vw, 3rem) 0;
+  border-bottom: 1px solid rgba(19,15,45,.07);
+}
+.ap-header::before, .ol-header::before, .part-header::before, .page-header::before,
+.cert-header::before, .res-header::before, .mod-header::before { display: none; }
+.ap-header h1, .ol-header h1, .part-header h1, .cert-header h1, .res-header h1, .mod-header h1,
+.page-header__title { color: var(--navy); }
+.page-header__title em, .cert-header h1 em { color: inherit; font-style: normal; font-weight: inherit; }
+.ap-header__desc, .ol-header__desc, .part-header__desc, .page-header__desc,
+.cert-header__desc, .res-header__desc, .mod-header__desc { color: var(--text-soft); }
+.ap-eyebrow, .ol-eyebrow, .part-eyebrow, .page-header__eyebrow,
+.cert-header__eyebrow, .res-header__eyebrow, .mod-header__eyebrow { display: none; }
+.breadcrumb, .mod-header .breadcrumb,
+.breadcrumb a, .mod-header .breadcrumb a, .breadcrumb__item { color: var(--muted); }
+.breadcrumb a:hover, .breadcrumb__item:hover, .breadcrumb__item--current { color: var(--gold-dark); }
+.breadcrumb__sep { color: rgba(19,15,45,.3); }
+.ap-kpi, .ol-kpi, .part-kpi { background: none; border: 0; padding: 0; color: var(--text-soft); }
+.ap-kpi strong, .ol-kpi strong, .part-kpi strong, .ap-kpi span, .ol-kpi span { color: var(--navy); }
+.ap-kpis, .ol-kpis, .part-kpis { gap: .5rem 1.75rem; }
+.ap-kpi__dot, .ol-kpi__dot, .part-kpi__dot { display: none; }
+.kpi__value { color: var(--navy); }
+.kpi__label { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+
+/* ── Cartes ───────────────────────────────────────────────────── */
+.stat-card { box-shadow: none; }
+.stat-card__icon { display: none; }
+.olcard { box-shadow: none; }
+.olcard:hover { transform: none; }
+
+
+/* ── Pied de page ─────────────────────────────────────────────── */
+.footer { background-color: #130F2D; }
+.footer__logo-text { display: none; }

@@ -1,0 +1,133 @@
+/* JCI TOGO : pages publiques (accueil, actualités, événements, contact) */
+main { background: #fff; }
+.v-btn { display: inline-flex; align-items: center; min-height: 48px; padding: .65rem 1.6rem; box-sizing: border-box; border: 2px solid #0097D7; border-radius: 6px; background: #0097D7; color: #130F2D; font: 600 1rem/1.3 var(--font-body); text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s; }
+.v-btn:hover { background: #33ACDF; border-color: #33ACDF; color: #130F2D; text-decoration: none; }
+.v-btn--clair { background: transparent; border-color: #fff; color: #fff; }
+.v-btn--clair:hover { background: #fff; border-color: #fff; }
+.v-btn--bord { background: transparent; border-color: #B9C6CE; }
+.v-btn--bord:hover { background: #fff; border-color: #130F2D; }
+.v-btn--nuit { background: #130F2D; border-color: #130F2D; color: #fff; }
+.v-btn--nuit:hover { background: #1F4789; border-color: #1F4789; color: #fff; }
+.v-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Photo d'accueil */
+.v-hero { position: relative; display: flex; align-items: flex-end; min-height: min(680px, calc(100vh - 72px)); overflow: hidden; background: #130F2D; }
+.v-hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.v-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(19,15,45,.22) 0%, rgba(19,15,45,.3) 45%, rgba(19,15,45,.86) 78%, rgba(19,15,45,.92) 100%); }
+.v-hero__texte { position: relative; z-index: 1; width: 100%; padding-top: 260px; padding-bottom: 3.25rem; color: #fff; }
+.v-hero h1 { margin: 0 0 1rem; color: #fff; font-size: clamp(2rem, 3.9vw, 3.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.v-hero p { margin: 0 0 1.6rem; max-width: 680px; color: #fff; font-size: 1.1rem; line-height: 1.6; }
+
+/* Cercles de la charte, en fond des blocs blancs */
+.v-cercles { position: relative; }
+.v-cercles::before { content: ''; position: absolute; inset: 0; background: url(../assets/img/cercles.svg) no-repeat; pointer-events: none; }
+.v-cercles > * { position: relative; }
+.v-cercles--droite::before { background-position: right -430px top 0; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 320px, transparent 760px); mask-image: linear-gradient(to bottom, #000 0, #000 320px, transparent 760px); }
+.v-cercles--gauche::before { background-position: left -470px top 0; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); }
+.v-cercles--ol::before { background-position: right -330px top 0; }
+
+.v-trait { position: relative; height: 1px; margin: 0; border: 0; background: #C9D8E0; overflow: visible; }
+.v-trait::before { content: ''; position: absolute; left: 0; top: -1px; width: 72px; height: 3px; background: #0097D7; }
+.v-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; padding-top: 4.5rem; padding-bottom: 4.75rem; }
+.v-chiffres strong { display: block; color: #0097D7; font-size: 2.75rem; font-weight: 700; line-height: 1.1; }
+.v-chiffres span { color: #45475A; }
+.v-bloc { padding-top: 4rem; padding-bottom: 5rem; }
+.v-bloc h2, .v-appel h2 { margin: 0; color: #130F2D; font-size: clamp(1.65rem, 2.7vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.v-bloc a:not(.v-btn), .v-modal a:not(.v-btn) { color: #1F4789; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.v-bloc a:not(.v-btn):hover { color: #130F2D; }
+.v-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: 2.25rem; }
+.v-vide { margin: 0; padding: 1rem 0; color: #45475A; }
+
+/* Actualités */
+.v-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 2.5rem 2rem; }
+.v-carte__photo { position: relative; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: #CFEAF6; }
+.v-carte__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-carte__photo--vide { background: #DDF1FA url(../assets/img/logo-jci-togo.png) no-repeat 50% 42% / 34%; }
+.v-carte__photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 25%; background: url(../assets/img/courbes.svg) 0 0 / 100% 100% no-repeat; }
+.v-carte:nth-child(3n+2) .v-carte__photo--vide { background-color: #D8EFEF; }
+.v-carte:nth-child(3n) .v-carte__photo--vide { background-color: #E3E8F2; }
+.v-carte__date { margin: .8rem 0 .5rem; color: #5A5C70; font-size: .875rem; }
+.v-carte h3 { margin: 0 0 .6rem; font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.v-carte h3 a:not(.v-btn) { color: #130F2D; font-weight: 700; text-decoration: none; }
+.v-carte h3 a:hover { text-decoration: underline; }
+.v-carte > p:last-child { margin: 0; color: #45475A; line-height: 1.55; }
+
+/* Agenda */
+.v-deux { display: flex; flex-wrap: wrap; gap: 2rem 4.5rem; }
+.v-deux__intro { flex: 1 1 280px; }
+.v-deux__intro > p { margin: 1rem 0 0; color: #45475A; line-height: 1.6; }
+.v-deux > .v-dates, .v-deux > .v-form { flex: 2 1 480px; min-width: 0; }
+.v-liens { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; }
+.v-liens--ligne { margin: 1.75rem 0 0; }
+.v-date { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; padding: 1.35rem 0; border-top: 1px solid #D5E1E7; }
+.v-date:last-child { border-bottom: 1px solid #D5E1E7; }
+.v-date__jour { flex: 0 0 116px; color: #1F4789; font-weight: 700; line-height: 1.35; }
+.v-date__jour small { font-weight: 500; }
+.v-date__texte { flex: 1 1 240px; }
+.v-date__texte strong { display: block; color: #130F2D; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.v-date__texte span { color: #5A5C70; font-size: .94rem; }
+.v-date__texte p { margin: .35rem 0 0; color: #45475A; }
+.v-bloc > h2 + .v-dates { margin-top: 1.75rem; }
+.v-bloc > .v-trait { margin-bottom: 4rem; }
+
+/* Mot du Président */
+.v-mot { position: relative; overflow: hidden; }
+.mot-lum { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lum { animation: lueur 7s ease-in-out infinite; }
+@keyframes lueur { 50% { opacity: .04; } }
+@media (prefers-reduced-motion: reduce) { .lum { animation: none; } }
+.v-mot__inner { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2.5rem 4rem; padding-top: 5rem; padding-bottom: 5rem; }
+.v-mot__photo { position: relative; flex: 0 0 auto; width: 220px; height: 260px; border-radius: 8px; overflow: hidden; background: #BFE5F5; display: flex; align-items: center; justify-content: center; color: #1F4789; font-size: 3rem; font-weight: 700; }
+.v-mot__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v-mot__photo img[hidden] { display: none; }
+.v-mot__texte { flex: 1 1 460px; }
+.v-mot blockquote { margin: 0; padding: 0; border: 0; background: none; max-width: 680px; color: #130F2D; font-size: clamp(1.35rem, 2.3vw, 1.75rem); font-style: normal; font-weight: 600; line-height: 1.4; }
+.v-mot__nom { margin: 1.25rem 0; }
+.v-mot__nom strong, .v-mot__nom span { display: block; color: #130F2D; }
+.v-mot summary { list-style: none; }
+.v-mot summary::-webkit-details-marker { display: none; }
+.v-mot__long { max-width: 700px; margin-top: 1.5rem; color: #45475A; line-height: 1.75; }
+.v-mot__long p { margin: 0 0 1rem; }
+
+/* Organisations Locales et appel */
+.v-ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2rem 2.5rem; }
+.v-ol h3 { margin: 0 0 .5rem; color: #1F4789; font-size: 1.05rem; font-weight: 700; }
+.v-ol ul { list-style: none; margin: 0; padding: 0; line-height: 1.75; }
+.v-appel { background: #F3F9FC; }
+.v-appel__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.v-appel__inner > div:first-child { flex: 1 1 380px; }
+.v-appel p { margin: .5rem 0 0; color: #45475A; }
+
+/* Pages simples */
+.v-page { background: #F3F9FC; padding: 3.5rem 0; }
+.v-page h1 { margin: 0 0 .5rem; color: #130F2D; font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.v-page p { margin: 0; color: #45475A; font-size: 1.1rem; }
+.v-form { display: flex; flex-direction: column; gap: 1.1rem; align-items: stretch; }
+.v-form label { display: flex; flex-direction: column; gap: .35rem; color: #130F2D; font-weight: 600; font-size: .95rem; }
+.v-form input, .v-form textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: .7rem .9rem; border: 1px solid #8A98A3; border-radius: 6px; background: #fff; color: #130F2D; font: 400 1rem/1.5 var(--font-body); }
+.v-form input:focus, .v-form textarea:focus { outline: 2px solid #0097D7; outline-offset: 1px; border-color: #0097D7; }
+.v-form .v-btn { align-self: flex-start; }
+.v-form p { margin: 0; }
+
+.v-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(19,15,45,.6); }
+.v-modal[hidden] { display: none; }
+.v-modal__boite { position: relative; width: 100%; max-width: 700px; max-height: 88vh; overflow: auto; border-radius: 10px; background: #fff; }
+.v-modal__corps { padding: 2rem; }
+.v-modal__photo { display: block; width: calc(100% + 4rem); max-width: none; margin: -2rem -2rem 1.5rem; max-height: 380px; object-fit: cover; }
+.v-modal__fermer { position: absolute; top: .6rem; right: .6rem; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #130F2D; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.v-modal h2 { margin: 0 0 1rem; color: #130F2D; font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+.v-modal__texte { margin-bottom: 1.5rem; line-height: 1.75; white-space: pre-line; }
+
+@media (max-width: 640px) {
+  .v-hero__texte { padding-top: 220px; padding-bottom: 2.25rem; }
+  .v-chiffres { grid-template-columns: 1fr 1fr; padding-top: 3rem; padding-bottom: 3rem; }
+  .v-chiffres strong { font-size: 2.1rem; }
+  .v-bloc { padding-top: 3rem; padding-bottom: 3.5rem; }
+  .v-mot__inner { padding-top: 3rem; padding-bottom: 3rem; }
+  .v-mot__texte { flex-basis: 100%; }
+  .v-deux > .v-dates, .v-deux > .v-form { flex-basis: 100%; }
+  .v-cercles::before { background-size: 640px; }
+  .v-cercles--droite::before { background-position: right -260px top 0; }
+  .v-cercles--gauche::before { background-position: left -280px top 0; }
+  .v-cercles--ol::before { background-position: right -260px bottom -260px; }
+}

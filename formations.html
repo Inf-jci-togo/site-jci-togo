@@ -6,6 +6,7 @@
   <meta name="description" content="Catalogue des formations JCI Togo — Inscrivez-vous ou positionnez-vous sur les formations de l'Institut National de Formation.">
   <title>Formations disponibles — JCI TOGO Institut National de Formation</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
@@ -19,8 +20,8 @@
   .page-header {
     background: var(--navy-dark);
     background-image:
-      radial-gradient(ellipse 70% 55% at 0% 50%, rgba(11,31,58,0.95) 0%, transparent 65%),
-      radial-gradient(ellipse 45% 50% at 100% 0%, rgba(196,146,42,0.06) 0%, transparent 55%);
+      radial-gradient(ellipse 70% 55% at 0% 50%, rgba(19,15,45,0.95) 0%, transparent 65%),
+      radial-gradient(ellipse 45% 50% at 100% 0%, rgba(0,151,215,0.06) 0%, transparent 55%);
     padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 4vw, 4rem);
     position: relative;
     overflow: hidden;
@@ -29,7 +30,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle, rgba(196,146,42,0.07) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(0,151,215,0.07) 1px, transparent 1px);
     background-size: 38px 38px;
     pointer-events: none;
   }
@@ -115,9 +116,9 @@
     border-bottom: 1px solid var(--cream-dark);
     padding: 1rem 0;
     position: sticky; /* figée sous la barre de navigation (64 px) */
-    top: 64px;
+    top: 72px;
     z-index: 150;
-    box-shadow: 0 2px 16px rgba(11,31,58,0.06);
+    box-shadow: 0 2px 16px rgba(19,15,45,0.06);
   }
   .filters-inner {
     display: flex;
@@ -154,7 +155,7 @@
     transition: border-color var(--transition);
     min-width: 0;
   }
-  .filter-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196,146,42,0.1); }
+  .filter-select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(0,151,215,0.1); }
 
   /* Chips de statut */
   .status-chips {
@@ -232,7 +233,7 @@
     transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     border: 1.5px solid transparent;
   }
-  .fcard:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(11,31,58,0.13); }
+  .fcard:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(19,15,45,0.13); }
 
   /* Bandeau coloré haut */
   .fcard__band {
@@ -486,7 +487,7 @@
   .sidebar-box__header-icon {
     width: 28px;
     height: 28px;
-    background: rgba(196,146,42,0.2);
+    background: rgba(0,151,215,0.2);
     border-radius: 6px;
     display: flex;
     align-items: center;
@@ -546,7 +547,7 @@
   .grade-rung__name { flex: 1; font-size: 0.8rem; color: var(--text-soft); font-weight: 500; }
   .grade-rung__hours { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .grade-rung--current .grade-rung__name { color: var(--gold-dark); font-weight: 700; }
-  .grade-rung--current .grade-rung__dot  { background: var(--gold); box-shadow: 0 0 0 3px rgba(196,146,42,0.2); }
+  .grade-rung--current .grade-rung__dot  { background: var(--gold); box-shadow: 0 0 0 3px rgba(0,151,215,0.2); }
   .grade-rung--done .grade-rung__dot     { background: #16A34A; }
   .grade-rung--next .grade-rung__dot     { background: var(--cream-dark); border: 2px solid var(--muted); }
 
@@ -554,8 +555,8 @@
   .nota-bene {
     margin-top: 1rem;
     padding: 0.75rem;
-    background: rgba(196,146,42,0.07);
-    border: 1px solid rgba(196,146,42,0.2);
+    background: rgba(0,151,215,0.07);
+    border: 1px solid rgba(0,151,215,0.2);
     border-radius: 8px;
     font-size: 0.75rem;
     color: var(--text-soft);
@@ -595,7 +596,7 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(6,15,30,0.75);
+    background: rgba(19,15,45,0.75);
     backdrop-filter: blur(4px);
     z-index: var(--z-modal, 400);
     display: flex;
@@ -613,7 +614,7 @@
     border-radius: 14px;
     width: 100%;
     max-width: 640px;
-    box-shadow: 0 24px 80px rgba(6,15,30,0.35);
+    box-shadow: 0 24px 80px rgba(19,15,45,0.35);
     overflow: hidden;
     transform: translateY(20px);
     transition: transform 0.28s var(--ease-out);
@@ -646,7 +647,7 @@
   .modal-head__status { margin-bottom: 0.5rem; }
   .modal-head__title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); line-height: 1.2; }
   .modal-head__cercle { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-  .modal-head__cercle-dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(196,146,42,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: var(--gold-light); flex-shrink: 0; }
+  .modal-head__cercle-dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(0,151,215,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: var(--gold-light); flex-shrink: 0; }
   .modal-head__cercle-name { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
 
   .modal-content { padding: 1.5rem; }
@@ -680,7 +681,7 @@
   /* Statuts ajoutés (catalogue dynamique) */
   .fcard__band--fait { background: var(--navy); }
   .fcard__band--attente { background: #D97706; }
-  .fcard__status--fait { background: rgba(11,31,58,.08); color: var(--navy); }
+  .fcard__status--fait { background: rgba(19,15,45,.08); color: var(--navy); }
   .fcard__status--fait .fcard__status-dot { background: var(--navy); }
   .fcard__status--attente { background: rgba(217,119,6,.12); color: #92400E; }
   .fcard__status--attente .fcard__status-dot { background: #D97706; }
@@ -689,6 +690,7 @@
   #filterSearch { background-image: none; cursor: text; padding-right: .85rem; flex: 1 1 220px; }
   .status-chip--complet.is-active, .status-chip--complet { }
 </style>
+  <link rel="stylesheet" href="css/charte.css">
 </head>
 <body>
 
@@ -697,108 +699,42 @@
      ================================================================ -->
 <header class="navbar" id="navbar" role="banner">
   <div class="navbar__inner container">
-    <a href="inf.html" class="navbar__logo" aria-label="Institut National de Formation — Accueil de l'espace INF">
-      <div class="navbar__logo-badge" aria-hidden="true"><img src="assets/img/logo-inf-blanc.png" alt="" width="68" height="42"></div>
-      <div class="navbar__logo-text">
-        <span class="navbar__logo-name">JCI TOGO</span>
-        <span class="navbar__logo-sub">Institut National de Formation</span>
-      </div>
-    </a>
+    <a href="index.html" class="navbar__logo" aria-label="JCI Togo, accueil"><img class="navbar__logo-img" src="assets/img/logo-jci-togo.png" alt="" width="95" height="46"></a>
     <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
       <ul class="navbar__links" role="list">
-        <li>
-          <a href="inf.html" class="navbar__link" data-page="inf">
-            Accueil INF
-          </a>
-        </li>
-        <li>
-          <a href="formations.html" class="navbar__link" data-page="formations">
-            Formations
-          </a>
-        </li>
-        <li data-auth-min-role="2" hidden>
-          <a href="certification.html" class="navbar__link" data-page="certification">
-            Certification
-          </a>
-        </li>
-        <li data-auth-min-role="1" hidden>
-          <a href="ressources.html" class="navbar__link" data-page="ressources">
-            Ressources
-          </a>
-        </li>
-        <li data-auth-min-role="2" hidden>
-          <a href="modules.html" class="navbar__link" data-page="modules">
-            Modules
-          </a>
-        </li>
+        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="ol.html" class="navbar__link" data-page="ol">Organisations Locales</a></li>
+        <li><a href="evenements.html" class="navbar__link" data-page="evenements">Événements</a></li>
+        <li><a href="actualites.html" class="navbar__link" data-page="actualites">Actualités</a></li>
+        <li><a href="formations.html" class="navbar__link" data-page="formations">Formations</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
       </ul>
     </nav>
     <div class="navbar__actions">
-      <div class="navbar__espaces" role="navigation" aria-label="Espaces du site"><a href="index.html" class="navbar__espace">JCI Togo</a><a href="inf.html" class="navbar__espace is-active" aria-current="true">INF</a></div>
-      <a href="profil.html" class="navbar__btn-login" aria-label="Accéder à votre espace">
-        <svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-        </svg>
-        Se connecter
-      </a>
-      <button class="navbar__hamburger" id="navToggle" type="button"
-        aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="navDrawer">
+      <a href="inf.html" class="navbar__espace-lien" data-auth-min-role="2" hidden>Espace INF</a>
+      <a href="login.html" class="navbar__btn-login" aria-label="Se connecter">Se connecter</a>
+      <button class="navbar__hamburger" id="navToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navDrawer">
         <span class="navbar__hamburger-line" aria-hidden="true"></span>
         <span class="navbar__hamburger-line" aria-hidden="true"></span>
         <span class="navbar__hamburger-line" aria-hidden="true"></span>
       </button>
     </div>
   </div>
-  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+  <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu mobile">
     <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
       <ul class="navbar__drawer-links" role="list">
-        <li>
-          <a href="inf.html" class="navbar__drawer-link" data-page="inf">
-            <span class="navbar__drawer-icon" aria-hidden="true">⌂</span>
-            Accueil INF
-          </a>
-        </li>
-        <li>
-          <a href="formations.html" class="navbar__drawer-link" data-page="formations">
-            <span class="navbar__drawer-icon" aria-hidden="true">◈</span>
-            Formations
-          </a>
-        </li>
-        <li data-auth-min-role="2" hidden>
-          <a href="certification.html" class="navbar__drawer-link" data-page="certification">
-            <span class="navbar__drawer-icon" aria-hidden="true">✦</span>
-            Certification
-          </a>
-        </li>
-        <li data-auth-min-role="1" hidden>
-          <a href="ressources.html" class="navbar__drawer-link" data-page="ressources">
-            <span class="navbar__drawer-icon" aria-hidden="true">⊞</span>
-            Ressources
-          </a>
-        </li>
-        <li data-auth-min-role="2" hidden>
-          <a href="modules.html" class="navbar__drawer-link" data-page="modules">
-            <span class="navbar__drawer-icon" aria-hidden="true">▤</span>
-            Modules
-          </a>
-        </li>
-        <li>
-          <a href="index.html" class="navbar__drawer-link" data-page="index">
-            <span class="navbar__drawer-icon" aria-hidden="true">↩</span>
-            JCI Togo
-          </a>
-        </li>
+        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
+        <li><a href="ol.html" class="navbar__drawer-link" data-page="ol">Organisations Locales</a></li>
+        <li><a href="evenements.html" class="navbar__drawer-link" data-page="evenements">Événements</a></li>
+        <li><a href="actualites.html" class="navbar__drawer-link" data-page="actualites">Actualités</a></li>
+        <li><a href="formations.html" class="navbar__drawer-link" data-page="formations">Formations</a></li>
+        <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__drawer-link" data-page="ressources">Ressources</a></li>
+        <li><a href="contact.html" class="navbar__drawer-link" data-page="contact">Contact</a></li>
+        <li data-auth-min-role="2" hidden><a href="inf.html" class="navbar__drawer-link">Espace INF</a></li>
       </ul>
     </nav>
-    <div class="navbar__drawer-footer">
-      <a href="profil.html" class="navbar__drawer-cta">
-        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-        </svg>
-        Se connecter à la plateforme
-      </a>
-      <p class="navbar__drawer-mention">Plateforme INF — Réservée aux membres JCI Togo</p>
-    </div>
+    <div class="navbar__drawer-footer"><a href="profil.html" class="navbar__drawer-cta"><svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg> Mon espace</a></div>
   </div>
 </header>
 <div class="navbar-spacer" aria-hidden="true"></div>
@@ -1074,7 +1010,7 @@
       </div>
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
-            <li><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
+            <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address">
       <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div>

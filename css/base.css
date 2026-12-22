@@ -1,8 +1,8 @@
 /* ===================================================================
    JCI TOGO — Institut National de Formation (INF)
    css/base.css — Fondations du système de design
-   Palette  : Navy #0B1F3A · Gold #C4922A · Cream #FAF7F2
-   Polices  : Cormorant Garamond (titres) + DM Sans (corps)
+   Palette  : bleu nuit #130F2D, bleu JCI #0097D7 (variables --gold), fonds clairs
+   Polices  : Plus Jakarta Sans
    Version  : 1.0 — 2025
    =================================================================== */
 
@@ -12,10 +12,9 @@
 
 
 /* ─────────────────────────────────────────────────────────────────
-   0. GOOGLE FONTS — @import doit rester la première règle CSS
+   0. GOOGLE FONTS — chargées dans chaque page
    ───────────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
 
 
 /* ─────────────────────────────────────────────────────────────────
@@ -25,20 +24,20 @@
 :root {
 
   /* ── Couleurs principales ── */
-  --navy          : #0B1F3A;           /* Bleu institutionnel JCI Togo    */
-  --navy-mid      : #132C52;           /* Variante medium (cartes sombres) */
-  --navy-light    : #1E3F6F;           /* Survols et fonds alternés       */
-  --navy-dark     : #060F1E;           /* Hero, footer, sections profondes */
-  --navy-mist     : rgba(11,31,58,0.06); /* Fond teinté subtil            */
+  --navy          : #130F2D;           /* Bleu institutionnel JCI Togo    */
+  --navy-mid      : #1F3568;           /* Variante medium (cartes sombres) */
+  --navy-light    : #1F4789;           /* Survols et fonds alternés       */
+  --navy-dark     : #130F2D;           /* Hero, footer, sections profondes */
+  --navy-mist     : rgba(19,15,45,0.06); /* Fond teinté subtil            */
 
-  --gold          : #C4922A;           /* Or institutionnel INF           */
-  --gold-light    : #E8B94F;           /* Or éclairci (survols, accents)  */
-  --gold-pale     : #F5E9CC;           /* Or très pâle (fonds, halos)     */
-  --gold-dark     : #9A6F18;           /* Or foncé (état actif, pression) */
-  --gold-alpha    : rgba(196,146,42,0.15); /* Teinte dorée transparente   */
+  --gold          : #0097D7;           /* Or institutionnel INF           */
+  --gold-light    : #57BCBC;           /* Or éclairci (survols, accents)  */
+  --gold-pale     : #DDF1FA;           /* Or très pâle (fonds, halos)     */
+  --gold-dark     : #1F4789;           /* Or foncé (état actif, pression) */
+  --gold-alpha    : rgba(0,151,215,0.15); /* Teinte dorée transparente   */
 
-  --cream         : #FAF7F2;           /* Fond général du site            */
-  --cream-dark    : #F2EBE0;           /* Sections alternées (zebraing)   */
+  --cream         : #F5FAFD;           /* Fond général du site            */
+  --cream-dark    : #E6F3F9;           /* Sections alternées (zebraing)   */
 
   --white         : #FFFFFF;
   --black         : #080D14;
@@ -49,9 +48,9 @@
   --muted         : #6B7280;           /* Labels, métadonnées, placeholders*/
 
   /* ── Bordures ── */
-  --border        : rgba(196,146,42,0.20); /* Bordures générales (gold teinté) */
-  --border-subtle : rgba(11,31,58,0.08);  /* Séparateurs discrets           */
-  --border-strong : rgba(196,146,42,0.45); /* Bordures en focus / active    */
+  --border        : rgba(0,151,215,0.20); /* Bordures générales (gold teinté) */
+  --border-subtle : rgba(19,15,45,0.08);  /* Séparateurs discrets           */
+  --border-strong : rgba(0,151,215,0.45); /* Bordures en focus / active    */
 
   /* ── États sémantiques ── */
   --success       : #1A7F4B;
@@ -83,8 +82,9 @@
   --grade-4-bg    : #FFF1F1;
 
   /* ── Typographie ── */
-  --font-display  : 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body     : 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display  : 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif    : 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body     : 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono     : 'Courier New', 'Lucida Console', monospace;
 
   /* ── Échelle typographique (ratio 1.25 — Major Third) ── */
@@ -126,14 +126,14 @@
   --radius-full   : 9999px;
 
   /* ── Ombres ── */
-  --shadow-xs     : 0 1px 3px rgba(11,31,58,0.06);
-  --shadow        : 0 4px 24px rgba(11,31,58,0.08);  /* Valeur principale */
-  --shadow-md     : 0 8px 32px rgba(11,31,58,0.12);
-  --shadow-lg     : 0 16px 48px rgba(11,31,58,0.16);
-  --shadow-xl     : 0 24px 64px rgba(11,31,58,0.22);
-  --shadow-gold   : 0 4px 24px rgba(196,146,42,0.28);
-  --shadow-gold-lg: 0 8px 40px rgba(196,146,42,0.40);
-  --shadow-inset  : inset 0 2px 6px rgba(11,31,58,0.10);
+  --shadow-xs     : 0 1px 3px rgba(19,15,45,0.06);
+  --shadow        : 0 4px 24px rgba(19,15,45,0.08);  /* Valeur principale */
+  --shadow-md     : 0 8px 32px rgba(19,15,45,0.12);
+  --shadow-lg     : 0 16px 48px rgba(19,15,45,0.16);
+  --shadow-xl     : 0 24px 64px rgba(19,15,45,0.22);
+  --shadow-gold   : 0 4px 24px rgba(0,151,215,0.28);
+  --shadow-gold-lg: 0 8px 40px rgba(0,151,215,0.40);
+  --shadow-inset  : inset 0 2px 6px rgba(19,15,45,0.10);
 
   /* ── Transitions ── */
   --ease-out      : cubic-bezier(0.22, 1, 0.36, 1);   /* Fluide, naturel */
@@ -345,7 +345,7 @@ body {
   color           : var(--navy-dark);
 }
 
-/* 3.4 Titres — Cormorant Garamond */
+/* 3.4 Titres */
 h1, h2, h3, h4, h5, h6 {
   font-family   : var(--font-display);
   font-weight   : 700;
@@ -362,7 +362,7 @@ h4 { font-size: var(--text-2xl); font-weight: 600; }
 h5 { font-size: var(--text-xl);  font-weight: 600; }
 h6 { font-size: var(--text-lg);  font-weight: 600; }
 
-/* Italique élégant pour Cormorant (style JCI) */
+/* Italique discret */
 h1 em, h2 em, h3 em {
   font-style: italic;
   font-weight: 400;
@@ -697,7 +697,7 @@ textarea::placeholder {
   max-width  : 60ch;
 }
 .section-subtitle--light {
-  color: rgba(250,247,242,0.78);
+  color: rgba(255,255,255,0.78);
 }
 
 /* 4.8 Accessibilité — Élément visible uniquement pour les lecteurs d'écran */
@@ -790,7 +790,7 @@ textarea::placeholder {
 .overlay {
   position        : fixed;
   inset           : 0;
-  background-color: rgba(6,15,30,0.65);
+  background-color: rgba(19,15,45,0.65);
   z-index         : var(--z-overlay);
   backdrop-filter : blur(2px);
   opacity         : 0;
