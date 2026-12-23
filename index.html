@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/vitrine.css">
+  <link rel="stylesheet" href="css/partenaires.css">
   <link rel="stylesheet" href="css/icones.css">
   <script src="js/icones.js"></script>
 </head>
@@ -26,12 +27,14 @@
     <a href="index.html" class="navbar__logo" aria-label="JCI Togo, accueil"><img class="navbar__logo-img" src="assets/img/logo-jci-togo.png" alt="" width="95" height="46"></a>
     <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
       <ul class="navbar__links" role="list">
-        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="index.html" class="navbar__link" data-page="index">Accueil</a></li>
         <li><a href="ol.html" class="navbar__link" data-page="ol">Organisations Locales</a></li>
         <li><a href="evenements.html" class="navbar__link" data-page="evenements">Événements</a></li>
         <li><a href="actualites.html" class="navbar__link" data-page="actualites">Actualités</a></li>
         <li><a href="formations.html" class="navbar__link" data-page="formations">Formations</a></li>
         <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="partenaires.html" class="navbar__link" data-page="partenaires">Partenaires</a></li>
+        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
         <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
       </ul>
     </nav>
@@ -48,12 +51,14 @@
   <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu mobile">
     <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
       <ul class="navbar__drawer-links" role="list">
-        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
+        <li><a href="index.html" class="navbar__drawer-link" data-page="index">Accueil</a></li>
         <li><a href="ol.html" class="navbar__drawer-link" data-page="ol">Organisations Locales</a></li>
         <li><a href="evenements.html" class="navbar__drawer-link" data-page="evenements">Événements</a></li>
         <li><a href="actualites.html" class="navbar__drawer-link" data-page="actualites">Actualités</a></li>
         <li><a href="formations.html" class="navbar__drawer-link" data-page="formations">Formations</a></li>
         <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__drawer-link" data-page="ressources">Ressources</a></li>
+        <li><a href="partenaires.html" class="navbar__drawer-link" data-page="partenaires">Partenaires</a></li>
+        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
         <li><a href="contact.html" class="navbar__drawer-link" data-page="contact">Contact</a></li>
         <li data-auth-min-role="2" hidden><a href="inf.html" class="navbar__drawer-link">Espace INF</a></li>
       </ul>
@@ -152,6 +157,10 @@
       <div class="v-ol"><div><h3>Grand Lomé</h3><ul role="list"><li>Lomé Flamboyant</li><li>Lomé Prestige</li><li>Lomé Cocotier</li><li>Lomé Azur</li><li>Universitaire Lomé</li><li>Baguida Impact</li></ul></div><div><h3>Région Maritime</h3><ul role="list"><li>Agoè-Nyivé Pioneer</li><li>Sanguéra Excellence</li><li>Djagble Leader</li><li>Aného Solidarité</li><li>Tsévié Palme d'Or</li></ul></div><div><h3>Région des Plateaux</h3><ul role="list"><li>Kpalimé Tsitsatsè</li></ul></div><div><h3>Région de la Kara</h3><ul role="list"><li>Kara Elite</li></ul></div></div>
     </section>
   </div>
+
+  <section class="v-bloc container" id="partNat" hidden aria-labelledby="t-part"><hr class="v-trait">
+    <div class="v-tete"><h2 id="t-part">Nos <em>partenaires</em></h2><a href="partenaires.html">Voir la page Partenaires</a></div><div data-grille></div>
+  </section>
 
   <section class="v-appel" aria-labelledby="t-appel">
     <div class="container v-appel__inner">
@@ -261,6 +270,7 @@
 <script src="js/stats.js"></script>
 <script src="js/evenements.js"></script>
 <script src="js/vitrine.js"></script>
+<script src="js/partenaires.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>

@@ -37,10 +37,11 @@ body:has(.navbar) { background: #fff; }
 }
 /* Menu trop long pour la place : il se resserre, puis passe au menu à trois traits (js/nav.js) */
 .navbar__nav { min-width: 0; }
-.navbar--serre .navbar__inner { gap: 1rem; }
-.navbar--serre .navbar__links { gap: .95rem; }
-.navbar--serre .navbar__link, .navbar--serre .navbar__link:hover { font-size: 14.5px; }
-.navbar--serre .navbar__espace-lien, .navbar--serre .navbar__btn-login { padding: 0 .85rem; font-size: 14.5px; }
+.navbar--mesure, .navbar--mesure * { transition: none !important; }
+.navbar--serre .navbar__inner { gap: 1rem; max-width: 1440px; padding-left: 24px; padding-right: 24px; }
+.navbar--serre .navbar__links { gap: clamp(.72rem, 1.05vw, 1.05rem); }
+.navbar--serre .navbar__link, .navbar--serre .navbar__link:hover { font-size: 14px; }
+.navbar--serre .navbar__espace-lien, .navbar--serre .navbar__btn-login { padding: 0 .8rem; font-size: 14px; }
 .navbar--tiroir .navbar__nav { display: none; }
 .navbar--tiroir .navbar__hamburger { display: flex; }
 .navbar--tiroir .navbar__actions { margin-left: auto; }

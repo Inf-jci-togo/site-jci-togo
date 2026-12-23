@@ -249,6 +249,44 @@
     });
   }
 
+  /* ═════ Partenaires ═════ */
+  var PA = [];
+  function listePart() {
+    pan.innerHTML = '<div class="x-tete"><h2>Partenaires</h2><button class="v-btn" type="button" id="paN">Ajouter un partenaire</button></div><p>' + (org.id === null ? 'Ils apparaissent sur l\'accueil et sur la page Partenaires.' : 'Ils apparaissent sur la page de l\'OL et sur la page Partenaires du site.') + '</p><div id="paL"><p class="v-vide">Chargement…</p></div>';
+    $('paN').onclick = function () { formPart(); };
+    moi(c().from('partenaires').select('*')).order('ordre').order('id').then(function (r) {
+      if (!$('paL')) return; if (r.error) { $('paL').innerHTML = '<p class="v-vide">Chargement impossible : ' + esc(r.error.message) + '</p>'; return; }
+      PA = r.data || [];
+      $('paL').innerHTML = PA.length ? PA.map(function (x) {
+        return '<div class="x-ligne">' + (/^https:/.test(x.logo_url || '') ? '<img class="x-logo" src="' + esc(x.logo_url) + '" alt="">' : '') + '<div class="x-ligne__txt"><strong>' + esc(x.nom) + '</strong><span>' + esc(x.secteur || '') + '</span></div>' + puce(x) + '<div class="x-actions"><button type="button" class="x-b" data-mod="' + x.id + '">Modifier</button><button type="button" class="x-b x-b--non" data-sup="' + x.id + '">Supprimer</button></div></div>';
+      }).join('') : '<p class="v-vide">Aucun partenaire. Ajoutez le premier.</p>';
+    });
+    $('paL').onclick = function (e) {
+      var b = e.target.closest('button'); if (!b) return; var i = +(b.getAttribute('data-mod') || b.getAttribute('data-sup')), x = PA.filter(function (y) { return y.id === i; })[0]; if (!x) return;
+      if (b.hasAttribute('data-mod')) formPart(x); else if (confirm('Supprimer « ' + x.nom + ' » de la liste des partenaires ?')) c().from('partenaires').delete().eq('id', i).then(function (r) { if (r.error) alert(err(r.error)); listePart(); });
+    };
+  }
+  function formPart(x) {
+    var nouveau = !x, image = x && x.logo_url || ''; x = x || { ordre: PA.length + 1 };
+    pan.innerHTML = '<form class="x-form" id="paF" novalidate><div class="x-tete"><h2>' + (nouveau ? 'Ajouter un partenaire' : 'Modifier le partenaire') + '</h2><button type="button" class="v-btn v-btn--bord" id="paR">Retour à la liste</button></div><section><div class="x-grille">' +
+      champ('Nom', inp('bN', x.nom, 'maxlength="150"'), 'x-2') + champ('Secteur <small>(facultatif)</small>', inp('bS', x.secteur, 'maxlength="150" placeholder="Banque, média, institution…"'), 'x-2') + champ('Site Internet <small>(facultatif)</small>', inp('bU', x.site_url, 'maxlength="300" placeholder="https://…"'), 'x-2') +
+      champ('Partenaire depuis <small>(année)</small>', inp('bD', x.depuis, 'inputmode="numeric" maxlength="4"')) + champ('Ordre d\'affichage', inp('bO', x.ordre || 0, 'inputmode="numeric" maxlength="4"')) +
+      '<div class="x-tout x-image"><img id="bI" class="x-logo" alt="Logo" ' + (image ? 'src="' + esc(image) + '"' : 'hidden') + '><label class="v-btn v-btn--bord">Choisir le logo<input type="file" id="bIf" accept="image/jpeg,image/png,image/webp" class="x-cache"></label><button type="button" class="x-b" id="bIr" ' + (image ? '' : 'hidden') + '>Retirer le logo</button><span id="bIm" role="status"></span></div></div></section>' +
+      '<section class="x-fin"><div class="x-actions"><button type="button" class="v-btn v-btn--bord" id="bBr">Enregistrer sans publier</button><button type="submit" class="v-btn">Publier</button></div><p id="bM" role="alert"></p></section></form>';
+    $('paR').onclick = listePart;
+    $('bIf').onchange = function () { lireImage(this, dossier('partenaires'), 700, $('bIm'), function (u) { image = u; $('bI').src = u; $('bI').hidden = $('bIr').hidden = false; }); };
+    $('bIr').onclick = function () { image = ''; $('bI').hidden = true; this.hidden = true; };
+    function sauver(publie) {
+      var row = { nom: v('bN'), secteur: v('bS') || null, site_url: v('bU') || null, depuis: v('bD') ? +v('bD') : null, ordre: +v('bO') || 0, logo_url: image || null, publie: publie }, m = $('bM');
+      if (!row.nom) return dire(m, 'Le nom est obligatoire.', false);
+      if (row.site_url && !/^https?:\/\/[^\s<>"]+$/.test(row.site_url)) return dire(m, 'Le site doit commencer par https://', false);
+      if (row.depuis !== null && !(row.depuis >= 1950 && row.depuis <= 2100)) return dire(m, 'Vérifiez l\'année.', false);
+      if (nouveau) row.ol_id = org.id;
+      (nouveau ? c().from('partenaires').insert(row) : c().from('partenaires').update(row).eq('id', x.id)).then(function (r) { if (r.error) { dire(m, err(r.error), false); return; } listePart(); scrollTo(0, 0); });
+    }
+    $('paF').onsubmit = function (e) { e.preventDefault(); sauver(true); }; $('bBr').onclick = function () { sauver(false); };
+  }
+
   /* ═════ Propositions des OL (national) ═════ */
   function propositions() {
     pan.innerHTML = '<div class="x-tete"><h2>Propositions des OL</h2></div><p>Choisissez ce qui apparaît aussi sur le site principal. Tout reste visible sur la page de l\'OL.</p><div id="nL"><p class="v-vide">Chargement…</p></div>';
@@ -269,7 +307,7 @@
   /* ═════ Navigation ═════ */
   function aller(o) {
     onglet = o; pan = $('xPan'); $('xOnglets').querySelectorAll('[data-x]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-x') === o ? 'true' : 'false'); });
-    ({ evt: listeEvts, ins: inscrits, act: listeActus, pag: pageOl, nat: propositions })[o]();
+    ({ evt: listeEvts, ins: inscrits, act: listeActus, par: listePart, pag: pageOl, nat: propositions })[o]();
   }
   function choisir(i) {
     org = ORGS[i]; $('xTabIns').hidden = !org.inscrits; $('xTabPag').hidden = org.id === null; $('xSous').textContent = org.id === null ? 'Événements et actualités de la JCI Togo.' : org.nom + '. Accès réservé au Président et au Secrétaire Général.';

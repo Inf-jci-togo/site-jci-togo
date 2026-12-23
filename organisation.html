@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/vitrine.css">
   <link rel="stylesheet" href="css/espaces.css">
+  <link rel="stylesheet" href="css/partenaires.css">
   <link rel="stylesheet" href="css/icones.css">
   <script src="js/icones.js"></script>
 </head>
@@ -27,12 +28,14 @@
     <a href="index.html" class="navbar__logo" aria-label="JCI Togo, accueil"><img class="navbar__logo-img" src="assets/img/logo-jci-togo.png" alt="" width="95" height="46"></a>
     <nav class="navbar__nav" id="navbarDesktopNav" aria-label="Navigation principale">
       <ul class="navbar__links" role="list">
-        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
+        <li><a href="index.html" class="navbar__link" data-page="index">Accueil</a></li>
         <li><a href="ol.html" class="navbar__link" data-page="ol">Organisations Locales</a></li>
         <li><a href="evenements.html" class="navbar__link" data-page="evenements">Événements</a></li>
         <li><a href="actualites.html" class="navbar__link" data-page="actualites">Actualités</a></li>
         <li><a href="formations.html" class="navbar__link" data-page="formations">Formations</a></li>
         <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__link" data-page="ressources">Ressources</a></li>
+        <li><a href="partenaires.html" class="navbar__link" data-page="partenaires">Partenaires</a></li>
+        <li><a href="apropos.html" class="navbar__link" data-page="apropos">À propos</a></li>
         <li><a href="contact.html" class="navbar__link" data-page="contact">Contact</a></li>
       </ul>
     </nav>
@@ -49,12 +52,14 @@
   <div class="navbar__drawer" id="navDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu mobile">
     <nav aria-label="Navigation mobile" class="navbar__drawer-nav">
       <ul class="navbar__drawer-links" role="list">
-        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
+        <li><a href="index.html" class="navbar__drawer-link" data-page="index">Accueil</a></li>
         <li><a href="ol.html" class="navbar__drawer-link" data-page="ol">Organisations Locales</a></li>
         <li><a href="evenements.html" class="navbar__drawer-link" data-page="evenements">Événements</a></li>
         <li><a href="actualites.html" class="navbar__drawer-link" data-page="actualites">Actualités</a></li>
         <li><a href="formations.html" class="navbar__drawer-link" data-page="formations">Formations</a></li>
         <li data-auth-min-role="1" hidden><a href="ressources.html" class="navbar__drawer-link" data-page="ressources">Ressources</a></li>
+        <li><a href="partenaires.html" class="navbar__drawer-link" data-page="partenaires">Partenaires</a></li>
+        <li><a href="apropos.html" class="navbar__drawer-link" data-page="apropos">À propos</a></li>
         <li><a href="contact.html" class="navbar__drawer-link" data-page="contact">Contact</a></li>
         <li data-auth-min-role="2" hidden><a href="inf.html" class="navbar__drawer-link">Espace INF</a></li>
       </ul>
@@ -70,7 +75,7 @@
     <div class="o-tete"><div class="o-sigle" id="oSigle" aria-hidden="true"></div><div class="o-tete__txt"><h1 id="oNom">Organisation <em>Locale</em></h1><p id="oSous"></p></div>
       <div class="v-actions"><a class="v-btn" id="oRejoindre" href="ol.html#joinForm">Rejoindre cette OL</a><a class="v-btn v-btn--clair" id="oContact" href="#contact-ol" hidden>Contacter</a></div></div>
   </div></section>
-  <nav class="o-menu" aria-label="Dans cette page"><div class="container"><a href="#presentation" id="mPres" hidden>Présentation</a><a href="#actualites">Actualités</a><a href="#agenda">Événements</a><a href="#cdl">Comité directeur</a><a href="#photos" id="mPhotos" hidden>Photos</a><a href="#rejoindre">Nous rejoindre</a></div></nav>
+  <nav class="o-menu" aria-label="Dans cette page"><div class="container"><a href="#presentation" id="mPres" hidden>Présentation</a><a href="#actualites">Actualités</a><a href="#agenda">Événements</a><a href="#cdl">Comité directeur</a><a href="#photos" id="mPhotos" hidden>Photos</a><a href="#partenaires" id="mPart" hidden>Partenaires</a><a href="#rejoindre">Nous rejoindre</a></div></nav>
   <section class="v-chiffres container" id="oChiffres" aria-label="Chiffres de l'OL"></section>
   <div class="container"><hr class="v-trait"></div>
   <section class="v-bloc v-deux container" id="presentation" hidden aria-labelledby="t-pr"><div class="o-pres"><h2 id="t-pr">Qui sommes-<em>nous</em>&nbsp;?</h2><p id="oPres"></p><blockquote id="oMot" hidden></blockquote></div><dl class="o-infos" id="contact-ol"></dl></section>
@@ -82,6 +87,7 @@
   <div class="container"><hr class="v-trait"></div>
   <section class="v-bloc container" id="cdl" aria-labelledby="t-cd"><h2 id="t-cd">Comité Directeur <em>Local</em></h2><p class="o-mandat">Mandat 2027</p><div id="oCdl"><p class="v-vide">Chargement…</p></div></section>
   <div id="photos" hidden><div class="container"><hr class="v-trait"></div><section class="v-bloc container" aria-labelledby="t-ph"><h2 id="t-ph">En <em>images</em></h2><div class="o-photos" id="oPhotos"></div></section></div>
+  <div id="partenaires" hidden><div class="container"><hr class="v-trait"></div><section class="v-bloc container" aria-labelledby="t-pt"><h2 id="t-pt">Nos <em>partenaires</em></h2><div id="oPart"></div></section></div>
   <section class="v-appel" id="rejoindre"><div class="container v-appel__inner"><div><h2>Envie de nous <em>rejoindre</em>&nbsp;?</h2><p>Vous avez entre 18 et 40 ans&nbsp;? Venez à notre prochaine rencontre ou envoyez votre demande.</p></div><div class="v-actions"><a class="v-btn" id="oRejoindre2" href="ol.html#joinForm">Demander à rejoindre</a></div></div></section>
 </main>
 
@@ -183,6 +189,7 @@
 <script src="js/evenements.js"></script>
 <script src="js/vitrine.js"></script>
 <script src="js/organes.js"></script>
+<script src="js/partenaires.js"></script>
 <script src="js/organisation.js"></script>
 <script src="js/ui.js"></script>
 </body>

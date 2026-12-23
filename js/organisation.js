@@ -82,6 +82,8 @@
       if (old.length) { $('oPassesBloc').hidden = false; $('oPasses').innerHTML = old.map(function (e) { return E.ligne(e, { action: 'Voir' }); }).join(''); }
     });
 
+    JCIPartenaires.pourOl(c, o.id, $('partenaires'), $('oPart')).then(function (n) { if (n) $('mPart').hidden = false; if (n && location.hash === '#partenaires') $('partenaires').scrollIntoView(); });
+
     /* Comité Directeur Local */
     JCIOrganes.injecterCss();
     c.rpc('composition_organe', { p_organe: 'ol', p_ol: o.id }).then(function (r) {

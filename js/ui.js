@@ -66,9 +66,11 @@
   var nav = navbar.querySelector('.navbar__nav'), attente = 0;
   function deborde() { return nav && nav.offsetParent && nav.scrollWidth > nav.clientWidth + 1; }
   function ajuster() {
+    navbar.classList.add('navbar--mesure'); /* sans transition, sinon la mesure se fait avant le resserrement */
     navbar.classList.remove('navbar--serre', 'navbar--tiroir');
     if (deborde()) navbar.classList.add('navbar--serre');
     if (deborde()) navbar.classList.add('navbar--tiroir');
+    void navbar.offsetWidth; navbar.classList.remove('navbar--mesure');
   }
   function bientot() { cancelAnimationFrame(attente); attente = requestAnimationFrame(ajuster); }
   window.addEventListener('resize', bientot);
