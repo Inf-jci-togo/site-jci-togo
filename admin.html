@@ -1141,24 +1141,8 @@
 
       <!-- Événements (niveau 4+) -->
       <div class="adm-card" id="evCard" hidden>
-        <div class="adm-card__head"><span class="adm-card__title">Événements</span><button class="adm-btn adm-btn--primary" type="button" id="evNouveau">+ Nouvel événement</button></div>
-        <form id="evForm" class="adm-card__body--pad pub-form" hidden novalidate>
-          <input type="hidden" id="evId">
-          <div class="pub-grid">
-            <label class="pub-full">Titre *<input id="evTitre" maxlength="200" placeholder="ex. Convention Nationale 2027"></label>
-            <label>Date de début *<input id="evDebut" type="date"></label>
-            <label>Date de fin (facultatif)<input id="evFin" type="date"></label>
-            <label>Lieu<input id="evLieu" maxlength="200"></label>
-            <label>Lien « En savoir plus » (facultatif)<input id="evLien" maxlength="300" placeholder="https://…"></label>
-            <label class="pub-full">Description courte<textarea id="evResume" rows="2" maxlength="600"></textarea></label>
-            <label class="pub-check"><input id="evPublie" type="checkbox" checked> Publié sur le site</label>
-          </div>
-          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="submit">Enregistrer</button><button class="adm-btn adm-btn--ghost" type="button" id="evAnnuler">Annuler</button><span id="evMsg" role="status"></span></div>
-        </form>
-        <div class="adm-table-wrap"><table class="adm-table" aria-label="Événements">
-          <thead><tr><th scope="col">Date</th><th scope="col">Titre</th><th scope="col">État</th><th scope="col"></th></tr></thead>
-          <tbody id="evBody"><tr><td colspan="4">Chargement…</td></tr></tbody>
-        </table></div>
+        <div class="adm-card__head"><span class="adm-card__title">Événements et propositions des OL</span><a class="adm-btn adm-btn--primary" href="espace-ol.html" style="text-decoration:none">Ouvrir l'espace événements</a></div>
+        <p class="adm-card__body--pad" style="margin:0;color:var(--text-soft);font-size:.88rem">Créez les événements nationaux avec leur formulaire d'inscription, suivez les inscrits et choisissez les événements et actualités des OL à afficher sur le site principal.</p>
       </div>
 
       <!-- Ressources -->
@@ -1223,6 +1207,7 @@
         </label>
       </div>
 
+      <div class="adm-card" id="eolPageCard"><div class="adm-card__head"><span class="adm-card__title">Page de l'OL, événements et actualités</span><a class="adm-btn adm-btn--primary" href="espace-ol.html" style="text-decoration:none">Gérer la page de l'OL</a></div></div>
       <!-- Composition de l'organe (CDL, Bureau INF, CDN, Commission) -->
       <div class="adm-card" id="orgCard">
         <div class="adm-card__head">
@@ -2240,6 +2225,7 @@
   });
 })();
 </script>
+<script src="js/photo.js"></script>
 <script src="js/admin-accueil.js"></script>
 <script>
 /* ── Contenu du site : actualités et ressources (niveau 4+) ───── */
@@ -2255,7 +2241,7 @@
       '<button class="adm-btn adm-btn--danger" type="button" data-suppr="' + type + '" data-id="' + id + '">Supprimer</button></div>';
   }
   function chargerActus() {
-    c().from('actualites').select('*').order('date_publication', { ascending: false }).order('id', { ascending: false }).then(function (r) {
+    c().from('actualites').select('*').is('ol_id', null).order('date_publication', { ascending: false }).order('id', { ascending: false }).then(function (r) {
       if (r.error) { $('actuBody').innerHTML = '<tr><td colspan="5">Erreur : ' + esc(r.error.message) + '</td></tr>'; return; }
       actus = r.data || [];
       $('actuBody').innerHTML = actus.length ? actus.map(function (a) {
@@ -2893,7 +2879,7 @@
   function charger() {
     var t = cible(), n = ++tour;
     var opt = $('eolOl').selectedOptions[0];
-    $('orgCard').hidden = !!(opt && /^INF —/.test(opt.textContent));
+    $('orgCard').hidden = !!(opt && /^INF —/.test(opt.textContent)); $('eolPageCard').hidden = $('orgCard').hidden;
     if ($('orgCard').hidden || (t.organe === 'ol' && !t.ol)) return;
     $('orgForm').hidden = true;
     $('orgBody').innerHTML = '<tr><td colspan="3">Chargement…</td></tr>';

@@ -140,6 +140,7 @@
     /* Pages nécessitant une authentification minimale */
     PROTECTED_PAGES: {
       'profil.html'       : ROLES.VISITEUR,
+      'espace-ol.html'    : ROLES.VISITEUR,
       'ressources.html'   : ROLES.MEMBRE,
       'certification.html': ROLES.FORMATEUR,
       'commission.html'   : ROLES.FORMATEUR,

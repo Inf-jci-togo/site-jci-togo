@@ -39,6 +39,7 @@
 
   /* Page active */
   var page = (location.pathname.split('/').pop() || 'index.html').replace('.html','') || 'index';
+  page = { organisation: 'ol', evenement: 'evenements' }[page] || page;
   document.querySelectorAll('[data-page]').forEach(function(el) {
     if (el.dataset.page === page) { el.classList.add('is-active'); el.setAttribute('aria-current','page'); }
   });

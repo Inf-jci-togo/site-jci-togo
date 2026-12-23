@@ -33,7 +33,7 @@
   function carte(a) {
     var img = /^https:\/\//.test(a.image_url || '') ? '<img src="' + esc(a.image_url) + '" alt="" loading="lazy">' : '';
     return '<article class="v-carte"><div class="v-carte__photo' + (img ? '' : ' v-carte__photo--vide') + '">' + img + '</div>' +
-      '<p class="v-carte__date"><time datetime="' + esc(a.date_publication) + '">' + dfr(a.date_publication) + '</time></p>' +
+      '<p class="v-carte__date"><time datetime="' + esc(a.date_publication) + '">' + dfr(a.date_publication) + '</time>' + (a.organisations_locales ? ', <a href="organisation.html?ol=' + esc(a.organisations_locales.slug) + '">JCI ' + esc(a.organisations_locales.nom) + '</a>' : '') + '</p>' +
       '<h3><a href="#actu-' + a.id + '" data-actu="' + a.id + '">' + fr(a.titre) + '</a></h3><p>' + fr(a.resume || '') + '</p></article>';
   }
   function lire(a) {
@@ -49,7 +49,7 @@
   });
   function actualites(c) {
     var zones = $$('[data-actualites]'); if (!zones.length) return;
-    c.from('actualites').select('id, titre, resume, contenu, etiquette, image_url, date_publication, lien').eq('publie', true)
+    c.from('actualites').select('id, titre, resume, contenu, etiquette, image_url, date_publication, lien, organisations_locales(nom, slug)').eq('publie', true).eq('national', 'oui')
       .order('date_publication', { ascending: false }).order('id', { ascending: false }).then(function (r) {
         zones.forEach(function (z) {
           if (r.error) { vide(z, 'Les actualités n\'ont pas pu se charger. Rechargez la page.'); return; }
@@ -68,32 +68,45 @@
       (o.lieu ? '<span>' + esc(o.lieu) + '</span>' : '') + (o.resume ? '<p>' + esc(o.resume) + '</p>' : '') + '</div>' +
       (o.lien ? '<a href="' + esc(o.lien) + '">' + esc(o.action) + '</a>' : '') + '</div>';
   }
-  function evt(e) { return { debut: e.date_debut, fin: e.date_fin, titre: e.titre, lieu: e.lieu, resume: e.resume, lien: lienSur(e.lien), action: 'En savoir plus' }; }
+  function evt(e) { return { debut: e.date_debut, fin: e.date_fin, titre: e.titre, lieu: [e.organisations_locales ? 'JCI ' + e.organisations_locales.nom : '', e.lieu].filter(Boolean).join(', '), lien: 'evenement.html?id=' + e.id, action: JCIEvt.etat(e, 0).ouvert ? 'Voir et s\'inscrire' : 'Voir' }; }
   function evenements(c) {
-    var ag = $$('[data-agenda]')[0], av = $$('[data-evenements="avenir"]')[0], pa = $$('[data-evenements="passes"]')[0];
+    var ag = $$('[data-agenda]')[0], av = $$('[data-evenements="avenir"]')[0], j = aujourdhui();
     if (!ag && !av) return;
-    var j = aujourdhui();
+    var q = c.from('evenements').select(JCIEvt.COLS + ', organisations_locales(nom, slug, region)').eq('publie', true).eq('national', 'oui').order('date_debut');
+    if (av) {
+      Promise.all([q, c.from('organisations_locales').select('id, nom, region').eq('actif', true).eq('est_inf', false).order('id')]).then(function (r) {
+        if (r[0].error) { vide(av, 'Les événements n\'ont pas pu se charger. Rechargez la page.'); return; }
+        var E = r[0].data || [], so = document.getElementById('fOrg'), sr = document.getElementById('fReg'), sp = document.getElementById('fPer');
+        so.innerHTML = '<option value="">Tous</option><option value="0">JCI Togo</option>' + (r[1].data || []).map(function (o) { return '<option value="' + o.id + '">JCI ' + esc(o.nom) + '</option>'; }).join('');
+        JCIEvt.places(c, E).then(function (P) {
+          function afficher() {
+            var L = E.filter(function (e) {
+              if (so.value === '0' ? e.ol_id : so.value && String(e.ol_id) !== so.value) return false;
+              if (sr.value && (!e.organisations_locales || e.organisations_locales.region !== sr.value)) return false;
+              if (sp.value === 'passes') return JCIEvt.fini(e);
+              return !JCIEvt.fini(e) && (sp.value !== 'mois' || e.date_debut.slice(0, 7) <= j.slice(0, 7));
+            });
+            if (sp.value === 'passes') L.reverse();
+            if (!L.length) { vide(av, E.length ? 'Aucun événement ne correspond à ces choix.' : 'Aucun événement annoncé pour le moment.'); return; }
+            av.innerHTML = L.map(function (e) { return JCIEvt.ligne(e, { ol: e.organisations_locales, montrerOl: true, pris: P[e.id] }); }).join('');
+          }
+          [so, sr, sp].forEach(function (s) { s.addEventListener('change', afficher); }); afficher();
+        });
+      });
+      return;
+    }
     Promise.all([
-      c.from('evenements').select('id, titre, date_debut, date_fin, lieu, resume, lien').eq('publie', true).order('date_debut'),
-      ag ? c.from('formations').select('id, titre, type, ol_id, date_prevue, lieu, en_ligne').gte('date_prevue', j).in('statut', ['programmee', 'positionnement', 'validee_inf', 'confirmee']).order('date_prevue').limit(8) : Promise.resolve({ data: [] }),
-      ag ? c.from('organisations_locales').select('id, nom') : Promise.resolve({ data: [] })
+      q.gte('date_debut', j).limit(12),
+      c.from('formations').select('id, titre, type, ol_id, date_prevue, lieu, en_ligne').gte('date_prevue', j).in('statut', ['programmee', 'positionnement', 'validee_inf', 'confirmee']).order('date_prevue').limit(8),
+      c.from('organisations_locales').select('id, nom')
     ]).then(function (r) {
-      var E = r[0].data || [], fut = E.filter(function (e) { return (e.date_fin || e.date_debut) >= j; });
-      if (av) {
-        if (r[0].error) vide(av, 'Les événements n\'ont pas pu se charger. Rechargez la page.');
-        else if (fut.length) av.innerHTML = fut.map(evt).map(ligne).join(''); else vide(av, 'Aucun événement annoncé pour le moment.');
-        var old = E.filter(function (e) { return (e.date_fin || e.date_debut) < j; }).reverse();
-        if (old.length) { pa.innerHTML = old.map(evt).map(ligne).join(''); document.getElementById('passes').hidden = false; }
-      }
-      if (ag) {
-        if (r[0].error && r[1].error) { vide(ag, 'Le programme n\'a pas pu se charger. Rechargez la page.'); return; }
-        var OL = {}; (r[2].data || []).forEach(function (o) { OL[o.id] = o.nom; });
-        var connecte = JCIAuth.getSession && JCIAuth.getSession();
-        var L = fut.map(evt).concat((r[1].data || []).map(function (f) {
-          return { debut: f.date_prevue, titre: f.titre, lieu: [OL[f.ol_id], f.en_ligne ? 'en ligne' : f.lieu].filter(Boolean).join(', '), lien: 'formations.html', action: connecte ? 'S\'inscrire' : 'Voir et s\'inscrire' };
-        })).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; }).slice(0, +ag.getAttribute('data-agenda'));
-        if (L.length) ag.innerHTML = L.map(ligne).join(''); else vide(ag, 'Le programme 2027 sera bientôt annoncé ici.');
-      }
+      if (r[0].error && r[1].error) { vide(ag, 'Le programme n\'a pas pu se charger. Rechargez la page.'); return; }
+      var OL = {}; (r[2].data || []).forEach(function (o) { OL[o.id] = o.nom; });
+      var connecte = JCIAuth.getSession && JCIAuth.getSession();
+      var L = (r[0].data || []).map(evt).concat((r[1].data || []).map(function (f) {
+        return { debut: f.date_prevue, titre: f.titre, lieu: [OL[f.ol_id], f.en_ligne ? 'en ligne' : f.lieu].filter(Boolean).join(', '), lien: 'formations.html', action: connecte ? 'S\'inscrire' : 'Voir et s\'inscrire' };
+      })).sort(function (a, b) { return a.debut < b.debut ? -1 : 1; }).slice(0, +ag.getAttribute('data-agenda'));
+      if (L.length) ag.innerHTML = L.map(ligne).join(''); else vide(ag, 'Le programme 2027 sera bientôt annoncé ici.');
     });
   }
 
@@ -119,5 +132,6 @@
     if (!c) { $$('[data-actualites],[data-agenda],[data-evenements="avenir"]').forEach(function (z) { vide(z, 'Contenu indisponible : vérifiez votre connexion Internet puis rechargez la page.'); }); return; }
     actualites(c); evenements(c);
   }
+  window.JCIVitrine = { carte: carte, vide: vide, ajouter: function (L) { toutes = toutes.concat(L); }, lireHash: function () { var m = /^#actu-(\d+)$/.exec(location.hash); if (m) { var a = toutes.filter(function (x) { return x.id === +m[1]; })[0]; if (a) lire(a); } } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();

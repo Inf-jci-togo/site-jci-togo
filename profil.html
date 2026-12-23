@@ -389,6 +389,7 @@
 
         <div class="profil-identity__actions">
           <button type="button" class="btn-outline" id="raccCotis" hidden onclick="switchTab('tab-cotis');document.getElementById('tab-cotis').scrollIntoView({behavior:'smooth'})" style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">Cotisations</button>
+          <a href="espace-ol.html" class="btn-outline" id="raccOl" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">Espace de mon OL</a>
           <a href="commission.html" class="btn-outline" id="raccComm" hidden style="padding:0.65rem 1.1rem;font-size:0.85rem;background:transparent;border-color:rgba(255,255,255,0.4);color:var(--white);">Espace commission</a>
           <a href="admin.html" class="btn-primary" data-auth-min-role="3" hidden style="padding:0.65rem 1.25rem;font-size:0.85rem;background:var(--gold,#0097D7);border-color:var(--gold,#0097D7);">
             Administration
@@ -1627,7 +1628,9 @@ window.switchTab=function(targetId){
     $('raccCertif').hidden = !(s && s.nif);
     $('raccModules').hidden = !(s && (s.nif || s.commission || s.role >= 5));
     if (ok && !fait) { fait = true; charger(); }
+    if (s && !vuOl) { vuOl = true; JCIAuth.client().rpc('mes_ol_gerees').then(function (r) { $('raccOl').hidden = !(r.data && r.data.length); }); }
   }
+  var vuOl = false;
   document.addEventListener('jci:auth', function (e) { maj(e.detail); });
   if (window.JCIAuth) maj(JCIAuth.getSession());
 })();

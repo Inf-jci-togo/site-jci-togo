@@ -2,33 +2,12 @@
 (function (global) {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var STOCK = {}, EV = [], fait = false, BUCKET = 'site';
+  var STOCK = {}, fait = false;
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function c() { return JCIAuth.client(); }
   function dire(el, t, ok) { el.style.color = ok === true ? '#15803D' : ok === false ? '#B91C1C' : 'var(--text-soft)'; el.textContent = t; }
 
-  /* Réduit la photo dans le navigateur (JPEG, largeur maximale) puis l'envoie. Renvoie son adresse publique. */
-  function envoyer(fichier, dossier, max) {
-    return new Promise(function (ok, non) {
-      if (!/^image\/(jpeg|png|webp)$/.test(fichier.type)) return non(new Error('Choisissez une photo JPEG, PNG ou WebP.'));
-      var u = URL.createObjectURL(fichier), im = new Image();
-      im.onerror = function () { URL.revokeObjectURL(u); non(new Error('Cette photo ne peut pas être lue.')); };
-      im.onload = function () {
-        var k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
-        cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
-        var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
-        URL.revokeObjectURL(u);
-        cv.toBlob(function (b) { b ? ok(b) : non(new Error('La photo n\'a pas pu être préparée.')); }, 'image/jpeg', 0.85);
-      };
-      im.src = u;
-    }).then(function (blob) {
-      var chemin = dossier + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
-      return c().storage.from(BUCKET).upload(chemin, blob, { contentType: 'image/jpeg', cacheControl: '31536000' }).then(function (r) {
-        if (r.error) throw r.error;
-        return c().storage.from(BUCKET).getPublicUrl(chemin).data.publicUrl;
-      });
-    });
-  }
+  var envoyer = JCIPhoto.envoyer;
   function enregistrer(v) { return c().rpc('maj_contenu_site', { p_valeurs: v }).then(function (r) { if (r.error) throw r.error; }); }
 
   /* ── Page d'accueil ── */
@@ -86,44 +65,9 @@
   });
   $('aImgRetirer').addEventListener('click', function () { vueActu(''); });
 
-  /* ── Événements ── */
-  function evenements() {
-    c().from('evenements').select('*').order('date_debut', { ascending: false }).then(function (r) {
-      if (r.error) { $('evBody').innerHTML = '<tr><td colspan="4">Erreur : ' + esc(r.error.message) + '</td></tr>'; return; }
-      EV = r.data || [];
-      $('evBody').innerHTML = EV.length ? EV.map(function (x) {
-        return '<tr><td style="white-space:nowrap">' + esc(x.date_debut) + (x.date_fin ? '<br>au ' + esc(x.date_fin) : '') + '</td><td><strong>' + esc(x.titre) + '</strong>' + (x.lieu ? '<br>' + esc(x.lieu) : '') + '</td>' +
-          '<td>' + (x.publie ? '<span class="pill pill--green">Publié</span>' : '<span class="pill pill--yellow">Brouillon</span>') + '</td>' +
-          '<td><div class="adm-btn-grp"><button class="adm-btn adm-btn--ghost" type="button" data-ev="' + x.id + '">Modifier</button><button class="adm-btn adm-btn--danger" type="button" data-ev-suppr="' + x.id + '">Supprimer</button></div></td></tr>';
-      }).join('') : '<tr><td colspan="4" style="padding:1rem;color:var(--text-soft)">Aucun événement.</td></tr>';
-    });
-  }
-  function ouvrir(x) {
-    x = x || {}; $('evForm').hidden = false; $('evMsg').textContent = '';
-    $('evId').value = x.id || ''; $('evTitre').value = x.titre || ''; $('evDebut').value = x.date_debut || ''; $('evFin').value = x.date_fin || '';
-    $('evLieu').value = x.lieu || ''; $('evLien').value = x.lien || ''; $('evResume').value = x.resume || ''; $('evPublie').checked = x.id ? !!x.publie : true; $('evTitre').focus();
-  }
-  $('evNouveau').addEventListener('click', function () { ouvrir(); });
-  $('evAnnuler').addEventListener('click', function () { $('evForm').hidden = true; });
-  $('evBody').addEventListener('click', function (e) {
-    var m = e.target.closest('[data-ev]'), s = e.target.closest('[data-ev-suppr]');
-    if (m) ouvrir(EV.filter(function (x) { return x.id === +m.getAttribute('data-ev'); })[0]);
-    if (s && confirm('Supprimer définitivement cet événement ? Pour le retirer seulement du site, décochez plutôt « Publié ».'))
-      c().from('evenements').delete().eq('id', +s.getAttribute('data-ev-suppr')).then(function (r) { if (r.error) alert('Erreur : ' + r.error.message); evenements(); });
-  });
-  $('evForm').addEventListener('submit', function (e) {
-    e.preventDefault(); var v = function (i) { return $(i).value.trim(); }, m = $('evMsg');
-    var row = { titre: v('evTitre'), date_debut: v('evDebut'), date_fin: v('evFin') || null, lieu: v('evLieu') || null, lien: v('evLien') || null, resume: v('evResume') || null, publie: $('evPublie').checked };
-    if (!row.titre || !row.date_debut) { dire(m, 'Le titre et la date de début sont obligatoires.', false); return; }
-    if (row.date_fin && row.date_fin < row.date_debut) { dire(m, 'La date de fin doit venir après la date de début.', false); return; }
-    if (row.lien && !/^(https?:\/\/|[a-z0-9_-]+\.html)/i.test(row.lien)) { dire(m, 'Le lien doit commencer par https://', false); return; }
-    var id = v('evId'), q = id ? c().from('evenements').update(row).eq('id', +id) : c().from('evenements').insert(row);
-    q.then(function (r) { if (r.error) { dire(m, 'Erreur : ' + r.error.message, false); return; } $('evForm').hidden = true; evenements(); });
-  });
-
   global.JCI_ACCUEIL = { vueActu: vueActu };
   document.addEventListener('jci:auth', function (e) {
     var ok = !!(e.detail && e.detail.role >= 4); $('acCard').hidden = $('evCard').hidden = !ok;
-    if (ok && !fait) { fait = true; charger(true); evenements(); }
+    if (ok && !fait) { fait = true; charger(true); }
   });
 })(window);

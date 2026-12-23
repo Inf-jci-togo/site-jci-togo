@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/vitrine.css">
+  <link rel="stylesheet" href="css/espaces.css">
   <link rel="stylesheet" href="css/icones.css">
   <script src="js/icones.js"></script>
 </head>
@@ -64,10 +65,16 @@
 <div class="navbar-spacer" aria-hidden="true"></div>
 
 <main id="main-content">
-  <section class="v-page"><div class="container"><h1>Nos <em>événements</em></h1><p>Conventions, rencontres et activités de la JCI Togo.</p></div></section>
-  <div class="v-cercles v-cercles--droite"><section class="v-bloc container" aria-labelledby="t-av"><h2 id="t-av">À venir</h2><div class="v-dates" data-evenements="avenir"><p class="v-vide">Chargement…</p></div>
-      <p class="v-liens v-liens--ligne"><a href="formations.html">Voir aussi le programme des formations</a></p></section>
-  <section class="v-bloc container" id="passes" hidden aria-labelledby="t-pa"><hr class="v-trait"><h2 id="t-pa">Événements passés</h2><div class="v-dates" data-evenements="passes"></div></section></div>
+  <section class="v-page"><div class="container"><h1>Nos <em>événements</em></h1><p>Les événements de la JCI Togo et de ses 13 Organisations Locales. Ouverts à tous.</p></div></section>
+  <div class="v-cercles v-cercles--droite"><section class="v-bloc container" aria-label="Liste des événements">
+    <div class="e-filtres">
+      <label>Organisateur<select id="fOrg"><option value="">Tous</option></select></label>
+      <label>Région<select id="fReg"><option value="">Toutes</option><option value="lome">Grand Lomé</option><option value="maritime">Maritime</option><option value="plateaux">Plateaux</option><option value="kara">Kara</option></select></label>
+      <label>Période<select id="fPer"><option value="">À venir</option><option value="mois">Ce mois</option><option value="passes">Passés</option></select></label>
+    </div>
+    <div data-evenements="avenir"><p class="v-vide">Chargement…</p></div>
+    <p class="v-liens v-liens--ligne"><a href="formations.html">Voir aussi le programme des formations</a></p>
+  </section></div>
 </main>
 
 <footer class="footer" role="contentinfo">
@@ -165,6 +172,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/evenements.js"></script>
 <script src="js/vitrine.js"></script>
 <script src="js/ui.js"></script>
 </body>
