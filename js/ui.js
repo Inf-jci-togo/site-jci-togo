@@ -58,3 +58,22 @@
   });
 
 }());
+
+(function () {
+  'use strict';
+  /* Le menu ne doit jamais être coupé, quels que soient les liens affichés et la longueur du prénom */
+  var navbar = document.getElementById('navbar'); if (!navbar) return;
+  var nav = navbar.querySelector('.navbar__nav'), attente = 0;
+  function deborde() { return nav && nav.offsetParent && nav.scrollWidth > nav.clientWidth + 1; }
+  function ajuster() {
+    navbar.classList.remove('navbar--serre', 'navbar--tiroir');
+    if (deborde()) navbar.classList.add('navbar--serre');
+    if (deborde()) navbar.classList.add('navbar--tiroir');
+  }
+  function bientot() { cancelAnimationFrame(attente); attente = requestAnimationFrame(ajuster); }
+  window.addEventListener('resize', bientot);
+  window.addEventListener('load', bientot);
+  document.addEventListener('jci:auth', bientot);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bientot);
+  ajuster();
+})();
