@@ -198,7 +198,7 @@
     background: var(--navy); color: #fff;
     transition: background .18s, transform .15s;
   }
-  .olcard__btn:hover { background: #0d2647; transform: translateY(-1px); }
+  .olcard__btn:hover { background: #1F4789; color: #fff; text-decoration: none; transform: translateY(-1px); }
   .olcard__btn svg { width: 13px; height: 13px; }
 
   /* ── SIDEBAR ─────────────────────────────────────────────── */
@@ -298,6 +298,30 @@
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/icones.css">
   <script src="js/icones.js"></script>
+  <style>
+  /* ── Carte inclinable (tilt card) : suit la souris, valeurs posées par js/tilt.js ── */
+  .olcard { --teinte: 0,151,215; position: relative; }
+  .olcard[data-region="maritime"] { --teinte: 87,188,188; }
+  .olcard[data-region="plateaux"] { --teinte: 31,71,137; }
+  .olcard[data-region="kara"] { --teinte: 239,196,15; }
+  .olcard::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 15px; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(var(--teinte), .2), rgba(var(--teinte), 0) 100%); }
+  .olcard.fade-up.tilt-retour { transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s, border-color .6s; }
+  .olcard.fade-up.is-tilt {
+    overflow: visible; z-index: 3; transform-style: preserve-3d; will-change: transform;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.035);
+    transition: transform .14s ease-out, box-shadow .3s, border-color .3s;
+    border-color: rgba(var(--teinte), .65);
+    box-shadow: var(--ox, 0px) var(--oy, 18px) 38px rgba(19,15,45,.2), 0 0 0 1px rgba(var(--teinte), .25);
+  }
+  .olcard.is-tilt::after { opacity: 1; }
+  .olcard .olcard__band { border-radius: 15px 15px 0 0; }
+  .olcard__header > *, .olcard__body > *, .olcard__footer > * { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .olcard.is-tilt > .olcard__header, .olcard.is-tilt > .olcard__body, .olcard.is-tilt > .olcard__footer { transform-style: preserve-3d; }
+  .olcard.is-tilt > .olcard__header > * { transform: translateZ(36px); }
+  .olcard.is-tilt > .olcard__body > * { transform: translateZ(20px); }
+  .olcard.is-tilt > .olcard__footer > * { transform: translateZ(30px); }
+  @media (prefers-reduced-motion: reduce) { .olcard, .olcard *, .olcard::after { transition: none !important; } }
+  </style>
 </head>
 <body>
 
@@ -1192,5 +1216,6 @@ document.querySelectorAll('.olcard__btn[data-ol-name]').forEach(function (btn) {
   });
 });
 </script>
+<script src="js/tilt.js"></script>
 </body>
 </html>
