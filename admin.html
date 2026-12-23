@@ -624,6 +624,8 @@
 </style>
   <style>.ac-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:1rem}.ac-photos h3{margin:0 0 .6rem;font-size:1rem;color:var(--navy)}.ac-photos img{display:block;width:100%;max-width:460px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.ac-photos img.ac-pres{width:150px;aspect-ratio:11/13}.ac-photos img[hidden],.ac-img img[hidden]{display:none}.ac-photos p,.ac-aide{margin:.5rem 0 0;font-size:.82rem;color:var(--text-soft)}.ac-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}.ac-btns label{position:relative;cursor:pointer;overflow:hidden}.ac-btns input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.ac-btns label:focus-within{outline:2px solid #0097D7;outline-offset:2px}.ac-img img{display:block;width:240px;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-top:.4rem}.ac-img>span{font-size:.8rem;font-weight:600}</style>
   <link rel="stylesheet" href="css/charte.css">
+  <link rel="stylesheet" href="css/icones.css">
+  <script src="js/icones.js"></script>
 </head>
 <body>
 
@@ -3174,10 +3176,11 @@ window.JCI_ACTION_FORMATION = function (action, f, apres) {
         }).join('') + '</div></details>';
     }).join('');
   }
+  var ICONES_DATES = [['', 'Aucune'], ['🌍', 'Monde'], ['🌐', 'Réseau'], ['📜', 'Charte'], ['🇹🇬', 'Drapeau'], ['🎯', 'Cible'], ['🔄', 'Réforme'], ['📍', 'Lieu'], ['🚀', 'Fusée'], ['🏆', 'Trophée'], ['🎓', 'Formation'], ['👥', 'Membres'], ['🤝', 'Partenariat'], ['📅', 'Date'], ['⭐', 'Étoile']];
   function ligneDate(d) {
     d = d || { icone: '', annee: '', titre: '', texte: '' };
-    return '<div data-ap-date style="display:grid;grid-template-columns:60px 90px 1fr auto;gap:.5rem;align-items:start;padding:.6rem 0;border-bottom:1px solid rgba(19,15,45,.08)">' +
-      '<input data-k="icone" value="' + esc(d.icone) + '" placeholder="Icône" maxlength="8" style="' + champStyle + '">' +
+    return '<div data-ap-date style="display:grid;grid-template-columns:110px 80px 1fr auto;gap:.5rem;align-items:start;padding:.6rem 0;border-bottom:1px solid rgba(19,15,45,.08)">' +
+      '<select data-k="icone" aria-label="Icône" style="' + champStyle + '">' + ICONES_DATES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === d.icone ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
       '<input data-k="annee" value="' + esc(d.annee) + '" placeholder="Année" maxlength="12" style="' + champStyle + '">' +
       '<div><input data-k="titre" value="' + esc(d.titre) + '" placeholder="Titre" maxlength="150" style="' + champStyle + '">' +
       '<textarea data-k="texte" rows="2" placeholder="Description" maxlength="600" style="' + champStyle + '">' + esc(d.texte) + '</textarea></div>' +

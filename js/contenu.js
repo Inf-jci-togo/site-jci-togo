@@ -143,7 +143,7 @@
     "cle": "jci.valeurs",
     "libelle": "Valeurs (une par ligne)",
     "type": "lignes",
-    "defaut": "🙏 La foi\n🤝 La fraternité\n💼 La libre entreprise\n⚖️ La justice\n👤 La personne humaine\n🌍 Le service"
+    "defaut": "La foi\nLa fraternité\nLa libre entreprise\nLa justice\nLa personne humaine\nLe service"
    }
   ]
  },
@@ -308,7 +308,7 @@
       el.innerHTML = String(v).split('\n').map(function (x) { return gras(x.trim()); }).filter(Boolean).join('<br>');
     } else if (f === 'valeurs') {
       el.innerHTML = String(v).split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
-        return '<div style="background:var(--cream);border-radius:10px;padding:.75rem .85rem;border-left:3px solid var(--gold);font-weight:700;color:var(--navy);font-size:.88rem">' + esc(x) + '</div>';
+        return '<div style="background:var(--cream);border-radius:10px;padding:.75rem .85rem;border-left:3px solid var(--gold);font-weight:700;color:var(--navy);font-size:.88rem">' + iconeValeur(x) + esc(x) + '</div>';
       }).join('');
     } else if (f === 'dates') {
       var l; try { l = JSON.parse(v); } catch (e) { return; }
@@ -323,6 +323,12 @@
     }
   }
 
+  function iconeValeur(x) {
+    var l = [['foi', 'pray'], ['fraternit', 'heart-handshake'], ['entreprise', 'briefcase'], ['justice', 'scale'], ['personne', 'user'], ['service', 'world'], ['', 'star']];
+    if (/[\u2600-\u27BF\uD83C-\uD83E]/.test(x)) return '';
+    var n = l.filter(function (k) { return x.toLowerCase().indexOf(k[0]) >= 0; })[0][1];
+    return '<i class="ic ic-' + n + ' valeur-ic" aria-hidden="true"></i> ';
+  }
   function appliquer(rows) {
     var V = {}; (rows || []).forEach(function (r) { V[r.cle] = r.valeur; });
     document.querySelectorAll('[data-contenu]').forEach(function (el) {

@@ -124,7 +124,7 @@
     background:linear-gradient(135deg,var(--navy-dark),#1F4789);
     padding:2rem; display:flex; align-items:center; gap:1rem; position:relative;
   }
-  .or-card__top::after { content:'★ Or'; position:absolute; top:.85rem; right:.85rem; font-size:.65rem; font-weight:700; color:var(--gold-light); background:rgba(0,151,215,.2); border:1px solid rgba(0,151,215,.3); border-radius:50px; padding:.2rem .55rem; letter-spacing:.06em; text-transform:uppercase; }
+  .or-card__top::after { content:'Or'; position:absolute; top:.85rem; right:.85rem; font-size:.65rem; font-weight:700; color:var(--gold-light); background:rgba(0,151,215,.2); border:1px solid rgba(0,151,215,.3); border-radius:50px; padding:.2rem .55rem; letter-spacing:.06em; text-transform:uppercase; }
   .or-card__logo-wrap {
     width:72px; height:72px; border-radius:14px; flex-shrink:0;
     background:#fff; display:flex; align-items:center; justify-content:center;
@@ -164,7 +164,7 @@
     background:linear-gradient(135deg,#374151,#4B5563);
     padding:1.25rem; display:flex; align-items:center; gap:.85rem; position:relative;
   }
-  .argent-card__top::after { content:'★ Argent'; position:absolute; top:.65rem; right:.65rem; font-size:.6rem; font-weight:700; color:#E5E7EB; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:50px; padding:.15rem .5rem; letter-spacing:.05em; }
+  .argent-card__top::after { content:'Argent'; position:absolute; top:.65rem; right:.65rem; font-size:.6rem; font-weight:700; color:#E5E7EB; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:50px; padding:.15rem .5rem; letter-spacing:.05em; }
   .argent-card__logo {
     width:52px; height:52px; border-radius:10px; background:#fff; flex-shrink:0;
     display:flex; align-items:center; justify-content:center; font-size:1.4rem; box-shadow:0 2px 8px rgba(0,0,0,.2);
@@ -268,6 +268,8 @@
   }
   </style>
   <link rel="stylesheet" href="css/charte.css">
+  <link rel="stylesheet" href="css/icones.css">
+  <script src="js/icones.js"></script>
 </head>
 <body>
 
@@ -350,19 +352,19 @@
       <!-- Or -->
       <div class="tier-card tier-card--or" role="listitem">
         <div class="tier-card__header">
-          <span class="tier-card__crown" aria-hidden="true">👑</span>
+          <span class="tier-card__crown" aria-hidden="true"><i class="ic ic-crown" aria-hidden="true"></i></span>
           <div class="tier-card__level">Partenaire Or</div>
           <div class="tier-card__sub">Partenariat premium — Visibilité maximale</div>
           <span class="tier-card__badge">Niveau 1</span>
         </div>
         <div class="tier-card__body">
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo grand format en page d'accueil et toutes les communications</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Page dédiée sur le site JCI Togo avec présentation complète</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Présence physique (stand/banner) à tous les événements nationaux</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mentions régulières sur les réseaux sociaux (Facebook, Instagram, LinkedIn)</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Rapport d'impact annuel avec données sur l'audience atteinte</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Accès aux données agrégées des formations et certifications</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation aux sessions de formation pour vos collaborateurs</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Logo grand format en page d'accueil et toutes les communications</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Page dédiée sur le site JCI Togo avec présentation complète</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Présence physique (stand/banner) à tous les événements nationaux</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Mentions régulières sur les réseaux sociaux (Facebook, Instagram, LinkedIn)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Rapport d'impact annuel avec données sur l'audience atteinte</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Accès aux données agrégées des formations et certifications</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Invitation aux sessions de formation pour vos collaborateurs</div>
         </div>
         <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="color:var(--gold-dark);text-decoration:none"><strong>difjcitogo@gmail.com</strong></a></div>
       </div>
@@ -370,18 +372,18 @@
       <!-- Argent -->
       <div class="tier-card tier-card--argent" role="listitem">
         <div class="tier-card__header">
-          <span class="tier-card__crown" aria-hidden="true">🥈</span>
+          <span class="tier-card__crown" aria-hidden="true"><i class="ic ic-medal" aria-hidden="true"></i></span>
           <div class="tier-card__level">Partenaire Argent</div>
           <div class="tier-card__sub">Partenariat intermédiaire</div>
           <span class="tier-card__badge">Niveau 2</span>
         </div>
         <div class="tier-card__body">
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo et lien sur la page Partenaires du site JCI Togo</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention dans le rapport annuel d'activités</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mentions sur les réseaux sociaux (2 fois/trimestre)</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation aux événements et congrès nationaux</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Affichage du logo sur les supports de formation</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Newsletter JCI Togo envoyée à vos équipes</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Logo et lien sur la page Partenaires du site JCI Togo</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Mention dans le rapport annuel d'activités</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Mentions sur les réseaux sociaux (2 fois/trimestre)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Invitation aux événements et congrès nationaux</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Affichage du logo sur les supports de formation</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Newsletter JCI Togo envoyée à vos équipes</div>
         </div>
         <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="text-decoration:none;color:inherit">difjcitogo@gmail.com</a></div>
       </div>
@@ -389,17 +391,17 @@
       <!-- Bronze -->
       <div class="tier-card tier-card--bronze" role="listitem">
         <div class="tier-card__header">
-          <span class="tier-card__crown" aria-hidden="true">🥉</span>
+          <span class="tier-card__crown" aria-hidden="true"><i class="ic ic-medal" aria-hidden="true"></i></span>
           <div class="tier-card__level">Partenaire Bronze</div>
           <div class="tier-card__sub">Partenariat de soutien</div>
           <span class="tier-card__badge">Niveau 3</span>
         </div>
         <div class="tier-card__body">
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Logo et lien sur la page Partenaires</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention dans le rapport annuel</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Mention sur les réseaux sociaux (1 fois/semestre)</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Invitation au congrès national annuel</div>
-          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true">✓</span>Accès aux publications JCI Togo</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Logo et lien sur la page Partenaires</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Mention dans le rapport annuel</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Mention sur les réseaux sociaux (1 fois/semestre)</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Invitation au congrès national annuel</div>
+          <div class="tier-avantage"><span class="tier-avantage__check" aria-hidden="true"><i class="ic ic-check" aria-hidden="true"></i></span>Accès aux publications JCI Togo</div>
         </div>
         <div class="tier-card__footer">Contact : <a href="mailto:difjcitogo@gmail.com" style="text-decoration:none;color:inherit">difjcitogo@gmail.com</a></div>
       </div>
@@ -413,7 +415,7 @@
 <section class="partners-section" aria-labelledby="p2027-title">
   <div class="container">
     <div style="max-width:760px;margin:0 auto;text-align:center;background:#fff;border:1px solid rgba(0,151,215,.3);border-radius:16px;padding:2.5rem 2rem;box-shadow:0 4px 18px rgba(19,15,45,.06)">
-      <div aria-hidden="true" style="font-size:2rem;margin-bottom:.5rem">🤝</div>
+      <div aria-hidden="true" style="font-size:2rem;margin-bottom:.5rem"><i class="ic ic-heart-handshake" aria-hidden="true"></i></div>
       <h2 id="p2027-title" style="font-family:var(--font-serif);font-size:1.9rem;color:var(--navy);margin:0 0 .6rem">Partenaires du mandat 2027</h2>
       <p style="color:var(--text-soft,#5b6472);line-height:1.7;margin:0 0 1.4rem">
         Les partenaires qui accompagnent la JCI Togo et l'Institut National de Formation pour le mandat 2027,
@@ -451,7 +453,7 @@
         <div class="contact-box">
           <strong>Besoin d'informations complémentaires ?</strong><br>
           Contactez notre Direction des Partenariats :<br>
-          📧 <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a>
+          <i class="ic ic-mail" aria-hidden="true"></i> <a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a>
         </div>
       </div>
 
@@ -504,9 +506,9 @@
               <label class="pf-label" for="tierSouhaite">Niveau de partenariat souhaité <span aria-label="obligatoire">*</span></label>
               <select class="pf-select" id="tierSouhaite" required>
                 <option value="">— Choisir un niveau —</option>
-                <option value="or">🥇 Partenaire Or — Visibilité maximale</option>
-                <option value="argent">🥈 Partenaire Argent — Intermédiaire</option>
-                <option value="bronze">🥉 Partenaire Bronze — Soutien</option>
+                <option value="or">Partenaire Or — Visibilité maximale</option>
+                <option value="argent">Partenaire Argent — Intermédiaire</option>
+                <option value="bronze">Partenaire Bronze — Soutien</option>
               </select>
             </div>
           </div>

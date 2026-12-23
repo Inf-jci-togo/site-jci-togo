@@ -63,7 +63,7 @@ main { background: #fff; }
 
 /* Cercles de la charte, en fond des blocs blancs */
 .v-cercles { position: relative; }
-.v-cercles::before { content: ''; position: absolute; inset: 0; background: url(../assets/img/cercles.svg) no-repeat; pointer-events: none; }
+.v-cercles::before { content: ''; position: absolute; inset: 0; background: url(../assets/img/cercles.svg) no-repeat; opacity: .42; pointer-events: none; }
 .v-cercles > * { position: relative; }
 .v-cercles--droite::before { background-position: right -430px top 0; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 320px, transparent 760px); mask-image: linear-gradient(to bottom, #000 0, #000 320px, transparent 760px); }
 .v-cercles--gauche::before { background-position: left -470px top 0; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); mask-image: linear-gradient(to bottom, #000 45%, transparent 96%); }
