@@ -3,8 +3,9 @@
    Bleu JCI #0097D7, bleu nuit #130F2D, marine #1F4789, turquoise #57BCBC
    Chargée en dernier sur chaque page.
    =================================================================== */
+body { font-variant-numeric: lining-nums; }
 body:has(.navbar) { background: #fff; }
-.navbar { height: 72px; background-color: #fff; border-bottom: 1px solid #E3EBEF; }
+.navbar { height: 72px; background: linear-gradient(100deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.8) 40%, rgba(255,255,255,.3) 100%), #fff url(../assets/img/motif-menu.webp) 50% 40% / 700px 280px; border-bottom: 1px solid #E3EBEF; }
 .navbar::after, .footer::before { display: none; }
 .navbar--scrolled { box-shadow: 0 2px 14px rgba(19,15,45,.08); }
 .navbar-spacer { height: 72px; }
@@ -39,61 +40,47 @@ body:has(.navbar) { background: #fff; }
 .btn-primary, .btn-outline { border-radius: 6px; }
 .btn-primary, .btn-primary:hover { color: #130F2D; }
 
-/* ── Accueils (JCI Togo et INF) ───────────────────────────────── */
-.hero { background: #F3F9FC; min-height: 0; display: block; }
-.hero::before, .hero::after { display: none; }
-.hero__body { display: block; min-height: 0; padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(3rem, 6vw, 5rem); text-align: center; }
-.hero__content { max-width: 760px; margin: 0 auto; }
-.hero__title { color: var(--navy); font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.12; }
-.hero__title em { color: inherit; font-style: normal; font-weight: inherit; }
-.hero__subtitle { color: var(--text-soft); max-width: 600px; margin-left: auto; margin-right: auto; }
-.hero__actions { justify-content: center; }
-.hero__stats { background: #fff; border: 0; border-bottom: 1px solid rgba(19,15,45,.07); }
-.hero__stat + .hero__stat::before { background: rgba(19,15,45,.1); }
-.hero__stat-number { color: var(--navy); }
-.hero__stat-label { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .92rem; }
-
 /* ── Sections ─────────────────────────────────────────────────── */
 .section { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
 .btn-primary::before { display: none; }
 .btn-primary:hover, .btn-outline:hover { transform: none; box-shadow: none; }
 .btn-primary:hover { background: var(--gold-dark); }
 
-.hero__deco, .hero__scroll { display: none; }
-.hero__quote, .hero blockquote { border: 0; padding: 0; margin-left: auto; margin-right: auto; color: #1F4789; }
-.hero__theme { justify-content: center; border: 0; padding: 0; }
-.hero__theme-label { display: none; }
-.hero__theme-text { color: #1F4789; font-style: normal; font-weight: 600; }
-.hero__eyebrow { background: #DDF1FA; border-color: #BFE5F5; color: #1F4789; }
-.hero .btn-outline--light, .hero .btn-outline--light:hover { border-color: #B9C6CE; color: #130F2D; background: #fff; }
 .status-chips { flex-wrap: wrap; }
 @media (max-width: 768px) { .status-chips { flex: 1 1 100%; min-width: 0; } }
 
-/* ── En-têtes des autres pages ────────────────────────────────── */
-.ap-header, .ol-header, .part-header, .page-header, .cert-header, .res-header, .mod-header {
-  background: #F3F9FC; color: var(--text);
-  padding: clamp(2rem, 4vw, 3rem) 0;
-  border-bottom: 1px solid rgba(19,15,45,.07);
+/* ── Haut des pages : violet foncé de la charte et cercles discrets ── */
+.ap-header, .ol-header, .part-header, .page-header, .cert-header, .res-header, .mod-header, .v-page, .profil-hero {
+  position: relative; overflow: hidden; border: 0; color: #fff;
+  background:
+    url(../assets/img/cercles-clair.svg) right -210px center / 840px no-repeat,
+    url(../assets/img/cercles-clair.svg) left -150px bottom -270px / 420px no-repeat,
+    radial-gradient(ellipse 55% 120% at 88% 40%, rgba(78,75,98,.5), rgba(78,75,98,0)),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 1.6px) 0 0 / 30px 30px,
+    #130F2D;
 }
-.ap-header::before, .ol-header::before, .part-header::before, .page-header::before,
-.cert-header::before, .res-header::before, .mod-header::before { display: none; }
-.ap-header h1, .ol-header h1, .part-header h1, .cert-header h1, .res-header h1, .mod-header h1,
-.page-header__title { color: var(--navy); }
-.page-header__title em, .cert-header h1 em { color: inherit; font-style: normal; font-weight: inherit; }
-.ap-header__desc, .ol-header__desc, .part-header__desc, .page-header__desc,
-.cert-header__desc, .res-header__desc, .mod-header__desc { color: var(--text-soft); }
-.ap-eyebrow, .ol-eyebrow, .part-eyebrow, .page-header__eyebrow,
-.cert-header__eyebrow, .res-header__eyebrow, .mod-header__eyebrow { display: none; }
-.breadcrumb, .mod-header .breadcrumb,
-.breadcrumb a, .mod-header .breadcrumb a, .breadcrumb__item { color: var(--muted); }
-.breadcrumb a:hover, .breadcrumb__item:hover, .breadcrumb__item--current { color: var(--gold-dark); }
-.breadcrumb__sep { color: rgba(19,15,45,.3); }
-.ap-kpi, .ol-kpi, .part-kpi { background: none; border: 0; padding: 0; color: var(--text-soft); }
-.ap-kpi strong, .ol-kpi strong, .part-kpi strong, .ap-kpi span, .ol-kpi span { color: var(--navy); }
-.ap-kpis, .ol-kpis, .part-kpis { gap: .5rem 1.75rem; }
-.ap-kpi__dot, .ol-kpi__dot, .part-kpi__dot { display: none; }
-.kpi__value { color: var(--navy); }
-.kpi__label { color: var(--muted); text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.ap-header, .ol-header, .part-header, .page-header, .cert-header, .res-header, .mod-header, .v-page { padding: clamp(2.25rem, 4.5vw, 3.5rem) 0; }
+.ap-header::before, .ol-header::before, .part-header::before, .page-header::before, .cert-header::before, .res-header::before, .mod-header::before, .v-page::before, .profil-hero::before, .ap-header::after, .ol-header::after, .part-header::after, .page-header::after, .cert-header::after, .res-header::after, .mod-header::after, .v-page::after, .profil-hero::after { display: none; }
+.ap-header h1, .ol-header h1, .part-header h1, .page-header h1, .cert-header h1, .res-header h1, .mod-header h1, .v-page h1 { margin: 0 0 .65rem; color: #fff; font-family: var(--font-titre); font-size: clamp(2.6rem, 5vw, 3.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -.01em; }
+.ap-header h1 em, .ol-header h1 em, .part-header h1 em, .page-header h1 em, .cert-header h1 em, .res-header h1 em, .mod-header h1 em, .v-page h1 em { color: #7FD0F2; font-style: italic; font-weight: 600; }
+.ap-header p, .ol-header p, .part-header p, .page-header p, .cert-header p, .res-header p, .mod-header p, .v-page p { margin-top: 0; color: #D3D9E8; max-width: 640px; }
+.v-page p { margin: 0; font-size: 1.06rem; line-height: 1.6; }
+.ap-eyebrow, .ol-eyebrow, .part-eyebrow, .page-header__eyebrow, .cert-header__eyebrow, .res-header__eyebrow, .mod-header__eyebrow { display: none; }
+.breadcrumb, .mod-header .breadcrumb, .breadcrumb a, .mod-header .breadcrumb a, .breadcrumb__item, .breadcrumb [aria-current] { color: #B9C3DA; }
+.breadcrumb a:hover, .breadcrumb__item:hover, .breadcrumb__item--current { color: #fff; }
+.breadcrumb__sep { color: rgba(255,255,255,.4); }
+.ap-kpi, .ol-kpi, .part-kpi, .res-kpi, .cert-kpi { background: none; border: 0; padding: 0; color: #C6CEE0; }
+.ap-kpi strong, .ol-kpi strong, .part-kpi strong, .res-kpi strong, .cert-kpi strong, .ap-kpi span, .ol-kpi span { color: #fff; }
+.ap-kpis, .ol-kpis, .part-kpis, .res-kpis, .cert-kpis { gap: .5rem 1.75rem; }
+.ap-kpi__dot, .ol-kpi__dot, .part-kpi__dot, .res-kpi__dot, .cert-kpi__dot { display: none; }
+.kpi { background: none; }
+.kpi__value { color: #7FD0F2; }
+.kpi__label { color: #C6CEE0; text-transform: none; letter-spacing: 0; font-size: .85rem; }
+@media (max-width: 640px) { .ap-header, .ol-header, .part-header, .page-header, .cert-header, .res-header, .mod-header, .v-page, .profil-hero { background-size: 560px, 300px, auto, 30px 30px, auto; background-position: right -240px center, left -130px bottom -190px, 0 0, 0 0, 0 0; } }
+
+/* Titres de section : même police que les grands titres */
+.section-title, .sec-h2, .join-cta h2 { font-family: var(--font-titre); font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
+.mod-header .breadcrumb__sep { margin: 0 .4rem; }
 
 /* ── Cartes ───────────────────────────────────────────────────── */
 .stat-card { box-shadow: none; }

@@ -12,7 +12,7 @@
   <!-- ── Google Fonts ───────────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
   <!-- ── Feuilles de style ──────────────────────────────────── -->
   <link rel="stylesheet" href="css/base.css">
@@ -26,444 +26,6 @@
        §1  HERO
        ══════════════════════════════════════════════════════════ */
 
-    .hero {
-      position        : relative;
-      min-height      : calc(100svh - 64px);
-      background-color: #130F2D;
-      background-image:
-        radial-gradient(ellipse 70% 60% at 5%  40%, rgba(19,15,45,0.95)  0%, transparent 65%),
-        radial-gradient(ellipse 55% 55% at 95% 15%, rgba(0,151,215,0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 45% at 90% 85%, rgba(0,151,215,0.05) 0%, transparent 55%);
-      overflow        : hidden;
-      display         : flex;
-      flex-direction  : column;
-    }
-
-    /* Grille de points subtile en fond */
-    .hero::before {
-      content         : '';
-      position        : absolute;
-      inset           : 0;
-      background-image: radial-gradient(circle, rgba(0,151,215,0.13) 1px, transparent 1px);
-      background-size : 38px 38px;
-      pointer-events  : none;
-      z-index         : 0;
-    }
-
-    /* Cercle décoratif bas-gauche */
-    .hero::after {
-      content      : '';
-      position     : absolute;
-      bottom       : -160px;
-      left         : -160px;
-      width        : 500px;
-      height       : 500px;
-      border-radius: 50%;
-      border       : 1px solid rgba(0,151,215,0.10);
-      pointer-events: none;
-      z-index      : 0;
-    }
-
-    /* ── Corps principal (titre + deco) ── */
-    .hero__body {
-      flex    : 1;
-      display : grid;
-      grid-template-columns: 1fr 1fr;
-      align-items  : center;
-      gap          : 3rem;
-      padding      : clamp(3rem, 6vw, 6rem) var(--container-pad) clamp(2rem, 4vw, 3.5rem);
-      position     : relative;
-      z-index      : 1;
-    }
-
-    /* ── Côté gauche : texte ── */
-    .hero__content { max-width: 580px; }
-
-    .hero__eyebrow {
-      display      : inline-flex;
-      align-items  : center;
-      gap          : 0.6rem;
-      padding      : 0.35em 1em;
-      background   : rgba(0,151,215,0.12);
-      border       : 1px solid rgba(0,151,215,0.28);
-      border-radius: var(--radius-full);
-      font-family  : var(--font-body);
-      font-size    : 0.72rem;
-      font-weight  : 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color        : var(--gold-light);
-      margin-bottom: 1.5rem;
-    }
-    .hero__eyebrow-dot {
-      width        : 6px;
-      height       : 6px;
-      border-radius: 50%;
-      background   : var(--gold);
-      animation    : pulse-dot 2s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.5; transform: scale(0.7); }
-    }
-
-    .hero__title {
-      font-family   : var(--font-display);
-      font-size     : clamp(2.4rem, 4.5vw, 4rem);
-      font-weight   : 700;
-      color         : var(--white);
-      line-height   : 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom : 1.5rem;
-      text-wrap     : balance;
-    }
-    .hero__title em {
-      font-style : italic;
-      font-weight: 400;
-      color      : var(--gold-light);
-    }
-
-    .hero__subtitle {
-      font-family: var(--font-body);
-      font-size  : clamp(1rem, 1.2vw, 1.15rem);
-      font-weight: 300;
-      color      : rgba(255,255,255,0.68);
-      line-height: 1.75;
-      max-width  : 50ch;
-      margin-bottom: 2.5rem;
-    }
-
-    /* Thème du mandat 2027 */
-    .hero__theme {
-      display      : flex;
-      align-items  : center;
-      gap          : 0.9rem;
-      margin       : -1rem 0 2.25rem;
-      padding-left : 1rem;
-      border-left  : 2px solid var(--gold);
-    }
-    .hero__theme-label {
-      font-family   : var(--font-body);
-      font-size     : 0.7rem;
-      font-weight   : 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color         : rgba(255,255,255,0.55);
-    }
-    .hero__theme-text {
-      font-family: var(--font-display);
-      font-size  : clamp(1.25rem, 1.8vw, 1.55rem);
-      font-style : italic;
-      font-weight: 600;
-      color      : var(--gold-light);
-    }
-    @media (max-width: 480px) {
-      .hero__theme { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    }
-
-    .hero__actions {
-      display  : flex;
-      flex-wrap: wrap;
-      gap      : 0.85rem;
-      align-items: center;
-    }
-
-    /* ── Côté droit : carte flottante ── */
-    .hero__deco {
-      position       : relative;
-      display        : flex;
-      justify-content: center;
-      align-items    : center;
-    }
-
-    /* Cercle décoratif derrière la carte */
-    .hero__deco-ring {
-      position     : absolute;
-      width        : 420px;
-      height       : 420px;
-      border-radius: 50%;
-      border       : 1px solid rgba(0,151,215,0.12);
-      top          : 50%;
-      left         : 50%;
-      transform    : translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .hero__deco-ring::before {
-      content      : '';
-      position     : absolute;
-      inset        : 24px;
-      border-radius: 50%;
-      border       : 1px dashed rgba(0,151,215,0.08);
-    }
-
-    /* Carte "Formation en cours" */
-    .hero__card {
-      position     : relative;
-      width        : 300px;
-      background   : rgba(13,30,58,0.92);
-      border       : 1px solid rgba(0,151,215,0.25);
-      border-radius: var(--radius-lg);
-      padding      : 1.5rem;
-      box-shadow   : 0 24px 64px rgba(19,15,45,0.60),
-                     0  0  0  1px rgba(0,151,215,0.08);
-      backdrop-filter: blur(16px);
-      transform    : rotate(2deg) translateY(-8px);
-      transition   : transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
-      animation    : card-float 5s ease-in-out infinite;
-    }
-    @keyframes card-float {
-      0%, 100% { transform: rotate(2deg)  translateY(-8px); }
-      50%      { transform: rotate(1.5deg) translateY(-18px); }
-    }
-    .hero__card:hover {
-      transform : rotate(0deg) translateY(-12px);
-      box-shadow: 0 32px 80px rgba(19,15,45,0.65),
-                  0  0  0 1px rgba(0,151,215,0.30),
-                  var(--shadow-gold);
-      animation : none;
-    }
-
-    /* En-tête de la carte */
-    .hero__card-header {
-      display      : flex;
-      align-items  : center;
-      justify-content: space-between;
-      margin-bottom: 1.1rem;
-    }
-    .hero__card-badge {
-      display      : inline-flex;
-      align-items  : center;
-      gap          : 0.35rem;
-      padding      : 0.28em 0.75em;
-      background   : rgba(26,127,75,0.15);
-      border       : 1px solid rgba(26,127,75,0.30);
-      border-radius: var(--radius-full);
-      font-size    : 0.65rem;
-      font-weight  : 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color        : #4ade80;
-    }
-    .hero__card-badge::before {
-      content      : '';
-      width        : 5px;
-      height       : 5px;
-      border-radius: 50%;
-      background   : #4ade80;
-      animation    : pulse-dot 1.8s ease-in-out infinite;
-    }
-    .hero__card-more {
-      display        : flex;
-      align-items    : center;
-      gap            : 2px;
-      color          : rgba(255,255,255,0.30);
-      cursor         : default;
-    }
-    .hero__card-more span {
-      display      : block;
-      width        : 3px;
-      height       : 3px;
-      border-radius: 50%;
-      background   : currentColor;
-    }
-
-    /* Titre de la formation */
-    .hero__card-title {
-      font-family   : var(--font-display);
-      font-size     : 1.2rem;
-      font-weight   : 600;
-      color         : var(--white);
-      line-height   : 1.25;
-      letter-spacing: -0.01em;
-      margin-bottom : 1rem;
-    }
-
-    /* Formateur */
-    .hero__card-formateur {
-      display      : flex;
-      align-items  : center;
-      gap          : 0.6rem;
-      margin-bottom: 1.1rem;
-    }
-    .hero__card-avatar {
-      width        : 30px;
-      height       : 30px;
-      border-radius: 50%;
-      background   : linear-gradient(135deg, var(--navy-light), var(--gold-dark));
-      display      : flex;
-      align-items  : center;
-      justify-content: center;
-      font-family  : var(--font-display);
-      font-size    : 0.7rem;
-      font-weight  : 700;
-      color        : var(--white);
-      letter-spacing: 0.04em;
-      flex-shrink  : 0;
-    }
-    .hero__card-formateur-info {
-      display       : flex;
-      flex-direction: column;
-      gap           : 1px;
-    }
-    .hero__card-formateur-name {
-      font-size  : 0.8rem;
-      font-weight: 500;
-      color      : rgba(255,255,255,0.90);
-    }
-    .hero__card-formateur-role {
-      font-size: 0.68rem;
-      color    : rgba(255,255,255,0.45);
-    }
-
-    /* Barre de progression */
-    .hero__card-progress { margin-bottom: 1rem; }
-    .hero__card-progress-label {
-      display        : flex;
-      justify-content: space-between;
-      font-size      : 0.68rem;
-      color          : rgba(255,255,255,0.50);
-      margin-bottom  : 0.4rem;
-    }
-    .hero__card-progress-track {
-      height       : 4px;
-      background   : rgba(255,255,255,0.10);
-      border-radius: var(--radius-full);
-      overflow     : hidden;
-    }
-    .hero__card-progress-fill {
-      height       : 100%;
-      width        : 50%;
-      background   : linear-gradient(90deg, var(--gold-dark), var(--gold));
-      border-radius: var(--radius-full);
-    }
-
-    /* Métadonnées bas de carte */
-    .hero__card-meta {
-      display: flex;
-      gap    : 1rem;
-    }
-    .hero__card-meta-item {
-      display    : flex;
-      align-items: center;
-      gap        : 0.35rem;
-      font-size  : 0.68rem;
-      color      : rgba(255,255,255,0.45);
-    }
-    .hero__card-meta-item svg {
-      width     : 11px;
-      height    : 11px;
-      color     : var(--gold);
-      opacity   : 0.70;
-      flex-shrink: 0;
-    }
-
-    /* Petite carte secondaire (en arrière-plan) */
-    .hero__card-mini {
-      position     : absolute;
-      right        : -56px;
-      bottom       : -72px;
-      width        : 180px;
-      background   : rgba(19,44,82,0.88);
-      border       : 1px solid rgba(0,151,215,0.18);
-      border-radius: var(--radius-md);
-      padding      : 1rem;
-      box-shadow   : 0 12px 32px rgba(19,15,45,0.45);
-      backdrop-filter: blur(12px);
-      z-index      : -1;
-    }
-    .hero__card-mini-label {
-      font-size     : 0.62rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color         : rgba(255,255,255,0.40);
-      margin-bottom : 0.35rem;
-    }
-    .hero__card-mini-val {
-      font-family: var(--font-display);
-      font-size  : 1.5rem;
-      font-weight: 700;
-      color      : var(--gold-light);
-      line-height: 1;
-    }
-    .hero__card-mini-sub {
-      font-size: 0.7rem;
-      color    : rgba(255,255,255,0.45);
-      margin-top: 0.2rem;
-    }
-
-    /* ── Barre de statistiques ── */
-    .hero__stats {
-      position : relative;
-      z-index  : 1;
-      border-top: 1px solid rgba(0,151,215,0.15);
-      background: rgba(19,15,45,0.60);
-      backdrop-filter: blur(8px);
-    }
-    .hero__stats-inner {
-      display        : flex;
-      justify-content: center;
-      align-items    : stretch;
-      padding        : 0;
-    }
-    .hero__stat {
-      flex      : 1;
-      display   : flex;
-      flex-direction: column;
-      align-items   : center;
-      justify-content: center;
-      padding   : 1.6rem 1rem;
-      position  : relative;
-      max-width : 280px;
-    }
-    .hero__stat + .hero__stat::before {
-      content   : '';
-      position  : absolute;
-      left      : 0;
-      top       : 20%;
-      height    : 60%;
-      width     : 1px;
-      background: rgba(0,151,215,0.20);
-    }
-    .hero__stat-number {
-      font-family   : var(--font-display);
-      font-size     : clamp(2rem, 3vw, 2.75rem);
-      font-weight   : 700;
-      color         : var(--gold-light);
-      line-height   : 1;
-      letter-spacing: -0.02em;
-      margin-bottom : 0.3rem;
-    }
-    .hero__stat-label {
-      font-family   : var(--font-body);
-      font-size     : 0.75rem;
-      font-weight   : 400;
-      color         : rgba(255,255,255,0.52);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-align    : center;
-    }
-
-    /* Flèche scroll vers le bas */
-    .hero__scroll {
-      position   : absolute;
-      bottom     : 2rem;
-      left       : 50%;
-      transform  : translateX(-50%);
-      z-index    : 2;
-      display    : flex;
-      flex-direction: column;
-      align-items: center;
-      gap        : 0.35rem;
-      color      : rgba(255,255,255,0.30);
-      font-size  : 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor     : pointer;
-      animation  : bounce-arrow 2.2s ease-in-out infinite;
-      transition : color var(--transition);
-    }
-    .hero__scroll:hover { color: rgba(255,255,255,0.60); }
-    .hero__scroll svg { width: 18px; height: 18px; }
     @keyframes bounce-arrow {
       0%, 100% { transform: translateX(-50%) translateY(0); }
       50%      { transform: translateX(-50%) translateY(6px); }
@@ -1032,6 +594,7 @@
 
   </style>
   <link rel="stylesheet" href="css/charte.css">
+  <link rel="stylesheet" href="css/vitrine.css">
 </head>
 
 <!-- .page--hero-overlap masque le .navbar-spacer dans base.css (hero couvre tout sauf navbar) -->
@@ -1087,146 +650,37 @@
   <!-- ────────────────────────────────────────────────────────
        §1  HERO
        ──────────────────────────────────────────────────────── -->
-  <section class="hero" aria-label="Page d'accueil JCI TOGO INF">
-
-    <div class="hero__body container">
-
-      <!-- Texte principal -->
-      <div class="hero__content">
-
-        <span class="hero__eyebrow">
-          <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-          INF — Institut National de Formation · Mandat 2027
-        </span>
-
-        <h1 class="hero__title">
-          Former les <em>leaders</em><br>
-          de demain<br>
-          au Togo.
-        </h1>
-
-        <p class="hero__subtitle">
-          La plateforme officielle de l'INF JCI Togo pour gérer les formations,
-          certifier les formateurs et renforcer le leadership au Togo.
-        </p>
-
-        <!-- Thème national du mandat 2027 -->
-        <div class="hero__theme">
-          <span class="hero__theme-label">Thème 2027</span>
-          <span class="hero__theme-text">« Guider par nos valeurs »</span>
-        </div>
-
-        <div class="hero__actions">
-          <a href="profil.html"    class="btn-primary">
-            Rejoindre la plateforme
-          </a>
-          <a href="formations.html" class="btn-outline btn-outline--light">
-            Découvrir les formations
-          </a>
-        </div>
-
-      </div><!-- /.hero__content -->
-
-      <!-- Carte décorative -->
-      <div class="hero__deco" aria-hidden="true">
-        <div class="hero__deco-ring"></div>
-
-        <!-- Petite carte secondaire (derrière) -->
-        <div class="hero__card-mini">
-          <p class="hero__card-mini-label">Formateurs actifs</p>
-          <p class="hero__card-mini-val" data-stat="formateurs_actifs">148</p>
-          <p class="hero__card-mini-sub">dans <span data-stat="ol_actives">13</span> OL</p>
-        </div>
-
-        <!-- Carte principale : Mandat 2027 -->
-        <div class="hero__card">
-
-          <div class="hero__card-header">
-            <span class="hero__card-badge">Mandat 2027</span>
-            <div class="hero__card-more">
-              <span></span><span></span><span></span>
-            </div>
-          </div>
-
-          <h3 class="hero__card-title">Guider par<br>nos valeurs</h3>
-
-          <div class="hero__card-formateur">
-            <div class="hero__card-avatar">AH</div>
-            <div class="hero__card-formateur-info">
-              <span class="hero__card-formateur-name">Hodabalo AKATITO</span>
-              <span class="hero__card-formateur-role">Président National 2027</span>
-            </div>
-          </div>
-
-          <div class="hero__card-formateur">
-            <div class="hero__card-avatar">AK</div>
-            <div class="hero__card-formateur-info">
-              <span class="hero__card-formateur-name">Kokou Jean-Pierre AGONGLOVI</span>
-              <span class="hero__card-formateur-role">Directeur de l'INF 2027</span>
-            </div>
-          </div>
-
-          <div class="hero__card-meta">
-            <div class="hero__card-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              13 Organisations Locales
-            </div>
-            <div class="hero__card-meta-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-              <span data-stat="formateurs_actifs">148</span> formateurs
-            </div>
-          </div>
-
-        </div><!-- /.hero__card -->
-      </div><!-- /.hero__deco -->
-
-    </div><!-- /.hero__body -->
-
-    <!-- Barre de statistiques -->
-    <div class="hero__stats" id="heroStats">
-      <div class="hero__stats-inner container">
-
-        <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="13" data-suffix="" data-stat-counter="ol_actives">
-            0
-          </span>
-          <span class="hero__stat-label">Organisations Locales</span>
-        </div>
-
-        <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="253" data-suffix="" data-stat-counter="formations_annee">
-            0
-          </span>
-          <span class="hero__stat-label">Formations en <span data-stat="annee">2026</span></span>
-        </div>
-
-        <div class="hero__stat">
-          <span class="hero__stat-number" data-counter="148" data-suffix="" data-stat-counter="formateurs_actifs">
-            0
-          </span>
-          <span class="hero__stat-label">Formateurs INF actifs</span>
-        </div>
-
+  <section class="v-hero v-hero--inf" aria-label="Accueil de l'espace INF">
+    <img class="v-hero__photo" src="assets/img/accueil.jpg" alt="Photo de famille de la JCI Togo" width="1080" height="607" data-contenu="accueil.photo" data-format="image" fetchpriority="high">
+    <div class="v-hero__inner container">
+      <div class="v-hero__texte">
+        <p class="v-hero__mandat">INF, Institut National de Formation, mandat 2027</p>
+        <h1>Former les <em>leaders</em> de demain au Togo</h1>
+        <p>La plateforme officielle de l'INF JCI Togo pour gérer les formations, certifier les formateurs et renforcer le leadership au Togo.</p>
+        <div class="v-actions"><a href="formations.html" class="v-btn">Voir les formations</a><a href="certification.html" class="v-btn v-btn--clair">Ma certification</a></div>
       </div>
-    </div><!-- /.hero__stats -->
+      <div class="v-deco">
+        <div class="v-deco__cadre">
+          <div class="v-mini"><span>Formateurs</span><strong data-stat="formateurs_actifs">148</strong><span>actifs, <span data-stat="ol_actives">13</span> OL</span></div>
+          <div class="v-carte-f">
+            <div class="v-carte-f__tete"><span class="v-carte-f__badge">Mandat 2027</span><span class="v-carte-f__pts" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <p class="v-carte-f__theme" data-contenu="accueil.theme">Guider par nos valeurs</p>
+            <div class="v-carte-f__pers"><span class="v-carte-f__ini" data-initiales="accueil.president" aria-hidden="true">AH</span><span><strong data-contenu="accueil.president">Hodabalo AKATITO</strong><small data-contenu="accueil.fonction">Président National 2027</small></span></div>
+            <div class="v-carte-f__pers"><span class="v-carte-f__ini" data-initiales="accueil.directeur" aria-hidden="true">AK</span><span><strong data-contenu="accueil.directeur">Kokou Jean-Pierre AGONGLOVI</strong><small>Directeur de l'INF 2027</small></span></div>
+            <p class="v-carte-f__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span data-stat="ol_actives">13</span> Organisations Locales</span></p>
+            <p class="v-carte-f__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><span data-stat="formateurs_actifs">148</span> formateurs</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Flèche scroll -->
-    <a href="#actualites" class="hero__scroll" aria-label="Défiler vers le contenu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="6 9 12 15 18 9"/>
-      </svg>
-    </a>
-
-  </section><!-- /.hero -->
+  <section class="v-chiffres container" aria-label="Chiffres clés de l'INF">
+    <div><strong data-stat="ol_actives">13</strong><span>Organisations Locales</span></div>
+    <div><strong data-stat="formations_annee">253</strong><span>formations en <span data-stat="annee">2026</span></span></div>
+    <div><strong data-stat="formateurs_actifs">148</strong><span>formateurs INF actifs</span></div>
+  </section>
+  <div class="container"><hr class="v-trait"></div>
 
 
   <section class="actualites section" id="actualites" aria-labelledby="actu-heading">
@@ -1236,7 +690,7 @@
         <div class="section-header__left">
           <span class="section-eyebrow">Actualités</span>
           <h2 class="section-title" id="actu-heading">
-            Les dernières nouvelles<br>de l'INF
+            Les dernières <em>nouvelles</em> de l'INF
           </h2>
         </div>
         <a href="#" class="section-header__link" aria-label="Voir toutes les actualités">
@@ -1585,6 +1039,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/contenu.js"></script>
 <script src="js/stats.js"></script>
 <script>
 /* ── Actualités : lues dans la base (les 3 dernières publiées) ── */

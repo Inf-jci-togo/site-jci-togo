@@ -83,6 +83,7 @@
 
   /* ── Typographie ── */
   --font-display  : 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-titre: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; /* grands titres */
   --font-serif    : 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body     : 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono     : 'Courier New', 'Lucida Console', monospace;

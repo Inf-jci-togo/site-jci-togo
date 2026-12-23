@@ -14,19 +14,19 @@
   <meta name="description" content="Découvrez les 13 Organisations Locales de la JCI Togo réparties sur tout le territoire national, leurs présidents, projets et formateurs INF.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <style>
   /* ── COULEURS RÉGIONALES ─────────────────────────────────── */
   :root {
-    --reg-lome:     #1D4ED8;
-    --reg-maritime: #059669;
-    --reg-plateaux: #D97706;
-    --reg-centrale: #7C3AED;
-    --reg-kara:     #DC2626;
-    --reg-savanes:  #0891B2;
+    --reg-lome:     #0097D7;
+    --reg-maritime: #57BCBC;
+    --reg-plateaux: #1F4789;
+    --reg-centrale: #130F2D;
+    --reg-kara:     #EFC40F;
+    --reg-savanes:  #4E4B62;
   }
 
   /* ── PAGE HEADER ─────────────────────────────────────────── */
@@ -102,12 +102,12 @@
 
   /* Bande colorée + header */
   .olcard__band { height: 5px; }
-  .olcard__band--lome     { background: linear-gradient(90deg, var(--reg-lome), #3B82F6); }
-  .olcard__band--maritime { background: linear-gradient(90deg, var(--reg-maritime), #34D399); }
-  .olcard__band--plateaux { background: linear-gradient(90deg, var(--reg-plateaux), #FBBf24); }
-  .olcard__band--centrale { background: linear-gradient(90deg, var(--reg-centrale), #A78BFA); }
-  .olcard__band--kara     { background: linear-gradient(90deg, var(--reg-kara), #F87171); }
-  .olcard__band--savanes  { background: linear-gradient(90deg, var(--reg-savanes), #38BDF8); }
+  .olcard__band--lome     { background: var(--reg-lome); }
+  .olcard__band--maritime { background: var(--reg-maritime); }
+  .olcard__band--plateaux { background: var(--reg-plateaux); }
+  .olcard__band--centrale { background: var(--reg-centrale); }
+  .olcard__band--kara     { background: var(--reg-kara); }
+  .olcard__band--savanes  { background: var(--reg-savanes); }
 
   .olcard__header {
     padding: 1.1rem 1.25rem .85rem;
@@ -137,12 +137,12 @@
     font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
     padding: .15rem .5rem; border-radius: 5px;
   }
-  .olcard__region-badge--lome     { background: #DBEAFE; color: var(--reg-lome); }
-  .olcard__region-badge--maritime { background: #D1FAE5; color: var(--reg-maritime); }
-  .olcard__region-badge--plateaux { background: #FEF3C7; color: var(--reg-plateaux); }
-  .olcard__region-badge--centrale { background: #EDE9FE; color: var(--reg-centrale); }
-  .olcard__region-badge--kara     { background: #FEE2E2; color: var(--reg-kara); }
-  .olcard__region-badge--savanes  { background: #E0F2FE; color: var(--reg-savanes); }
+  .olcard__region-badge--lome     { background: #DDF1FA; color: #0E5F8A; }
+  .olcard__region-badge--maritime { background: #DDF2F2; color: #1D6464; }
+  .olcard__region-badge--plateaux { background: #DFE6F2; color: #1F4789; }
+  .olcard__region-badge--centrale { background: #DEDDEA; color: #130F2D; }
+  .olcard__region-badge--kara     { background: #FCF3CF; color: #5E4C00; }
+  .olcard__region-badge--savanes  { background: #E6E5EC; color: #3A3750; }
 
   .olcard__siege {
     font-size: .65rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
@@ -288,6 +288,13 @@
   .olcard__btn.olcard__btn--cdl:hover{background:var(--navy);color:#fff}
   #cdlModal[hidden]{display:none!important}
 </style>
+  <style>
+  /* couleurs de la charte JCI : texte foncé sur bleu, turquoise et jaune */
+  .olcard__badge--lome,.olcard__badge--maritime,.olcard__badge--kara,.fchip.is-active[data-reg="lome"],.fchip.is-active[data-reg="maritime"],.fchip.is-active[data-reg="kara"],.olcard__president-avatar{color:#130F2D}
+  .olcard__president-avatar[style*="plateaux"]{color:#fff}
+  .fchip__pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45rem}
+  .fchip.is-active .fchip__pt{display:none}
+  </style>
   <link rel="stylesheet" href="css/charte.css">
 </head>
 <body>
@@ -343,7 +350,7 @@
       <a href="index.html">Accueil</a><span class="breadcrumb__sep">/</span><span aria-current="page">Organisations Locales</span>
     </nav>
     <span class="ol-eyebrow">Réseau national</span>
-    <h1 id="ol-page-title">Organisations Locales</h1>
+    <h1 id="ol-page-title">Organisations <em>Locales</em></h1>
     <p class="ol-header__desc">
       13 OL actives, de Lomé à Kara — découvrez leurs présidents 2027, leurs formateurs INF
       et leur activité de formation. Trouvez l'organisation la plus proche de chez vous.
@@ -365,10 +372,10 @@
       <span class="filter-bar__label">Région :</span>
       <div class="filter-chips" role="group" aria-label="Filtres par région">
         <button class="fchip is-active" data-reg="all"      onclick="filterOL(this,'all')"      aria-pressed="true">Toutes les OL</button>
-        <button class="fchip"           data-reg="lome"     onclick="filterOL(this,'lome')"     aria-pressed="false">🏙 Grand Lomé</button>
-        <button class="fchip"           data-reg="maritime" onclick="filterOL(this,'maritime')" aria-pressed="false">🌊 Maritime</button>
-        <button class="fchip"           data-reg="plateaux" onclick="filterOL(this,'plateaux')" aria-pressed="false">🌿 Plateaux</button>
-        <button class="fchip"           data-reg="kara"     onclick="filterOL(this,'kara')"     aria-pressed="false">⛰ Kara</button>
+        <button class="fchip"           data-reg="lome"     onclick="filterOL(this,'lome')"     aria-pressed="false"><span class="fchip__pt" style="background:var(--reg-lome)" aria-hidden="true"></span>Grand Lomé</button>
+        <button class="fchip"           data-reg="maritime" onclick="filterOL(this,'maritime')" aria-pressed="false"><span class="fchip__pt" style="background:var(--reg-maritime)" aria-hidden="true"></span>Maritime</button>
+        <button class="fchip"           data-reg="plateaux" onclick="filterOL(this,'plateaux')" aria-pressed="false"><span class="fchip__pt" style="background:var(--reg-plateaux)" aria-hidden="true"></span>Plateaux</button>
+        <button class="fchip"           data-reg="kara"     onclick="filterOL(this,'kara')"     aria-pressed="false"><span class="fchip__pt" style="background:var(--reg-kara)" aria-hidden="true"></span>Kara</button>
       </div>
       <span class="filter-count" role="status" aria-live="polite"><strong id="olCount">13</strong> OL affichées</span>
     </div>
@@ -599,7 +606,7 @@
           <article class="olcard fade-up" data-region="maritime" data-ol="agoe-nyive-pioneer" role="listitem">
             <div class="olcard__band olcard__band--maritime"></div>
             <div class="olcard__header">
-              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>AP</div>
+              <div class="olcard__badge olcard__badge--maritime" aria-hidden="true">JCI<br>AP</div>
               <div class="olcard__name-wrap">
                 <h2 class="olcard__name">JCI Agoè-Nyivé Pioneer</h2>
                 <span class="olcard__region-badge olcard__region-badge--maritime">Région Maritime · Agoè-Nyivé</span>
@@ -634,7 +641,7 @@
           <article class="olcard fade-up" data-region="maritime" data-ol="sanguera-excellence" role="listitem">
             <div class="olcard__band olcard__band--maritime"></div>
             <div class="olcard__header">
-              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>SE</div>
+              <div class="olcard__badge olcard__badge--maritime" aria-hidden="true">JCI<br>SE</div>
               <div class="olcard__name-wrap">
                 <h2 class="olcard__name">JCI Sanguéra Excellence</h2>
                 <span class="olcard__region-badge olcard__region-badge--maritime">Région Maritime · Sanguéra</span>
@@ -669,7 +676,7 @@
           <article class="olcard fade-up" data-region="maritime" data-ol="djagble-leader" role="listitem">
             <div class="olcard__band olcard__band--maritime"></div>
             <div class="olcard__header">
-              <div class="olcard__badge olcard__badge--lome" aria-hidden="true">JCI<br>DL</div>
+              <div class="olcard__badge olcard__badge--maritime" aria-hidden="true">JCI<br>DL</div>
               <div class="olcard__name-wrap">
                 <h2 class="olcard__name">JCI Djagble Leader</h2>
                 <span class="olcard__region-badge olcard__region-badge--maritime">Région Maritime · Djagblé</span>

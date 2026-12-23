@@ -229,10 +229,24 @@
   /* Page d'accueil : textes et photos (Administration → Contenu du site → Page d'accueil) */
   var ACCUEIL = [
  {
-  "cle": "accueil.titre",
-  "libelle": "Titre sur la photo",
+  "cle": "accueil.theme",
+  "libelle": "Thème du mandat (carte sur la photo)",
   "type": "court",
-  "defaut": "Des jeunes citoyens actifs au service du Togo",
+  "defaut": "Guider par nos valeurs",
+  "max": 60
+ },
+ {
+  "cle": "accueil.directeur",
+  "libelle": "Nom du Directeur de l'INF (carte de l'espace INF)",
+  "type": "court",
+  "defaut": "Kokou Jean-Pierre AGONGLOVI",
+  "max": 80
+ },
+ {
+  "cle": "accueil.titre",
+  "libelle": "Titre sur la photo (mettez entre *étoiles* le mot en italique)",
+  "type": "court",
+  "defaut": "Des jeunes citoyens *actifs* au service du Togo",
   "max": 90
  },
  {
@@ -286,6 +300,8 @@
         var s2 = st; if (ps.length > 1 && i < ps.length - 1 && /margin:0(;|$)/.test(st)) s2 = st.replace(/margin:0(;|$)/, 'margin:0 0 1rem$1');
         return '<p' + (cls ? ' class="' + esc(cls) + '"' : '') + (s2 ? ' style="' + esc(s2) + '"' : '') + '>' + gras(x).replace(/\n/g, '<br>') + '</p>';
       }).join('');
+    } else if (f === 'titre') {
+      el.innerHTML = esc(v).replace(/\*([^*]+)\*/g, '<em>$1</em>');
     } else if (f === 'image') {
       if (/^https:\/\//.test(v)) { el.src = v; el.hidden = false; }
     } else if (f === 'lignes') {
@@ -312,6 +328,10 @@
     document.querySelectorAll('[data-contenu]').forEach(function (el) {
       var k = el.getAttribute('data-contenu');
       if (V[k] !== undefined && V[k] !== null && String(V[k]).trim() !== '') rendre(el, V[k]);
+    });
+    document.querySelectorAll('[data-initiales]').forEach(function (el) {
+      var k = el.getAttribute('data-initiales'), m = String(V[k] || DEFAUTS[k] || '').trim().split(/\s+/);
+      if (m[0]) el.textContent = ((m.length > 1 ? m[m.length - 1].charAt(0) : '') + m[0].charAt(0)).toUpperCase();
     });
   }
 
