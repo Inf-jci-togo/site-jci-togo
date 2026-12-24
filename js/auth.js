@@ -622,6 +622,11 @@
         }
       });
 
+      /* ── data-auth-sans-ol : masqué aux membres qui ont déjà une OL ── */
+      document.querySelectorAll('[data-auth-sans-ol]').forEach(function (el) {
+        el.hidden = !!(session && session.role >= 1 && session.olId);
+      });
+
       /* ── data-auth-logged-out ───────────────────────────── */
       document.querySelectorAll('[data-auth-logged-out]').forEach(function (el) {
         if (session) {
@@ -728,10 +733,13 @@
         loginBtn.setAttribute('aria-label', 'Se connecter à la plateforme');
       } else {
         loginBtn.href = CONFIG.PROFILE_PAGE;
-        loginBtn.innerHTML =
-          '<svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' +
+        loginBtn.innerHTML = session.photoUrl
+          ? '<img class="navbar__btn-photo" src="' + escapeHtml(session.photoUrl) + '" alt="" width="26" height="26">' +
+            escapeHtml((session.prenom || session.nom || 'Mon espace').split(' ')[0])
+          : '<svg class="navbar__btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' +
           '<path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>' +
           escapeHtml((session.prenom || session.nom || 'Mon espace').split(' ')[0]);
+        loginBtn.classList.toggle('navbar__btn-login--photo', !!session.photoUrl);
         loginBtn.setAttribute('aria-label', 'Mon profil — ' + (session.prenom + ' ' + session.nom).trim());
       }
 

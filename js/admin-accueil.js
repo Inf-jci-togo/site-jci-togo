@@ -55,6 +55,33 @@
       .catch(function (err) { dire(m, 'Enregistrement impossible : ' + err.message, false); }).then(function () { b.disabled = false; });
   });
 
+  /* ── Réseaux sociaux de la page Contact ── */
+  var RS = {};
+  function chargerReseaux() {
+    return c().from('contenu_site').select('cle, valeur').like('cle', 'contact.%').then(function (r) {
+      if (r.error) { dire($('rsMsg'), 'Chargement impossible : ' + r.error.message, false); return; }
+      RS = {}; (r.data || []).forEach(function (x) { RS[x.cle] = x.valeur; });
+      $('rsChamps').innerHTML = JCI_CONTENU.RESEAUX.map(function (x) {
+        return '<label><span><i class="ic ic-' + x[2] + '" aria-hidden="true"></i> ' + x[1] + '</span><input type="url" data-rs="' + x[0] + '" maxlength="300" placeholder="' + esc(x[3]) + '" value="' + esc(RS[x[0]] || '') + '"></label>';
+      }).join('');
+    });
+  }
+  $('rsEnregistrer').addEventListener('click', function () {
+    var envoi = {}, n = 0, faux = '', m = $('rsMsg'), b = this;
+    document.querySelectorAll('[data-rs]').forEach(function (i) {
+      var k = i.getAttribute('data-rs'), v = i.value.trim();
+      if (v && !/^[a-z]+:\/\//i.test(v)) v = 'https://' + v;
+      v = v.replace(/^http:\/\//i, 'https://');
+      if (v && !/^https:\/\/[^\s\/]+\.[^\s]+$/i.test(v)) { faux = faux || JCI_CONTENU.RESEAUX.filter(function (x) { return x[0] === k; })[0][1]; return; }
+      if (v !== (RS[k] || '')) { envoi[k] = v; n++; }
+    });
+    if (faux) { dire(m, 'Le lien ' + faux + ' n\'est pas une adresse valide.', false); return; }
+    if (!n) { dire(m, 'Aucune modification.'); return; }
+    b.disabled = true; dire(m, 'Enregistrement…');
+    enregistrer(envoi).then(function () { dire(m, 'Page Contact mise à jour.', true); return chargerReseaux(); })
+      .catch(function (err) { dire(m, 'Enregistrement impossible : ' + err.message, false); }).then(function () { b.disabled = false; });
+  });
+
   /* ── Photo d'une actualité ── */
   function vueActu(u) { $('aImg').value = u; $('aImgVue').hidden = !u; if (u) $('aImgVue').src = u; $('aImgRetirer').hidden = !u; }
   $('aFichier').addEventListener('change', function () {
@@ -67,7 +94,7 @@
 
   global.JCI_ACCUEIL = { vueActu: vueActu };
   document.addEventListener('jci:auth', function (e) {
-    var ok = !!(e.detail && e.detail.role >= 4); $('acCard').hidden = $('evCard').hidden = !ok;
-    if (ok && !fait) { fait = true; charger(true); }
+    var ok = !!(e.detail && e.detail.role >= 4); $('acCard').hidden = $('evCard').hidden = $('rsCard').hidden = !ok;
+    if (ok && !fait) { fait = true; charger(true); chargerReseaux(); }
   });
 })(window);

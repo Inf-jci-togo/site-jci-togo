@@ -1,0 +1,51 @@
+/* JCI TOGO : évaluation des formations et cadrage de la photo de profil */
+dialog.evl, dialog.cdr { border: 0; border-radius: 12px; padding: 1.5rem; width: min(560px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; color: #130F2D; font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif); box-shadow: 0 24px 64px rgba(19,15,45,.35); }
+dialog.evl::backdrop, dialog.cdr::backdrop { background: rgba(19,15,45,.6); }
+.evl h2, .cdr h2 { margin: 0; font-family: inherit; font-size: 1.2rem; font-weight: 700; color: #130F2D; }
+.evl__tete { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.evl__fermer { border: 0; background: none; font-size: 1.1rem; padding: .5rem; cursor: pointer; color: #4B5563; }
+.evl__sujet { margin: .25rem 0 1.25rem; color: #4B5563; font-size: .9rem; }
+.evl__point { border: 0; border-top: 1px solid #E5E7EB; margin: 0; padding: 1rem 0; min-width: 0; }
+.evl__point legend { float: left; width: 100%; padding: 0; font-weight: 700; font-size: .95rem; }
+.evl__point > p { clear: both; margin: 0 0 .4rem; font-size: .82rem; color: #4B5563; }
+.evl__notes { display: flex; align-items: center; flex-wrap: wrap; margin-left: -.35rem; }
+.evl__notes label { position: relative; display: inline-flex; padding: .35rem; font-size: 1.5rem; line-height: 1; color: #D1D5DB; cursor: pointer; border-radius: 6px; }
+.evl__notes label.on { color: #EFC40F; }
+.evl__notes input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; z-index: 1; cursor: pointer; }
+.evl__notes label:focus-within { outline: 2px solid #0097D7; }
+.evl__mot { margin-left: .5rem; font-size: .85rem; font-weight: 600; color: #1F4789; }
+.evl textarea { display: block; box-sizing: border-box; width: 100%; margin-top: .5rem; padding: .6rem .7rem; border: 1px solid #C9CED8; border-radius: 6px; font: inherit; font-size: .9rem; resize: vertical; }
+.evl__info { margin: 0 0 1rem; font-size: .8rem; color: #4B5563; }
+.evl__bas, .cdr__bas { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.evl__bas span { flex: 1; font-size: .85rem; }
+.evl__btn, .cdr__oui, .cdr__non { border: 1px solid #0097D7; border-radius: 6px; padding: .65rem 1.2rem; background: #007DB3; border-color: #007DB3; color: #fff; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.cdr__non { background: #fff; color: #1F4789; border-color: #C9CED8; }
+.evl__btn:disabled { opacity: .6; }
+dialog.cdr { width: min(380px, calc(100vw - 2rem)); }
+.cdr > p { margin: .25rem 0 1rem; font-size: .88rem; color: #4B5563; }
+.cdr__zone { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; background: #130F2D; border-radius: 8px; cursor: grab; touch-action: none; user-select: none; }
+.cdr__zone:active { cursor: grabbing; }
+.cdr__zone:focus-visible { outline: 2px solid #0097D7; outline-offset: 2px; }
+.cdr__zone img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; }
+.cdr__cercle { position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 200px rgba(19,15,45,.6); border: 2px solid #fff; pointer-events: none; }
+.cdr__zoom { display: flex; align-items: center; gap: .75rem; margin: 1rem 0; font-size: .85rem; font-weight: 600; }
+.cdr__zoom input { flex: 1; min-width: 0; accent-color: #0097D7; }
+.evs { border-top: 1px solid #E5E7EB; }
+.evs:first-child { border-top: 0; }
+.evs summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding: .9rem 1.25rem; cursor: pointer; list-style: none; }
+.evs summary::-webkit-details-marker { display: none; }
+.evs summary:hover { background: #F6F8FB; }
+.evs__nom { flex: 1 1 240px; font-size: .9rem; }
+.evs__nom small { display: block; margin-top: .15rem; color: #4B5563; font-size: .78rem; }
+.evs__moy { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: .8rem; color: #4B5563; align-items: center; }
+.evs__moy b, .evs__avis b { color: #1F4789; white-space: nowrap; }
+.evs__liste { padding: 0 1.25rem 1rem; font-size: .85rem; }
+.evs__avis { padding: .8rem 0; border-top: 1px dashed #D1D5DB; }
+.evs__avis h4 { margin: 0 0 .35rem; font-size: .85rem; font-family: inherit; }
+.evs__avis h4 small { font-weight: 400; color: #4B5563; }
+.evs__avis p { margin: .25rem 0; font-size: .85rem; line-height: 1.55; overflow-wrap: anywhere; }
+.evs__avis p span { display: inline-block; min-width: 150px; margin-right: .5rem; color: #4B5563; }
+.evs__vide { margin: 0; padding: 1.25rem; color: #4B5563; font-size: .88rem; }
+.evl-lien { display: inline-block; margin-top: .4rem; border: 1px solid #0097D7; background: #fff; color: #006C9B; border-radius: 6px; padding: .4rem .8rem; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.evl-lien:hover { background: #E8F6FC; }
+@media (max-width: 480px) { dialog.evl, dialog.cdr { padding: 1.1rem; } .evs__avis p span { display: block; } }

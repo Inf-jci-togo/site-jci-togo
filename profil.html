@@ -305,6 +305,7 @@
 </style>
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/icones.css">
+  <link rel="stylesheet" href="css/evaluation.css">
   <script src="js/icones.js"></script>
 </head>
 <body>
@@ -423,6 +424,7 @@
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-externe" aria-controls="tab-externe" onclick="switchTab('tab-externe')" hidden>Hors cadre &amp; international <span class="profil-tab__count" id="extCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-encadr" aria-controls="tab-encadr" onclick="switchTab('tab-encadr')" hidden>Visas d'encadrement <span class="profil-tab__count" id="encCount" hidden>0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-cotis" aria-controls="tab-cotis" onclick="switchTab('tab-cotis')" hidden>Cotisations</button>
+        <button class="profil-tab"           role="tab" aria-selected="false" id="btn-avis" aria-controls="tab-avis" onclick="switchTab('tab-avis')" hidden>Évaluations reçues <span class="profil-tab__count" id="avisCount">0</span></button>
         <button class="profil-tab"           role="tab" aria-selected="false" id="btn-infos"      aria-controls="tab-infos"      onclick="switchTab('tab-infos')">Informations</button>
       </nav>
     </div>
@@ -722,6 +724,14 @@
             </div>
           </div>
 
+          <div class="tab-panel" id="tab-avis" role="tabpanel" aria-labelledby="btn-avis">
+            <div class="info-card">
+              <div class="info-card__header"><h2 class="info-card__title">Évaluations reçues</h2></div>
+              <p style="margin:0;padding:1rem 1.25rem .25rem;font-size:.85rem;color:var(--text-soft)">Avis des participants sur les formations où vous êtes retenu comme formateur. Cliquez sur une formation pour lire les commentaires.</p>
+              <div id="avisListe"></div>
+            </div>
+          </div>
+
           <div class="tab-panel" id="tab-infos" role="tabpanel" aria-labelledby="btn-infos">
             <div class="info-card">
               <div class="info-card__header">
@@ -739,7 +749,7 @@
                       <button type="button" class="btn-outline" id="photoRetirer" hidden style="padding:.5rem 1rem;font-size:.82rem">Retirer</button>
                       <span id="photoMsg" role="status" style="font-size:.8rem"></span>
                     </div>
-                    <p style="margin:.4rem 0 0;font-size:.74rem;color:var(--text-soft)">JPG, PNG ou WebP. La photo est recadrée en carré et réduite automatiquement. Elle s'affiche sur votre profil.</p>
+                    <p style="margin:.4rem 0 0;font-size:.74rem;color:var(--text-soft)">JPG, PNG ou WebP. Vous pourrez la déplacer et l'agrandir dans le cercle avant de l'enregistrer.</p>
                   </div>
                 </div>
                 <form id="editForm" hidden style="margin-bottom:1.25rem;padding:1rem;border:1px solid rgba(0,151,215,.35);border-radius:10px;background:var(--cream)" novalidate>
@@ -817,7 +827,7 @@
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
             <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
-    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Directeur National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address">
       <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div>
       <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div>
@@ -878,6 +888,8 @@ window.switchTab=function(targetId){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/evaluation.js"></script>
+<script src="js/cadrage.js"></script>
 <script>
 (function () {
   'use strict';
@@ -934,7 +946,8 @@ window.switchTab=function(targetId){
       '<div class="history-item__body"><p class="history-item__title">' + esc(it.titre) + '</p>' +
       '<div class="history-item__meta"><span class="history-item__meta-span">' + CAL + dfr(it.date) + '</span>' +
       (it.ol ? '<span class="history-item__meta-span">' + esc(it.ol) + '</span>' : '') +
-      '<span class="history-item__meta-span">' + esc(it.etat) + '</span></div></div>' +
+      '<span class="history-item__meta-span">' + esc(it.etat) + '</span></div>' +
+      (it.evaluer ? '<button type="button" class="evl-lien" data-evaluer="' + it.evaluer + '">' + (it.evalue ? 'Modifier mon évaluation' : 'Évaluer la formation') + '</button>' : '') + '</div>' +
       '<div class="history-item__right">' + right + '<span class="history-item__role-badge history-item__role-badge--' + badge[0] + '">' + badge[1] + '</span></div></div>';
   }
   function vide(txt) { return '<p style="padding:1.25rem;margin:0;color:var(--text-soft);font-size:.88rem">' + txt + '</p>'; }
@@ -975,24 +988,36 @@ window.switchTab=function(targetId){
     hp.querySelector('.hours-progress__next-val').textContent = pct + ' %';
   }
 
+  var FORMATIONS = {};
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-evaluer]'); if (!b) return;
+    JCIEval.ouvrir(FORMATIONS[b.getAttribute('data-evaluer')]).then(function (ok) { if (ok) charger(JCIAuth.getSession()); });
+  });
+  function chargerAvis(s) {
+    if (!s.nif) return;
+    JCIEval.afficher($('avisListe'), 'Aucune évaluation pour le moment.').then(function (n) { $('avisCount').textContent = n; $('btn-avis').hidden = false; });
+  }
   function charger(s) {
     var c = JCIAuth.client(); if (!c || !s) return;
+    chargerAvis(s);
     $('histList').innerHTML = vide('Chargement…');
     var jobs = [
       s.nif ? c.from('rapports').select('id, formation_id, code_formation, theme, role, date_formation, heures_retenues, visa, motif_refus, ol_organisatrice_id, cadre, cadre_nom, pays, en_ligne').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       s.nif ? c.from('positionnements').select('formation_id, role, statut').eq('formateur_nif', s.nif) : Promise.resolve({ data: [] }),
       c.from('inscriptions').select('formation_id, present').eq('user_id', s.userId),
       c.from('organisations_locales').select('id, nom'),
-      s.nif ? c.from('formateurs').select('grade_depuis').eq('nif', s.nif).maybeSingle() : Promise.resolve({ data: null })
+      s.nif ? c.from('formateurs').select('grade_depuis').eq('nif', s.nif).maybeSingle() : Promise.resolve({ data: null }),
+      c.from('evaluations_formation').select('formation_id')
     ];
     Promise.all(jobs).then(function (r) {
       var rap = r[0].data || [], pos = r[1].data || [], ins = r[2].data || [], ols = {};
       (r[3].data || []).forEach(function (o) { ols[o.id] = o.nom === 'INF' ? 'INF' : 'JCI ' + o.nom; });
+      var deja = {}; ((r[5] || {}).data || []).forEach(function (x) { deja[x.formation_id] = 1; });
       s.gradeDepuis = r[4].data && r[4].data.grade_depuis;
       var ids = {}; pos.forEach(function (p) { ids[p.formation_id] = 1; }); ins.forEach(function (i) { ids[i.formation_id] = 1; });
       var idList = Object.keys(ids).map(Number);
       (idList.length ? c.from('formations').select('id, titre, code, date_prevue, ol_id, statut').in('id', idList) : Promise.resolve({ data: [] })).then(function (rf) {
-        var fo = {}; (rf.data || []).forEach(function (f) { fo[f.id] = f; });
+        var fo = {}; (rf.data || []).forEach(function (f) { fo[f.id] = f; }); FORMATIONS = fo;
         var avecRapport = {}; rap.forEach(function (x) { if (x.formation_id) avecRapport[x.formation_id] = 1; });
         items = [];
         var refus = rap.filter(function (x) { return x.visa === 'refuse'; });
@@ -1019,7 +1044,8 @@ window.switchTab=function(targetId){
         ins.forEach(function (i) {
           var f = fo[i.formation_id] || {}; var av = f.date_prevue && f.date_prevue >= today;
           items.push({ role: 'participant', icone: av ? '📅' : '🎓', titre: f.titre || 'Formation', date: f.date_prevue, ol: ols[f.ol_id],
-            etat: av ? 'Inscrit · à venir' : i.present === true ? 'Participation confirmée' : i.present === false ? 'Inscrit · absence constatée' : 'Inscrit', heures: null, avenir: av });
+            etat: av ? 'Inscrit · à venir' : i.present === true ? 'Participation confirmée' : i.present === false ? 'Inscrit · absence constatée' : 'Inscrit', heures: null, avenir: av,
+            evaluer: i.present !== false && f.id && f.date_prevue && f.date_prevue <= today && f.statut !== 'annulee' ? f.id : 0, evalue: !!deja[i.formation_id] });
         });
         items.sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : 1; });
 
@@ -1522,38 +1548,27 @@ window.switchTab=function(targetId){
   var $ = function (id) { return document.getElementById(id); };
   function msg(t, ok) { $('photoMsg').textContent = t; $('photoMsg').style.color = ok ? 'var(--success,#15803D)' : '#B91C1C'; }
   function majBouton(s) { $('photoRetirer').hidden = !(s && s.photoUrl); }
-  /* Recadre en carré et réduit à 400 px (JPEG) */
-  function preparer(file) {
-    return new Promise(function (ok, ko) {
-      var url = URL.createObjectURL(file), img = new Image();
-      img.onload = function () {
-        var c = Math.min(img.naturalWidth, img.naturalHeight), t = Math.min(400, c);
-        var cv = document.createElement('canvas'); cv.width = cv.height = t;
-        cv.getContext('2d').drawImage(img, (img.naturalWidth - c) / 2, (img.naturalHeight - c) / 2, c, c, 0, 0, t, t);
-        URL.revokeObjectURL(url);
-        cv.toBlob(function (b) { b ? ok(b) : ko(new Error('Conversion impossible')); }, 'image/jpeg', 0.85);
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); ko(new Error('Image illisible')); };
-      img.src = url;
-    });
-  }
-  function rafraichir() { return JCIAuth.refresh().then(function () { JCIAuth.populateUserInfo(); majBouton(JCIAuth.getSession()); }); }
+  function rafraichir() { return JCIAuth.refresh().then(function () { JCIAuth.populateUserInfo(); JCIAuth.updateNavbar(); majBouton(JCIAuth.getSession()); }); }
   $('photoInput').addEventListener('change', function () {
     var f = this.files && this.files[0]; this.value = '';
     if (!f) return;
     if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { msg('Format non accepté : JPG, PNG ou WebP.'); return; }
     if (f.size > 15 * 1024 * 1024) { msg('Image trop lourde (15 Mo maximum).'); return; }
     var s = JCIAuth.getSession(); if (!s) return;
-    msg('Envoi en cours…', true);
+    msg('', true);
     var c = JCIAuth.client(), chemin = s.userId + '/photo.jpg';
-    preparer(f).then(function (blob) {
+    JCICadrage.ouvrir(f).then(function (blob) {
+      if (!blob) return null;
+      msg('Envoi en cours…', true);
       return c.storage.from('avatars').upload(chemin, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '3600' });
     }).then(function (r) {
+      if (!r) return null;
       if (r.error) throw r.error;
       var url = c.storage.from('avatars').getPublicUrl(chemin).data.publicUrl + '?v=' + Date.now();
       return c.rpc('definir_ma_photo', { p_url: url });
     }).then(function (r) {
-      if (r && r.error) throw r.error;
+      if (!r) return;
+      if (r.error) throw r.error;
       msg('✓ Photo enregistrée', true); return rafraichir();
     }).catch(function (e) { msg('Erreur : ' + (e.message || e)); });
   });

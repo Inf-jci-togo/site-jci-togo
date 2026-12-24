@@ -46,6 +46,20 @@
       text-align: center;
       position: relative;
     }
+    /* Points de lumière discrets, sur le fond et sur l'en-tête */
+    body::before, .login-card__head::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(127,208,242,.95) 0 1.1px, rgba(127,208,242,.25) 1.6px, transparent 3px),
+        radial-gradient(circle, rgba(255,255,255,.8) 0 .8px, transparent 1.7px);
+      background-size: 22px 22px, 66px 66px;
+      background-position: 0 0, 11px 11px;
+    }
+    body { position: relative; }
+    body::before { opacity: .3; -webkit-mask-image: radial-gradient(ellipse at 50% 45%, transparent 18%, #000 85%); mask-image: radial-gradient(ellipse at 50% 45%, transparent 18%, #000 85%); }
+    .login-card { position: relative; }
+    .login-card__head::before { opacity: .42; -webkit-mask-image: linear-gradient(115deg, #000, rgba(0,0,0,.12) 45%, rgba(0,0,0,.12) 60%, #000); mask-image: linear-gradient(115deg, #000, rgba(0,0,0,.12) 45%, rgba(0,0,0,.12) 60%, #000); }
+    .login-card__head > * { position: relative; }
     .login-card__head::after {
       content: '';
       position: absolute; bottom: 0; left: 0; right: 0;
@@ -56,6 +70,8 @@
       display: flex; align-items: center; justify-content: center;
       gap: .75rem; margin-bottom: 1rem;
     }
+    .login-logo__lien { display: block; }
+    .login-logo__lien img { display: block; width: 168px; height: auto; }
     .login-logo__badge { height: 56px; display: flex; align-items: center; flex-shrink: 0; }
     .login-logo__badge img { height: 100%; width: auto; display: block; }
     .login-logo__text { text-align: left; }
@@ -194,11 +210,7 @@
     <!-- En-tête -->
     <div class="login-card__head">
       <div class="login-logo">
-        <div class="login-logo__badge" aria-hidden="true"><img src="assets/img/logo-inf-blanc.png" alt="" width="90" height="56"></div>
-        <div class="login-logo__text">
-          <span class="login-logo__name">JCI TOGO</span>
-          <span class="login-logo__sub">Institut National de Formation</span>
-        </div>
+        <a href="index.html" class="login-logo__lien"><img src="assets/img/logo-jci-togo-blanc.png" alt="JCI Togo, retour à l'accueil" width="360" height="175"></a>
       </div>
       <h1 class="login-card__title">Connexion à la plateforme</h1>
       <p class="login-card__sub">Espace des membres et formateurs de la JCI Togo</p>

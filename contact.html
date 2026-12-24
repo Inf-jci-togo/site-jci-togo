@@ -74,8 +74,9 @@
       <h2>Nous joindre</h2>
       <p><strong>Adresse</strong><br><span>Lomé, Togo</span></p>
       <p><strong>E-mail</strong><br><a href="mailto:difjcitogo@gmail.com">difjcitogo@gmail.com</a></p>
-      <p><strong>Rejoindre une Organisation Locale</strong><br><a href="ol.html#joinForm">Remplir la demande d'adhésion</a></p>
+      <p data-auth-sans-ol><strong>Rejoindre une Organisation Locale</strong><br><a href="ol.html#joinForm">Remplir la demande d'adhésion</a></p>
       <p><strong>Devenir partenaire</strong><br><a href="partenaires.html">Voir la page Partenaires</a></p>
+      <div id="reseaux" class="v-reseaux" hidden><strong>Nous suivre</strong><ul role="list"></ul></div>
     </div>
     <form id="contactForm" class="v-form" novalidate>
       <label>Nom et prénom<input name="nom" type="text" autocomplete="name" maxlength="200" required></label>
@@ -133,7 +134,7 @@
           <h3 class="footer__heading">Organisation</h3>
           <ul class="footer__links" role="list">
             <li><a href="ol.html"                    class="footer__link">Organisations Locales</a></li>
-            <li><a href="apropos.html#cen"            class="footer__link">Comité Exécutif National</a></li>
+            <li><a href="apropos.html#cen"            class="footer__link">Comité Directeur National</a></li>
             <li><a href="profil.html"                 class="footer__link">Espace formateurs</a></li>
             <li><a href="apropos.html#rejoindre"      class="footer__link">Devenir membre JCI</a></li>
             <li><a href="apropos.html#inf"            class="footer__link">Devenir formateur INF</a></li>
@@ -184,6 +185,7 @@
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/evenements.js"></script>
+<script src="js/contenu.js"></script>
 <script src="js/vitrine.js"></script>
 <script src="js/ui.js"></script>
 </body>

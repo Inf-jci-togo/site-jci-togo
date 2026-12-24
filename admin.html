@@ -625,6 +625,7 @@
   <style>.ac-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:1rem}.ac-photos h3{margin:0 0 .6rem;font-size:1rem;color:var(--navy)}.ac-photos img{display:block;width:100%;max-width:460px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.ac-photos img.ac-pres{width:150px;aspect-ratio:11/13}.ac-photos img[hidden],.ac-img img[hidden]{display:none}.ac-photos p,.ac-aide{margin:.5rem 0 0;font-size:.82rem;color:var(--text-soft)}.ac-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}.ac-btns label{position:relative;cursor:pointer;overflow:hidden}.ac-btns input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.ac-btns label:focus-within{outline:2px solid #0097D7;outline-offset:2px}.ac-img img{display:block;width:240px;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-top:.4rem}.ac-img>span{font-size:.8rem;font-weight:600}</style>
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/icones.css">
+  <link rel="stylesheet" href="css/evaluation.css">
   <script src="js/icones.js"></script>
 </head>
 <body>
@@ -1000,6 +1001,11 @@
         </table></div>
         <p style="margin:0;padding:.75rem 1.25rem;font-size:.75rem;color:var(--text-soft)" id="formNote"></p>
       </div>
+
+      <div class="adm-card">
+        <div class="adm-card__head"><span class="adm-card__title">Évaluations des participants</span></div>
+        <div id="evalAdmin"><p class="evs__vide">Chargement…</p></div>
+      </div>
     </section>
 
     <!-- ════ SECTION : CERTIFICATIONS ════════════════ -->
@@ -1109,6 +1115,16 @@
           <div id="acChamps" class="pub-grid"><p>Chargement…</p></div>
           <p class="ac-aide">Les chiffres clés de l'accueil se modifient plus bas, dans « Page À propos ». Videz un champ pour revenir au texte d'origine.</p>
           <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="button" id="acEnregistrer">Enregistrer les textes</button><span id="acMsg" role="status"></span></div>
+        </div>
+      </div>
+
+      <!-- Réseaux sociaux de la page Contact (niveau 4+) -->
+      <div class="adm-card" id="rsCard" hidden>
+        <div class="adm-card__head"><span class="adm-card__title">Réseaux sociaux</span><a class="adm-btn adm-btn--ghost" href="contact.html" target="_blank" rel="noopener">Voir la page Contact</a></div>
+        <div class="adm-card__body--pad">
+          <div id="rsChamps" class="pub-grid"><p>Chargement…</p></div>
+          <p class="ac-aide">Collez l'adresse de chaque compte. Un réseau sans adresse n'apparaît pas sur le site.</p>
+          <div class="pub-actions"><button class="adm-btn adm-btn--primary" type="button" id="rsEnregistrer">Enregistrer les liens</button><span id="rsMsg" role="status"></span></div>
         </div>
       </div>
 
@@ -1413,7 +1429,7 @@
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
             <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
-    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Directeur National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
   </div></div></div>
   <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">
@@ -2227,6 +2243,13 @@
 </script>
 <script src="js/photo.js"></script>
 <script src="js/admin-accueil.js"></script>
+<script src="js/evaluation.js"></script>
+<script>
+document.addEventListener('jci:auth', function (e) {
+  var z = document.getElementById('evalAdmin');
+  if (e.detail && e.detail.role >= 3 && !z.dataset.lu) { z.dataset.lu = '1'; JCIEval.afficher(z, 'Aucune évaluation pour le moment. Les participants inscrits peuvent évaluer une formation dès le jour où elle a lieu.'); }
+});
+</script>
 <script>
 /* ── Contenu du site : actualités et ressources (niveau 4+) ───── */
 (function () {

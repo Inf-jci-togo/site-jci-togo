@@ -973,3 +973,6 @@ body.nav-open {
 .navbar__espace.is-active { background: var(--gold, #0097D7); color: #fff; }
 @media (max-width: 1100px) { .navbar__espace { padding: 0.28rem 0.55rem; font-size: 11px; } }
 @media (max-width: 420px)  { .navbar__espaces { display: none; } }
+
+/* Photo du membre connecté, à la place de l'icône */
+.navbar__btn-photo { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin: -4px 0 -4px -6px; border: 1.5px solid rgba(255,255,255,.85); background: #1F4789; }

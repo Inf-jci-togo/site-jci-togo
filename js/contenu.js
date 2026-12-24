@@ -329,8 +329,25 @@
     var n = l.filter(function (k) { return x.toLowerCase().indexOf(k[0]) >= 0; })[0][1];
     return '<i class="ic ic-' + n + ' valeur-ic" aria-hidden="true"></i> ';
   }
+  /* Réseaux sociaux de l'organisation : [clé, nom, icône, exemple] */
+  var RESEAUX = [
+    ['contact.facebook', 'Facebook', 'brand-facebook', 'https://www.facebook.com/…'],
+    ['contact.instagram', 'Instagram', 'brand-instagram', 'https://www.instagram.com/…'],
+    ['contact.linkedin', 'LinkedIn', 'brand-linkedin', 'https://www.linkedin.com/company/…'],
+    ['contact.whatsapp', 'WhatsApp', 'brand-whatsapp', 'https://wa.me/228… ou lien de la chaîne'],
+    ['contact.youtube', 'YouTube', 'brand-youtube', 'https://www.youtube.com/@…'],
+    ['contact.tiktok', 'TikTok', 'brand-tiktok', 'https://www.tiktok.com/@…'],
+    ['contact.x', 'X', 'brand-x', 'https://x.com/…']
+  ];
+  function reseaux(V) {
+    var z = document.getElementById('reseaux'); if (!z) return;
+    var l = RESEAUX.filter(function (r) { return /^https:\/\//.test(V[r[0]] || ''); });
+    z.hidden = !l.length;
+    z.querySelector('ul').innerHTML = l.map(function (r) { return '<li><a href="' + esc(V[r[0]]) + '" target="_blank" rel="noopener"><i class="ic ic-' + r[2] + '" aria-hidden="true"></i>' + r[1] + '</a></li>'; }).join('');
+  }
   function appliquer(rows) {
     var V = {}; (rows || []).forEach(function (r) { V[r.cle] = r.valeur; });
+    reseaux(V);
     document.querySelectorAll('[data-contenu]').forEach(function (el) {
       var k = el.getAttribute('data-contenu');
       if (V[k] !== undefined && V[k] !== null && String(V[k]).trim() !== '') rendre(el, V[k]);
@@ -341,9 +358,9 @@
     });
   }
 
-  global.JCI_CONTENU = { ACCUEIL: ACCUEIL, GROUPES: GROUPES, DATES: DATES, DEFAUTS: DEFAUTS };
+  global.JCI_CONTENU = { ACCUEIL: ACCUEIL, GROUPES: GROUPES, DATES: DATES, DEFAUTS: DEFAUTS, RESEAUX: RESEAUX };
 
-  if (document.querySelector('[data-contenu]')) {
+  if (document.querySelector('[data-contenu], #reseaux')) {
     var essai = 0;
     (function charger() {
       var c = global.JCIAuth && global.JCIAuth.client && global.JCIAuth.client();

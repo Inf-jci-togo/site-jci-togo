@@ -102,6 +102,8 @@
     padding:1rem; display:flex; align-items:center; gap:.75rem;
     box-shadow:var(--shadow-sm); transition:transform .2s, box-shadow .2s;
   }
+  a.ol-card { height:100%; box-sizing:border-box; text-decoration:none; color:inherit; }
+  a.ol-card:hover .ol-name { color:#006C9B; text-decoration:underline; }
   .ol-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
   .ol-dot { width:12px; height:12px; border-radius:50%; background:var(--gold); flex-shrink:0; }
   .ol-name { font-weight:600; color:var(--navy); font-size:.88rem; }
@@ -271,8 +273,8 @@
     <div class="section-nav__inner">
       <a href="#jci-international" class="section-nav__link"><i class="ic ic-world" aria-hidden="true"></i> JCI Internationale</a>
       <a href="#jci-togo"          class="section-nav__link"><i class="ic ic-flag" aria-hidden="true"></i> JCI Togo</a>
+      <a href="#cen"               class="section-nav__link"><i class="ic ic-building-bank" aria-hidden="true"></i> Comité Directeur National</a>
       <a href="#inf"               class="section-nav__link"><i class="ic ic-school" aria-hidden="true"></i> Institut INF</a>
-      <a href="#cen"               class="section-nav__link"><i class="ic ic-building-bank" aria-hidden="true"></i> Comité National</a>
       <a href="#timeline"          class="section-nav__link"><i class="ic ic-calendar-event" aria-hidden="true"></i> Grandes dates</a>
       <a href="#rejoindre"         class="section-nav__link"><i class="ic ic-user-plus" aria-hidden="true"></i> Nous rejoindre</a>
     </div>
@@ -415,27 +417,53 @@
       <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Les 13 Organisations Locales</h3>
       <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 1rem">Six OL dans le Grand Lomé et sept en régions : Agoè-Nyivé, Sanguéra, Djagblé, Aného, Tsévié, Kpalimé et Kara.</p>
       <div class="ol-grid" role="list" aria-label="Liste des organisations locales JCI Togo">
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Flamboyant</div><div class="ol-region">Grand Lomé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Prestige</div><div class="ol-region">Grand Lomé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Cocotier</div><div class="ol-region">Grand Lomé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Azur</div><div class="ol-region">Grand Lomé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Universitaire Lomé</div><div class="ol-region">Grand Lomé · Université de Lomé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Baguida Impact</div><div class="ol-region">Grand Lomé · Baguida</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Agoè-Nyivé Pioneer</div><div class="ol-region">Région Maritime · Agoè-Nyivé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Sanguéra Excellence</div><div class="ol-region">Région Maritime · Sanguéra</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Djagble Leader</div><div class="ol-region">Région Maritime · Djagblé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Aného Solidarité</div><div class="ol-region">Région Maritime · Aného</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Tsévié Palme d'Or</div><div class="ol-region">Région Maritime · Tsévié</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kpalimé Tsitsatsè</div><div class="ol-region">Région des Plateaux · Kpalimé</div></div></div>
-        <div class="ol-card" role="listitem"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kara Elite</div><div class="ol-region">Région de la Kara · Kara</div></div></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=lome-flamboyant"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Flamboyant</div><div class="ol-region">Grand Lomé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=lome-prestige"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Prestige</div><div class="ol-region">Grand Lomé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=lome-cocotier"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Cocotier</div><div class="ol-region">Grand Lomé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=lome-azur"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Lomé Azur</div><div class="ol-region">Grand Lomé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=universitaire-lome"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Universitaire Lomé</div><div class="ol-region">Grand Lomé · Université de Lomé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=baguida-impact"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Baguida Impact</div><div class="ol-region">Grand Lomé · Baguida</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=agoe-nyive-pioneer"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Agoè-Nyivé Pioneer</div><div class="ol-region">Région Maritime · Agoè-Nyivé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=sanguera-excellence"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Sanguéra Excellence</div><div class="ol-region">Région Maritime · Sanguéra</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=djagble-leader"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Djagble Leader</div><div class="ol-region">Région Maritime · Djagblé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=aneho-solidarite"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Aného Solidarité</div><div class="ol-region">Région Maritime · Aného</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=tsevie-palme-d-or"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Tsévié Palme d'Or</div><div class="ol-region">Région Maritime · Tsévié</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=kpalime-tsitsatse"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kpalimé Tsitsatsè</div><div class="ol-region">Région des Plateaux · Kpalimé</div></div></a></div>
+        <div role="listitem"><a class="ol-card" href="organisation.html?ol=kara-elite"><span class="ol-dot" aria-hidden="true"></span><div><div class="ol-name">JCI Kara Elite</div><div class="ol-region">Région de la Kara · Kara</div></div></a></div>
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ═══ SECTION 3 — INSTITUT NATIONAL DE FORMATION ═══════════ -->
-<section id="inf" class="ap-section" aria-labelledby="inf-title">
+<!-- ═══ SECTION 3 — COMITÉ DIRECTEUR NATIONAL ════════════════ -->
+<section id="cen" class="ap-section" aria-labelledby="cen-title">
+  <div class="container fade-up">
+    <span class="sec-label">Gouvernance</span>
+    <h2 class="sec-h2" id="cen-title">Comité Directeur National</h2>
+    <div class="sec-divider" aria-hidden="true"></div>
+    <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;max-width:680px;margin:0 0 2rem">
+      Le Comité Directeur National (CDN) est l'organe de gouvernance de la JCI Togo pour l'année civile.
+      Il est élu chaque année lors du Congrès National et supervise l'ensemble des activités,
+      projets et partenariats de l'organisation.
+    </p>
+    <div id="orgCdn" hidden></div>
+    <div class="cen-grid" id="orgCdnStatique" role="list" aria-label="Membres du Comité Directeur National 2027">
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AH</div><div><div class="cen-role__title">Président National 2027</div><div class="cen-role__name">Hodabalo AKATITO · JCI Lomé Prestige</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Vice-Président</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Secrétaire Général</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Trésorier National</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AK</div><div><div class="cen-role__title">Dir. National INF</div><div class="cen-role__name">Kokou Jean-Pierre AGONGLOVI · JCI Aného Solidarité</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. National Projets</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Communication</div><div class="cen-role__name">À compléter</div></div></div>
+      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Partenariats</div><div class="cen-role__name">À compléter</div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ SECTION 4 — INSTITUT NATIONAL DE FORMATION ═══════════ -->
+<section id="inf" class="ap-section ap-section--alt" aria-labelledby="inf-title">
   <div class="container">
     <div class="split fade-up" style="margin-bottom:3rem">
       <div>
@@ -479,7 +507,7 @@
     <!-- Équipe de direction INF -->
     <div class="fade-up">
       <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:700;color:var(--navy);margin:0 0 .25rem">Bureau de l'INF — mandat <span data-mandat>2027</span></h3>
-      <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 .25rem">Mandat 2027 du Président National Hodabalo AKATITO — sous la supervision du Comité Exécutif National.</p>
+      <p style="font-size:.85rem;color:var(--text-soft);margin:0 0 .25rem">Mandat 2027 du Président National Hodabalo AKATITO — sous la supervision du Comité Directeur National.</p>
       <div id="orgInf" hidden style="margin-top:1rem"></div>
       <div class="team-grid" id="orgInfStatique" role="list" aria-label="Équipe de direction de l'Institut National de Formation">
         <div class="team-card" role="listitem">
@@ -514,32 +542,6 @@
           <span class="team-card__grade">Grade à compléter</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ SECTION 4 — COMITÉ EXÉCUTIF NATIONAL ════════════════ -->
-<section id="cen" class="ap-section ap-section--alt" aria-labelledby="cen-title">
-  <div class="container fade-up">
-    <span class="sec-label">Gouvernance</span>
-    <h2 class="sec-h2" id="cen-title">Comité Directeur National</h2>
-    <div class="sec-divider" aria-hidden="true"></div>
-    <p style="font-size:.9rem;color:var(--text-soft);line-height:1.7;max-width:680px;margin:0 0 2rem">
-      Le Comité Directeur National (CDN) est l'organe de gouvernance de la JCI Togo pour l'année civile.
-      Il est élu chaque année lors du Congrès National et supervise l'ensemble des activités,
-      projets et partenariats de l'organisation.
-    </p>
-    <div id="orgCdn" hidden></div>
-    <div class="cen-grid" id="orgCdnStatique" role="list" aria-label="Membres du Comité Directeur National 2027">
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AH</div><div><div class="cen-role__title">Président National 2027</div><div class="cen-role__name">Hodabalo AKATITO · JCI Lomé Prestige</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Vice-Président</div><div class="cen-role__name">À compléter</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Secrétaire Général</div><div class="cen-role__name">À compléter</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Trésorier National</div><div class="cen-role__name">À compléter</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">AK</div><div><div class="cen-role__title">Dir. National INF</div><div class="cen-role__name">Kokou Jean-Pierre AGONGLOVI · JCI Aného Solidarité</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. National Projets</div><div class="cen-role__name">À compléter</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Communication</div><div class="cen-role__name">À compléter</div></div></div>
-      <div class="cen-role" role="listitem"><div class="cen-role__avatar" aria-hidden="true">?</div><div><div class="cen-role__title">Dir. Partenariats</div><div class="cen-role__name">À compléter</div></div></div>
     </div>
   </div>
 </section>
@@ -702,7 +704,7 @@
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
             <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
-    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Directeur National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address"><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div><div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div></address></div>
   </div></div></div>
   <div class="footer__bottom"><div class="container"><div class="footer__bottom-inner">

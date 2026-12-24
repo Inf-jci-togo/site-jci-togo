@@ -692,6 +692,7 @@
 </style>
   <link rel="stylesheet" href="css/charte.css">
   <link rel="stylesheet" href="css/icones.css">
+  <link rel="stylesheet" href="css/evaluation.css">
   <script src="js/icones.js"></script>
 </head>
 <body>
@@ -1017,7 +1018,7 @@
     </div>
     <div class="footer__col"><h3 class="footer__heading">Navigation</h3><ul class="footer__links" role="list"><li><a href="index.html" class="footer__link">JCI Togo — Accueil</a></li>
             <li><a href="evenements.html" class="footer__link">Événements</a></li><li><a href="actualites.html" class="footer__link">Actualités</a></li><li><a href="contact.html" class="footer__link">Contact</a></li><li data-auth-min-role="2" hidden><a href="inf.html" class="footer__link">Espace INF</a></li><li><a href="formations.html" class="footer__link">Formations</a></li><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li data-auth-min-role="2" hidden><a href="certification.html" class="footer__link">Certification</a></li><li data-auth-min-role="1" hidden><a href="ressources.html" class="footer__link">Ressources</a></li><li><a href="apropos.html" class="footer__link">À propos</a></li><li><a href="partenaires.html" class="footer__link">Partenaires</a></li></ul></div>
-    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Exécutif National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
+    <div class="footer__col"><h3 class="footer__heading">Organisation</h3><ul class="footer__links" role="list"><li><a href="ol.html" class="footer__link">Organisations Locales</a></li><li><a href="apropos.html#cen" class="footer__link">Comité Directeur National</a></li><li><a href="profil.html" class="footer__link">Espace formateurs</a></li><li><a href="apropos.html#rejoindre" class="footer__link">Devenir membre JCI</a></li><li><a href="apropos.html#inf" class="footer__link">Devenir formateur INF</a></li><li><a href="admin.html" class="footer__link">Administration</a></li><li><a href="https://jci.cc" class="footer__link" target="_blank" rel="noopener">JCI International ↗</a></li></ul></div>
     <div class="footer__col"><h3 class="footer__heading">Contact</h3><address class="footer__address">
       <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lomé, Togo</span></div>
       <div class="footer__contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:difjcitogo@gmail.com" class="footer__contact-link">difjcitogo@gmail.com</a></div>
@@ -1118,6 +1119,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/evaluation.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
    FORMATIONS — catalogue lu dans la base (Supabase)
@@ -1178,7 +1180,9 @@
 
   function actions(f) {
     var s = state.session, html = '<button class="fcard__btn fcard__btn--details" type="button" data-detail="' + f.id + '">Détails</button>';
-    if (!aVenir(f)) return html;
+    if (state.session && (f.id in state.mesInscr) && state.mesInscr[f.id] !== 'absent' && f.statut !== 'annulee' && f.date_prevue && f.date_prevue <= new Date().toISOString().slice(0, 10))
+      html += '<button class="fcard__btn fcard__btn--inscrire" type="button" data-evaluer="' + f.id + '">' + (state.mesEval[f.id] ? 'Modifier mon évaluation' : 'Évaluer') + '</button>';
+    if (!aVenir(f) || html.indexOf('data-evaluer') > 0) return html;
     if (externe(f)) return html + '<span class="fcard__btn fcard__btn--disabled" title="Formation animée hors du programme des OL : pas d\'inscription sur le site">Sans inscription</span>';
     if (!s) return html + '<a class="fcard__btn fcard__btn--inscrire" href="login.html" style="text-decoration:none">Se connecter pour s\'inscrire</a>';
     var monPos = (state.pos[f.id] || []).filter(function (p) { return p.formateur_nif === s.nif; })[0];
@@ -1250,14 +1254,16 @@
       c.from('formations').select('id, code, titre, type, ol_id, date_prevue, heure_prevue, duree_heures, lieu, lien, en_ligne, statut, structure, pays').not('statut', 'in', '(demandee,refusee)'),
       c.from('organisations_locales').select('id, nom'),
       s ? c.from('positionnements').select('formation_id, formateur_nif, role, statut') : Promise.resolve({ data: [] }),
-      s ? c.from('inscriptions').select('formation_id').eq('user_id', s.userId) : Promise.resolve({ data: [] })
+      s ? c.from('inscriptions').select('formation_id, present').eq('user_id', s.userId) : Promise.resolve({ data: [] }),
+      s ? c.from('evaluations_formation').select('formation_id') : Promise.resolve({ data: [] })
     ]).then(function (r) {
       var err = r[0].error || r[1].error;
       if (err) { grid.innerHTML = '<p style="padding:1rem;color:#B91C1C">Erreur de chargement : ' + esc(err.message) + '</p>'; return; }
       state.rows = r[0].data || [];
       state.ols = {}; (r[1].data || []).forEach(function (o) { state.ols[o.id] = o.nom; });
       state.pos = {}; (r[2].data || []).forEach(function (p) { (state.pos[p.formation_id] = state.pos[p.formation_id] || []).push(p); });
-      state.mesInscr = {}; (r[3].data || []).forEach(function (i) { state.mesInscr[i.formation_id] = true; });
+      state.mesInscr = {}; (r[3].data || []).forEach(function (i) { state.mesInscr[i.formation_id] = i.present === false ? 'absent' : true; });
+      state.mesEval = {}; (r[4].data || []).forEach(function (i) { state.mesEval[i.formation_id] = true; });
       // Années disponibles
       var ans = {}; state.rows.forEach(function (f) { if (f.date_prevue) ans[f.date_prevue.slice(0, 4)] = 1; }); ans['2027'] = 1;
       var sel = $('filterYear'), cur = sel.value;
@@ -1275,12 +1281,17 @@
   /* ── Actions ── */
   function rpcErr(r) { if (r.error) { alert('Action impossible : ' + r.error.message); return true; } return false; }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-inscrire],[data-desinscrire],[data-positionner],[data-retirer],[data-detail],#voirPlus');
+    var t = e.target.closest && e.target.closest('[data-inscrire],[data-desinscrire],[data-positionner],[data-retirer],[data-detail],[data-evaluer],#voirPlus');
     if (!t) return;
     var c = JCIAuth.client(), s = state.session;
     if (t.id === 'voirPlus') { state.shown += PAGE; afficher(); return; }
     if (t.hasAttribute('data-detail')) { detail(+t.getAttribute('data-detail')); return; }
     if (!c || !s) { location.href = 'login.html'; return; }
+    if (t.hasAttribute('data-evaluer')) {
+      var ide = +t.getAttribute('data-evaluer'), fe = state.rows.filter(function (x) { return x.id === ide; })[0];
+      if (!$('modal-detail').hidden) closeModal('modal-detail');
+      JCIEval.ouvrir(fe).then(function (ok) { if (ok) { state.mesEval[ide] = true; afficher(); } }); return;
+    }
     t.disabled = true;
     if (t.hasAttribute('data-inscrire')) {
       var id = +t.getAttribute('data-inscrire');
